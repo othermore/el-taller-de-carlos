@@ -43,21 +43,18 @@
         </select>
       </label>
 
-      <label class="ctrl-group" title="Ajuste magnético al mover o rotar">
-        <span class="ctrl-label">Imán</span>
-        <select id="snapSelect">
-          <option value="5" selected>5 mm</option>
-          <option value="1">1 mm</option>
-          <option value="0">Libre</option>
-        </select>
-      </label>
-
       <button id="btnClearance" class="btn btn-toggle active" title="Mostrar espacio de taladros y destornilladores reales">
         <span class="dot"></span> Espacio herramientas
       </button>
-      <button id="btnXray" class="btn btn-toggle" title="Atenuar soportes metálicos para ver y mover vinilos debajo">
-        Rayos X
-      </button>
+      <div class="tooltip-wrap">
+        <button id="btnXray" class="btn btn-toggle" type="button" aria-describedby="xrayTooltip">
+          Rayos X
+        </button>
+        <div id="xrayTooltip" class="hover-tooltip" role="tooltip">
+          <strong>Modo Rayos X</strong>
+          Vuelve semitransparentes los soportes físicos (barras magnéticas, rejilla de taladros, portadestornilladores y caja MoKo) y permite hacer clic a través de ellos para ver, seleccionar y ajustar con precisión los vinilos que quedan debajo.
+        </div>
+      </div>
 
       <div class="btn-group">
         <button id="btnUndo" class="btn" title="Deshacer (Ctrl/Cmd+Z)">↶</button>
@@ -89,17 +86,21 @@
       </div>
 
       <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="hardware">Soportes</button>
-        <button class="tab" data-tab="initial">Sobre Inicial</button>
-        <button class="tab" data-tab="vale">Vale Gratis</button>
+        <button class="tab active" data-tab="tools">Herramientas</button>
+        <button class="tab" data-tab="hardware">Soportes</button>
         <button class="tab" data-tab="custom">+ Propia</button>
+      </div>
+
+      <div id="catalogDragHint" class="catalog-drag-hint">
+        <span class="drag-hint-icon" aria-hidden="true">✋</span>
+        <span>Arrastra para colocar en el panel</span>
       </div>
 
       <div id="catalogList" class="catalog-list"></div>
 
       <form id="customToolForm" class="custom-form hidden">
-        <h3>Añadir herramienta propia (1:1)</h3>
-        <p class="form-hint">Crea una caja o silueta a escala real de cualquier herramienta tuya (sargento, nivel, dinamométrica...) para comprobar dónde cabe y pedir su vinilo.</p>
+        <h3>Crear herramienta propia (1:1)</h3>
+        <p class="form-hint">Crea una silueta a escala real de cualquier herramienta tuya (sargento, nivel, dinamométrica...). Se guardará en tu navegador lista para arrastrar al panel.</p>
         <label>
           <span>Nombre de la herramienta</span>
           <input type="text" id="customName" placeholder="Ej: Sargento 45 cm" maxlength="40" required />
@@ -132,7 +133,7 @@
             </select>
           </label>
         </div>
-        <button type="submit" class="btn btn-primary full-width">+ Añadir al Panel</button>
+        <button type="submit" class="btn btn-primary full-width">+ Guardar herramienta</button>
         <div id="customSavedList" class="custom-saved-list"></div>
       </form>
     </aside>
@@ -140,8 +141,11 @@
     <!-- Center Interactive 1:1 Canvas -->
     <main class="stage-wrap">
       <div class="status-ribbon" id="statusRibbon">
-        <span class="status-info" id="statusSummary">Arrastra o gira cualquier soporte y silueta · Escala real 1:1 (4 paneles de 39,7 × 80 cm + juntas de 1 cm)</span>
-        <span class="status-alerts" id="globalAlertsBadge"></span>
+        <span class="status-info" id="statusSummary">Arrastra o gira libremente cualquier soporte y herramienta · Escala real 1:1 (4 paneles de 39,7 × 80 cm + juntas de 1 cm)</span>
+        <div class="status-right-meta">
+          <span class="save-badge" id="saveStatusBadge" title="Todas las posiciones y herramientas creadas se guardan automáticamente en este navegador">✓ Guardado en navegador</span>
+          <span class="status-alerts" id="globalAlertsBadge"></span>
+        </div>
       </div>
 
       <div class="canvas-viewport" id="canvasViewport">
@@ -255,7 +259,7 @@
       <div class="modal-head">
         <div>
           <h2>Compartir Tu Diseño</h2>
-          <p>Envía este enlace por WhatsApp para guardar tu distribución o pedir tus siluetas a medida del Vale.</p>
+          <p>Envía este enlace por WhatsApp para compartir tu distribución exacta o abrirla desde otro dispositivo.</p>
         </div>
         <button class="btn modal-close" data-close="shareModal">Cerrar</button>
       </div>
@@ -272,6 +276,7 @@
     </div>
   </div>
 
+  <div id="dragGhost" class="drag-ghost hidden" aria-hidden="true"></div>
   <div id="toast" class="toast hidden"></div>
 
   <script src="./data/catalog_bundle.js"></script>
