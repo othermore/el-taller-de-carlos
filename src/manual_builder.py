@@ -473,7 +473,7 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
 
 \begin{{trucoTaller}}[¡BIENVENIDO A TU NUEVO TALLER, CARLOS!]
   {{\small Este panel organizador modular está pensado para estrenar tu garaje como se merece: con todas tus herramientas siempre a la vista y ordenadas al milímetro.
-  \textbf{{El rótulo «EL TALLER DE CARLOS» ya viene instalado}} en uno de los tableros; los 4 paneles llegan sin perforar y toda la tornillería está clasificada en bolsitas (\textbf{{Bolsas A a E}}). Antes de taladrar, puedes probar tu propia distribución a escala 1:1 desde el móvil o PC en \textbf{{\color{{RojoTaller}}{web_domain}}}, y junto al sobre de vinilos tienes tu tarjetón \textbf{{«Vale por siluetas a medida»}} para encargar los vinilos de tus herramientas indicando su tipo y tamaño exactos.}}
+  \textbf{{El rótulo «EL TALLER DE CARLOS» y los vinilos de la caja MoKo ya vienen instalados}}; los 4 paneles llegan sin perforar y toda la tornillería está clasificada en bolsitas (\textbf{{Bolsas A a E}}). Antes de taladrar, puedes probar tu propia distribución a escala 1:1 desde el móvil o PC en \textbf{{\color{{RojoTaller}}{web_domain}}}, y junto al sobre de vinilos tienes tu tarjetón \textbf{{«Vale por siluetas a medida»}} para encargar tus herramientas indicando su tipo y tamaño exactos.}}
 \end{{trucoTaller}}
 
 \SubHead{{GUÍA RÁPIDA DE CONTENIDO}}
@@ -511,8 +511,8 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
   $\square$\hspace{{4pt}}\textbf{{1 Rejilla 4 Taladros Yeabett}} (acero negro {yw_cm} $\times$ {yh_cm} cm, fondo {yd_cm} cm) \\
   $\square$\hspace{{4pt}}\textbf{{{magbar_cnt} Barras Magnéticas {magbar_w_cm} $\times$ {magbar_h_cm} cm}} (imán útil {magbar_act_cm} cm, {magbar_kg} kg/barra) &
   $\square$\hspace{{4pt}}\textbf{{1 Portadestornilladores PARFCO}} (acero negro {parfco_w_cm} cm, {parfco_holes} orificios) \\
-  $\square$\hspace{{4pt}}\textbf{{1 Caja Organizadora MoKo}} ({moko_w_cm} $\times$ {moko_h_cm} cm: bolsillo {moko_fr_cm} + respaldo {moko_up_cm} cm) &
-  $\square$\hspace{{4pt}}\textbf{{1 Sobre Vinilos Tricolor + Transfer Tape}} (pack inicial cortado) \\
+  $\square$\hspace{{4pt}}\textbf{{1 Caja Organizadora MoKo}} ({moko_w_cm} $\times$ {moko_h_cm} cm; vinilos frontales instalados) &
+  $\square$\hspace{{4pt}}\textbf{{1 Sobre Vinilos Tricolor + Transfer Tape}} (1 muestra preparada + resto para colocar) \\
 \end{{tabularx}}}}
 
 \SubHead{{B) TORNILLERÍA Y ACCESORIOS CLASIFICADOS POR BOLSAS}}
@@ -664,8 +664,8 @@ A continuación se muestra un alzado completo a escala de los 4 paneles montados
 \SubHead{{2.3 CAJA ORGANIZADORA MoKo ({moko_w_mm} $\times$ {moko_h_mm} MM) E IMANES ATORNILLABLES}}
 {{\small
 \begin{{itemize}}
-  \item \textbf{{Kit de 3 vinilos MoKo (1/4 Lápices + 3/4 Pequeñas Herramientas):}} Las siluetas superiores van divididas en \textbf{{2 mitades que casan con el borde de la caja}}: pega la \textbf{{mitad superior}} en la melamina (usando las muescas laterales de enrase), fija la caja, alinea la \textbf{{mitad inferior}} en el respaldo plástico ({moko_up_cm} cm) y coloca en el bolsillo frontal ({moko_fr_cm} cm) el marco con los rótulos \textbf{{LÁPICES}} y \textbf{{PEQUEÑAS HERRAMIENTAS}}.
-  \item \textbf{{Fijación a la melamina (Bolsa E):}} Limpia con alcohol la trasera plana de la caja y el tablero, cubre el dorso con varias tiras verticales de \textbf{{cinta de doble cara extrafuerte (Bolsa E)}} y presiona 30 segundos (puedes añadir unos puntos de adhesivo polímero si vas a cargarla con mucho peso).
+  \item \textbf{{Fijación a la melamina (Bolsa E):}} La caja MoKo \textbf{{ya trae instalados sus vinilos sobre el plástico}} (\textbf{{LÁPICES / PEQUEÑAS HERRAMIENTAS}} en el bolsillo de {moko_fr_cm} cm y la mitad inferior de los útiles en el respaldo de {moko_up_cm} cm). Limpia con alcohol la trasera plana y la melamina, cubre el dorso con varias tiras verticales de \textbf{{cinta de doble cara extrafuerte (Bolsa E)}} y presiona 30 segundos (refuerza con unos puntos de polímero si vas a cargarla con mucho peso).
+  \item \textbf{{Coronación superior en madera (ya preparada con Transfer Tape):}} Una vez fijada la caja, toma del sobre la \textbf{{mitad superior de las siluetas MoKo}} (que ya trae la lámina transparente pegada encima), retira su papel blanco trasero, alinéala a ras sobre el canto superior de la caja para completar los dibujos, frota fuerte y retira el plástico transparente (guárdalo: es reutilizable).
   \item \textbf{{Puntos magnéticos sueltos ({zalati_cnt} imanes, Bolsa D):}} Atornilla cualquiera de los \textbf{{{zalati_cnt} imanes avellanados}} con un tirafondo corto (\textbf{{Bolsa D}}, apretando suave a mano) para crear soportes de puntas/llaves o topes anti-balanceo bajo herramientas largas.
 \end{{itemize}}}}
 
@@ -711,21 +711,21 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
 
 {{\small Con los 4 paneles colgados y nivelados, llega el toque final: vestir tu taller con el \textbf{{SOBRE VINILOS}} y colocar los ganchos de la \textbf{{Bolsa E}} a la medida de tus herramientas.}}
 
-\SubHead{{4.1 QUÉ INCLUYE TU PACK INICIAL TRICOLOR}}
-{{\small El \textbf{{SOBRE VINILOS}} incluye \textbf{{{included_cnt} piezas iniciales}} cortadas en vinilo permanente mate:
+\SubHead{{4.1 QUÉ INCLUYE TU SOBRE DE VINILOS TRICOLOR}}
+{{\small El \textbf{{SOBRE VINILOS}} incluye las piezas cortadas en vinilo permanente mate listas para colocar (además de la cabecera del tablero y del frontal de la caja MoKo, que ya vienen instalados):
 \begin{{itemize}}
-  \item \textbf{{Siluetas en Amarillo Maíz:}} Martillo, llave inglesa, alicates, tijeras de electricista, flexómetro, juego de 5 llaves fijas y \textbf{{kit de 3 vinilos para la caja MoKo}} (coronación superior en madera, continuación en el respaldo de {moko_up_cm} cm y marco frontal dividido).
-  \item \textbf{{Calibres y rótulos en Blanco Mate:}} Medidas \textbf{{6-7 · 8-9 · 10-11 · 12-13 · 14-15}}, rótulo \textbf{{5M}} del flexómetro y etiquetas \textbf{{LÁPICES / PEQUEÑAS HERRAMIENTAS}} de la caja MoKo.
+  \item \textbf{{Coronación de la caja MoKo (muestra ya preparada):}} Viene con su \textbf{{cinta transportadora transparente (Transfer Tape) ya pegada encima}} para que veas cómo queda preparada y solo tengas que retirar el papel blanco trasero y alinearla sobre la caja.
+  \item \textbf{{Siluetas y calibres (Amarillo Maíz y Blanco Mate):}} Martillo, llave inglesa, alicates, tijeras de electricista, flexómetro (\textbf{{5M}}) y juego de 5 llaves fijas con sus medidas (\textbf{{6-7 · 8-9 · 10-11 · 12-13 · 14-15}}).
   \item \textbf{{Código tricolor de identificación rápida:}} Etiquetas de brocas \textbf{{\color{{RojoTaller}}HORMIGÓN (Rojo)}} · \textbf{{\color{{AmarilloOscuro}}MADERA (Amarillo)}} · \textbf{{METAL (Blanco)}}, y guía de destornilladores \textbf{{\color{{AmarilloOscuro}}PLANO / TORX}} · \textbf{{\color{{RojoTaller}}PH1 / PH2}} · \textbf{{PZ1 / PZ2}}.
   \item \textbf{{Tus herramientas a medida (Tarjetón Vale):}} El tarjetón del Vale incluido en tu kit es para \textbf{{encargar las siluetas de las herramientas que tú tengas}}, indicando el \textbf{{tipo y su tamaño exacto}} para diseñarlas a escala 1:1 (\textit{{ejemplos: cúters, pistola de silicona, sierra de arco, llaves Allen, sargentos o cualquier otra}}).
 \end{{itemize}}}}
 
-\SubHead{{4.2 CÓMO APLICAR LOS VINILOS CON CINTA TRANSPORTADORA (TRANSFER TAPE)}}
+\SubHead{{4.2 CÓMO PEGAR EL RESTO DE VINILOS Y REUTILIZAR LA CINTA TRANSPORTADORA}}
 {{\small
 \begin{{enumerate}}
-  \item \textbf{{Limpia la superficie:}} Pasa un paño con un poco de alcohol por la melamina Gris Gu (o el plástico de la caja MoKo) para eliminar polvo y grasa. Deja secar 1 minuto.
-  \item \textbf{{Siluetas enteras vs. letras sueltas:}} Las siluetas grandes de una sola pieza (martillo, llave inglesa, alicates, tijeras...) se despegan del papel base y se pegan directamente como una pegatina. Para rótulos con \textbf{{letras o números sueltos}}, usa las tiras de \textbf{{cinta transportadora transparente (Transfer Tape)}} del sobre: pega una tira encima del vinilo, frota con una tarjeta, levántala llevándote las letras adheridas al plástico transparente (dejando atrás el papel blanco) y preséntalas en el panel \textit{{(si algún rótulo ya trae la lámina transparente pegada encima, retira directamente su papel blanco trasero)}}.
-  \item \textbf{{Frota fuerte y retira a 180°:}} Una vez presentado en el panel, \textbf{{frota con mucha firmeza}} usando una tarjeta de plástico (para que el adhesivo se fije a la textura mate) y retira el Transfer Tape \textbf{{doblándolo casi 180° rasante a la madera}}. \textit{{¡Guarda la tira transparente: sirve para varios pegados seguidos!}}
+  \item \textbf{{Limpia la superficie:}} Pasa un paño con un poco de alcohol por la melamina Gris Gu para eliminar polvo y grasa. Deja secar 1 minuto.
+  \item \textbf{{Siluetas de una pieza vs. rótulos con letras sueltas:}} Las siluetas enteras (martillo, llave inglesa, alicates, tijeras...) se despegan del papel blanco y se pegan directamente como una pegatina normal. Para piezas con \textbf{{letras o números sueltos}} (brocas, destornilladores o calibres), usa las \textbf{{tiras de Transfer Tape transparente}} del sobre —o reutiliza la misma que retiraste de la coronación MoKo—: pégala sobre el rótulo como viste en la pieza de muestra, frota con una tarjeta para que todas las letras se adhieran al plástico transparente, levántala dejando atrás el papel blanco y llévala al panel.
+  \item \textbf{{Frota fuerte y retira a 180° (¡reutilizable!):}} Con el vinilo presentado en el tablero, \textbf{{frota con mucha firmeza}} usando una tarjeta de plástico (para que el adhesivo se fije a la textura mate) y despega el Transfer Tape \textbf{{doblándolo casi 180° rasante a la madera}}. \textit{{No tires la lámina transparente: cada tira sirve para pegar varios rótulos seguidos.}}
 \end{{enumerate}}}}
 
 \SubHead{{4.3 ALCAYATAS Y GANCHOS (BOLSA E)}}

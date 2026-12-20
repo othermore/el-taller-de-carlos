@@ -84,18 +84,18 @@
   <rect x="667" y="131" width="4" height="26" fill="#F4B41A"/>
   <rect x="700" y="172" width="4" height="46" fill="#F4B41A"/>
   <text x="679" y="198" font-family="Helvetica Neue" font-weight="bold" font-size="8.2" fill="#F4F4F0" text-anchor="middle">MoKo</text>
-  <text x="716" y="96" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#B45309">1. Siluetas Arriba (madera)</text>
-  <text x="716" y="108" font-family="Helvetica Neue" font-size="8.2" fill="#4B5563">Puntas (50 mm arriba).</text>
-  <text x="716" y="128" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#B45309">2. Siluetas Abajo (4,5 cm)</text>
-  <text x="716" y="140" font-family="Helvetica Neue" font-size="8.2" fill="#4B5563">Continúan sobre el plástico.</text>
-  <text x="716" y="160" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#B45309">3. Frontal 1/4 + 3/4 (7,5 cm)</text>
-  <text x="716" y="172" font-family="Helvetica Neue" font-size="8.2" fill="#4B5563">Lápices / Peq. Herramientas.</text>
+  <text x="716" y="96" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#B45309">1. Coronación (madera)</text>
+  <text x="716" y="108" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">Con Transfer Tape puesta.</text>
+  <text x="716" y="128" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#166534">2. Respaldo (4,5 cm)</text>
+  <text x="716" y="140" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">Ya pegado en la caja.</text>
+  <text x="716" y="160" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#166534">3. Frontal 1/4+3/4 (7,5 cm)</text>
+  <text x="716" y="172" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">Ya pegado en la caja.</text>
   <text x="716" y="194" font-family="Helvetica Neue" font-weight="bold" font-size="8.6" fill="#D62828">Cinta doble cara (Bolsa E)</text>
   <text x="716" y="206" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">En todo el dorso plano</text>
   <text x="716" y="217" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">(+ polímero opcional).</text>
   <rect x="616" y="252" width="264" height="74" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
   <text x="626" y="270" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#166534">ORDEN DE MONTAJE EN CAJA MoKo:</text>
   <text x="626" y="286" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">1. Limpia trasera y tablero con alcohol.</text>
-  <text x="626" y="299" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">2. Pega el vinilo superior en la madera.</text>
-  <text x="626" y="312" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">3. Fija la caja y alinea los 2 vinilos frontales.</text>
+  <text x="626" y="299" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">2. Fija la caja a la madera (cinta Bolsa E).</text>
+  <text x="626" y="312" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">3. Alinea arriba la coronación pre-preparada.</text>
 </svg>
