@@ -234,9 +234,9 @@ def generate_fig_02_drilling_plan(cfg: dict[str, Any], figures_dir: Path) -> Pat
             # Red callout badge for 3.5 mm tight side margin
             f'  <rect x="{c2_x + 18:.0f}" y="232" width="{c2_w - 36:.0f}" height="28" rx="4" fill="#FEF2F2" stroke="{rojo}" stroke-width="1.2"/>',
             f'  <text x="{c2_x + c2_w / 2:.0f}" y="250" font-family="Helvetica Neue" font-weight="bold" font-size="9.6" fill="#991B1B" text-anchor="middle">MARGEN: {_es_num(y_margin, 1)} mm/lado · MARCAR CON LA REJILLA REAL</text>',
-            # Option A box (Recommended top-edge shared wall screws)
+            # Option A box (Top-edge shared wall screws)
             f'  <rect x="{c2_x + 18:.0f}" y="270" width="{c2_w - 36:.0f}" height="74" rx="5" fill="#FFFBEB" stroke="{amarillo}" stroke-width="1.3"/>',
-            f'  <text x="{c2_x + 28:.0f}" y="287" font-family="Helvetica Neue" font-weight="bold" font-size="9.6" fill="#92400E">OPCIÓN A (RECOMENDADA — Arriba en y = {y_top:.0f} mm):</text>',
+            f'  <text x="{c2_x + 28:.0f}" y="287" font-family="Helvetica Neue" font-weight="bold" font-size="9.6" fill="#92400E">OPCIÓN A (Enrasada arriba en y = {y_top:.0f} mm):</text>',
             f'  <circle cx="{c2_x + 33:.0f}" cy="302" r="4" fill="{rojo}"/>',
             f'  <text x="{c2_x + 42:.0f}" y="305" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">2 exteriores (35–36 cm · ~2 cm al borde): a pared (Bolsa A)</text>',
             f'  <circle cx="{c2_x + 33:.0f}" cy="319" r="4" fill="{amarillo}"/>',
@@ -344,8 +344,8 @@ def generate_fig_03_bench_sections(cfg: dict[str, Any], figures_dir: Path) -> Pa
         '  <text x="176" y="165" font-family="Helvetica Neue" font-weight="bold" font-size="7.8" fill="#4B5563">Barras 31×2,2 (imán 24,5 cm)</text>',
         # FORBIDDEN panel (bottom half)
         '  <rect x="20" y="186" width="272" height="140" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"/>',
-        f'  <rect x="28" y="193" width="170" height="20" rx="3" fill="{rojo}"/>',
-        '  <text x="113" y="207" font-family="Helvetica Neue" font-weight="bold" font-size="9.2" fill="#FFFFFF" text-anchor="middle">PROHIBIDO (CAJAS AMAZON)</text>',
+        f'  <rect x="28" y="193" width="184" height="20" rx="3" fill="{rojo}"/>',
+        '  <text x="120" y="207" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#FFFFFF" text-anchor="middle">PROHIBIDO (TORNILLOS LARGOS)</text>',
         f'  <rect x="118" y="224" width="48" height="86" fill="#9CA3AF" stroke="#111827" stroke-width="1.3"/>',
         f'  <rect x="118" y="224" width="5" height="86" fill="{gris}"/>',
         f'  <rect x="161" y="224" width="5" height="86" fill="{gris}"/>',
@@ -426,12 +426,12 @@ def generate_fig_03_bench_sections(cfg: dict[str, Any], figures_dir: Path) -> Pa
         f'  <text x="716" y="194" font-family="Helvetica Neue" font-weight="bold" font-size="8.6" fill="{rojo}">Cinta doble cara (Bolsa E)</text>',
         '  <text x="716" y="206" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">En todo el dorso plano</text>',
         '  <text x="716" y="217" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">(+ polímero opcional).</text>',
-        # Bottom note: All 12 zalati magnets stay 100% free!
+        # Bottom practical assembly sequence for MoKo box (zero historical commentary)
         '  <rect x="616" y="252" width="264" height="74" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>',
-        '  <text x="626" y="270" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#166534">12 IMANES ZALATI 100% LIBRES (BOLSA D)</text>',
-        '  <text x="626" y="286" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">Al fijar la caja MoKo con cinta doble cara,</text>',
-        '  <text x="626" y="299" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">los 12 imanes de neodimio quedan íntegros</text>',
-        '  <text x="626" y="312" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">para topes anti-balanceo y puntos libres.</text>',
+        '  <text x="626" y="270" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#166534">ORDEN DE MONTAJE EN CAJA MoKo:</text>',
+        '  <text x="626" y="286" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">1. Limpia trasera y tablero con alcohol.</text>',
+        '  <text x="626" y="299" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">2. Pega el vinilo superior en la madera.</text>',
+        '  <text x="626" y="312" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">3. Fija la caja y alinea los 2 vinilos frontales.</text>',
     ]
 
     svg_str = build_svg_document(W, H, body)

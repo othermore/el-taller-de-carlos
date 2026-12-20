@@ -19,8 +19,8 @@
   <text x="176" y="152" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">asomar por detrás.</text>
   <text x="176" y="165" font-family="Helvetica Neue" font-weight="bold" font-size="7.8" fill="#4B5563">Barras 31×2,2 (imán 24,5 cm)</text>
   <rect x="20" y="186" width="272" height="140" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"/>
-  <rect x="28" y="193" width="170" height="20" rx="3" fill="#D62828"/>
-  <text x="113" y="207" font-family="Helvetica Neue" font-weight="bold" font-size="9.2" fill="#FFFFFF" text-anchor="middle">PROHIBIDO (CAJAS AMAZON)</text>
+  <rect x="28" y="193" width="184" height="20" rx="3" fill="#D62828"/>
+  <text x="120" y="207" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#FFFFFF" text-anchor="middle">PROHIBIDO (TORNILLOS LARGOS)</text>
   <rect x="118" y="224" width="48" height="86" fill="#9CA3AF" stroke="#111827" stroke-width="1.3"/>
   <rect x="118" y="224" width="5" height="86" fill="#2B2E31"/>
   <rect x="161" y="224" width="5" height="86" fill="#2B2E31"/>
@@ -94,8 +94,8 @@
   <text x="716" y="206" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">En todo el dorso plano</text>
   <text x="716" y="217" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">(+ polímero opcional).</text>
   <rect x="616" y="252" width="264" height="74" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
-  <text x="626" y="270" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#166534">12 IMANES ZALATI 100% LIBRES (BOLSA D)</text>
-  <text x="626" y="286" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">Al fijar la caja MoKo con cinta doble cara,</text>
-  <text x="626" y="299" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">los 12 imanes de neodimio quedan íntegros</text>
-  <text x="626" y="312" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">para topes anti-balanceo y puntos libres.</text>
+  <text x="626" y="270" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#166534">ORDEN DE MONTAJE EN CAJA MoKo:</text>
+  <text x="626" y="286" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">1. Limpia trasera y tablero con alcohol.</text>
+  <text x="626" y="299" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">2. Pega el vinilo superior en la madera.</text>
+  <text x="626" y="312" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">3. Fija la caja y alinea los 2 vinilos frontales.</text>
 </svg>

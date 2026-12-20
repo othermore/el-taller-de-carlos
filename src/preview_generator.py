@@ -285,8 +285,8 @@ def generate_general_plan_preview(
         f'font-size="36" letter-spacing="1.6" fill="#F4F4F0">'
         f'PROPUESTA ORIENTATIVA DE DISTRIBUCIÓN — ESCALA 1:1 ({f"{total_w / 10:.1f}".replace(".", ",")} × {f"{panel_h / 10:.1f}".replace(".", ",")} cm)</text>',
         f'  <text x="{fmt(ox)}" y="72" font-family="Helvetica Neue" font-size="15.5" fill="#D1D5DB">'
-        f'Solo el rótulo «EL TALLER DE CARLOS» va preinstalado · Tableros vírgenes sin agujeros · '
-        f'Configuración 100% libre de soportes, herramientas y vinilos</text>',
+        f'El rótulo «EL TALLER DE CARLOS» ya viene instalado · Tableros sin perforar · '
+        f'Distribución modular de soportes, herramientas y vinilos</text>',
         # Outer dimension lines
         '  <g id="layer_dimensions">',
         _dim_arrow_h(ox, ox + total_w, oy - 56.0, f"ANCHO TOTAL: {total_w:.0f} mm ({f'{total_w / 10:.1f}'.replace('.', ',')} cm)", 17.0),

@@ -76,13 +76,16 @@ def _build_bags_table_rows(cfg: dict[str, Any]) -> str:
                 + r"}}"
             )
         rows.append(
-            rf"\CheckBoxCell & "
-            rf"\colorbox{{{badge_bg}}}{{\parbox[c]{{2.05cm}}{{\centering\dinfont\fontsize{{9}}{{10}}\selectfont\color{{{badge_fg}}}{code}}}}} & "
-            rf"{{\footnotesize\textbf{{{title}}}: {items_tex}}} & "
-            rf"{{\scriptsize\color{{GrisMedio}} {usage}}} \\ \midrule"
+            rf"\leavevmode\footnotesize\strut\CheckBoxCell & "
+            rf"\leavevmode\tikz[baseline=(b.base)]\node[fill={badge_bg}, text={badge_fg}, inner xsep=3pt, inner ysep=2.0pt, minimum width=2.12cm, rounded corners=1.3pt, font=\dinfont\fontsize{{9.2}}{{10}}\selectfont] (b) {{\strut {code}}}; & "
+            rf"\leavevmode{{\footnotesize\strut\textbf{{{title}}}: {items_tex}}} & "
+            rf"\leavevmode{{\scriptsize\strut\color{{GrisMedio}}{usage}}} \\ \addlinespace[1.5pt]\midrule\addlinespace[2.0pt]"
         )
     if rows:
-        rows[-1] = rows[-1].replace(r"\midrule", r"\bottomrule")
+        rows[-1] = rows[-1].replace(
+            r"\addlinespace[1.5pt]\midrule\addlinespace[2.0pt]",
+            r"\addlinespace[1.5pt]\bottomrule",
+        )
     return "\n".join(rows)
 
 
@@ -149,8 +152,10 @@ def _common_manual_preamble(
 \definecolor{{VerdeOk}}{{HTML}}{{15803D}}
 
 \setlength{{\parindent}}{{0pt}}
-\setlength{{\parskip}}{{4.5pt}}
-\renewcommand{{\arraystretch}}{{1.25}}
+\setlength{{\parskip}}{{3.8pt}}
+\renewcommand{{\arraystretch}}{{1.20}}
+\setlist[itemize]{{leftmargin=14pt, itemsep=1.5pt, topsep=1.0pt, partopsep=0pt, parsep=0pt}}
+\setlist[enumerate]{{leftmargin=15pt, itemsep=1.8pt, topsep=1.0pt, partopsep=0pt, parsep=0pt}}
 
 % --- Encabezado y Pie Industrial ---
 \pagestyle{{fancy}}
@@ -159,31 +164,32 @@ def _common_manual_preamble(
 \fancyhead[R]{{\footnotesize\color{{GrisMedio}}MANUAL DE MONTAJE E INSTALACIÓN · SISTEMA MODULAR {tot_w_cm} $\times$ {ph_cm} CM}}
 \renewcommand{{\headrulewidth}}{{0.8pt}}
 \renewcommand{{\headrule}}{{\hbox to\headwidth{{\color{{AmarilloMaiz}}\leaders\hrule height \headrulewidth\hfill}}}}
-\fancyfoot[L]{{\footnotesize\color{{GrisMedio}}Melamina Gris Gu ({thick_mm} mm) · Configuración 100\% libre}}
+\fancyfoot[L]{{\footnotesize\color{{GrisMedio}}Melamina Gris Gu ({thick_mm} mm) · Configuración modular libre}}
 \fancyfoot[R]{{\dinfont\fontsize{{10.5}}{{11}}\selectfont\color{{GrisGu}}PÁGINA \thepage}}
 \renewcommand{{\footrulewidth}}{{0.4pt}}
 \renewcommand{{\footrule}}{{\hbox to\headwidth{{\color{{GrisBorde}}\leaders\hrule height \footrulewidth\hfill}}}}
 
 % --- Comandos de Maquetación ---
-\newcommand{{\CheckBoxCell}}{{\color{{GrisGu}}$\square$}}
+\newcommand{{\CheckBoxCell}}{{\leavevmode\color{{GrisGu}}$\square$}}
 
 \newcommand{{\SectionHeader}}[2]{{%
+  \par\addvspace{{13pt}}%
   \noindent
-  \begin{{tikzpicture}}[baseline=(current bounding box.center)]
-    \fill[GrisGu] (0,0) rectangle (\textwidth, 0.92cm);
-    \fill[AmarilloMaiz] (0,0) rectangle (0.20cm, 0.92cm);
-    \fill[RojoTaller] (0.20cm, 0) rectangle (2.65cm, 0.92cm);
-    \node[anchor=center, text=white] at (1.42cm, 0.46cm) {{\dinfont\fontsize{{13.5}}{{14}}\selectfont\textbf{{#1}}}};
-    \node[anchor=west, text=BlancoVinilo] at (2.92cm, 0.46cm) {{\dinfont\fontsize{{15}}{{16}}\selectfont\textbf{{#2}}}};
-  \end{{tikzpicture}}
-  \vspace{{4pt}}
+  \begin{{tikzpicture}}[baseline=(current bounding box.south)]
+    \fill[GrisGu] (0,0) rectangle (\textwidth, 0.90cm);
+    \fill[AmarilloMaiz] (0,0) rectangle (0.20cm, 0.90cm);
+    \fill[RojoTaller] (0.20cm, 0) rectangle (2.65cm, 0.90cm);
+    \node[anchor=center, text=white] at (1.42cm, 0.45cm) {{\dinfont\fontsize{{13.5}}{{14}}\selectfont\textbf{{#1}}}};
+    \node[anchor=west, text=BlancoVinilo] at (2.92cm, 0.45cm) {{\dinfont\fontsize{{15}}{{16}}\selectfont\textbf{{#2}}}};
+  \end{{tikzpicture}}\par\nobreak\vspace{{1.0pt}}%
 }}
 
 \newcommand{{\SubHead}}[1]{{%
-  \vspace{{3pt}}\noindent
-  {{\dinfont\fontsize{{12.5}}{{13.5}}\selectfont\color{{GrisGu}}\textbf{{#1}}}}\\[-2pt]
-  {{\color{{AmarilloMaiz}}\rule{{2.4cm}}{{1.4pt}}\color{{GrisBorde}}\rule{{\dimexpr\textwidth-2.4cm}}{{0.5pt}}}}
-  \vspace{{2pt}}
+  \par\addvspace{{11.5pt}}%
+  {{\setlength{{\parskip}}{{0pt}}%
+   \noindent{{\dinfont\fontsize{{12.5}}{{13.5}}\selectfont\color{{GrisGu}}\textbf{{#1}}}}\par\nobreak\nointerlineskip\vspace{{2.2pt}}%
+   \noindent{{\color{{AmarilloMaiz}}\rule{{2.4cm}}{{1.5pt}}\color{{GrisBorde}}\rule{{\dimexpr\textwidth-2.4cm}}{{0.5pt}}}}\par}}%
+  \nobreak\vspace{{-1.4pt}}%
 }}
 
 % --- Cajas tcolorbox Oficiales ---
@@ -438,8 +444,9 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
   \node[anchor=west, text=GrisClaro] at (0.85cm, 0.85cm) {{\sffamily\small Panel Organizador Modular de 4 Tableros en Melamina Gris Gu + Soportes de Acero + Vinilo Tricolor}};
 \end{{tikzpicture}}
 
-\vspace{{4mm}}
+\vspace{{3.5mm}}
 
+{{\setlength{{\parskip}}{{0pt}}%
 \noindent
 \begin{{tabularx}}{{\textwidth}}{{@{{}}X@{{\hspace{{2.5mm}}}}X@{{\hspace{{2.5mm}}}}X@{{\hspace{{2.5mm}}}}X@{{}}}}
   \begin{{tcolorbox}}[colback=GrisFondo, colframe=GrisGu, boxrule=0.6pt, toprule=2.5pt, arc=2pt, left=5.5pt, right=5.5pt, top=5pt, bottom=5pt, height=2.25cm]
@@ -454,37 +461,33 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
   \end{{tcolorbox}} &
   \begin{{tcolorbox}}[colback=GrisFondo, colframe=RojoTaller, boxrule=0.6pt, toprule=2.5pt, arc=2pt, left=5.5pt, right=5.5pt, top=5pt, bottom=5pt, height=2.25cm]
     {{\dinfont\fontsize{{9}}{{9.5}}\selectfont\color{{GrisMedio}}DISTRIBUCIÓN}}\\[2pt]
-    {{\dinfont\fontsize{{15.5}}{{16.5}}\selectfont\color{{GrisGu}}100\% LIBRE}}\\[2pt]
-    {{\scriptsize Tableros vírgenes sin taladrar\\Soportes y ganchos libres}}
+    {{\dinfont\fontsize{{15.5}}{{16.5}}\selectfont\color{{GrisGu}}MODULAR}}\\[2pt]
+    {{\scriptsize Tableros sin perforar\\Soportes a tu medida}}
   \end{{tcolorbox}} &
   \begin{{tcolorbox}}[colback=GrisFondo, colframe=GrisGu, boxrule=0.6pt, toprule=2.5pt, arc=2pt, left=5.5pt, right=5.5pt, top=5pt, bottom=5pt, height=2.25cm]
     {{\dinfont\fontsize{{9}}{{9.5}}\selectfont\color{{GrisMedio}}ACABADO GRÁFICO}}\\[2pt]
     {{\dinfont\fontsize{{15.5}}{{16.5}}\selectfont\color{{GrisGu}}TRICOLOR + VALE}}\\[2pt]
     {{\scriptsize Pack inicial + Vale final\\para siluetas a medida 1:1}}
   \end{{tcolorbox}}
-\end{{tabularx}}
-
-\vspace{{2.5mm}}
-
-\begin{{trucoTaller}}[¡BIENVENIDO A TU NUEVO TALLER, CARLOS!]
-  {{\small Este panel organizador modular está pensado para estrenar tu garaje como se merece: con todas tus herramientas siempre a la vista y ordenadas al milímetro.
-  \textbf{{Solo el rótulo «EL TALLER DE CARLOS» va preinstalado}}: los 4 tableros llegan vírgenes y toda la tornillería viene en bolsitas con nombre (\textbf{{Bolsas A a E}}). Antes de taladrar, puedes probar tu propia distribución a escala 1:1 desde el móvil o PC en \textbf{{\color{{RojoTaller}}{web_domain}}}, y en la última página tienes tu \textbf{{Vale oficial por siluetas de vinilo a medida}}.}}
-\end{{trucoTaller}}
+\end{{tabularx}}}}
 
 \vspace{{2mm}}
 
+\begin{{trucoTaller}}[¡BIENVENIDO A TU NUEVO TALLER, CARLOS!]
+  {{\small Este panel organizador modular está pensado para estrenar tu garaje como se merece: con todas tus herramientas siempre a la vista y ordenadas al milímetro.
+  \textbf{{El rótulo «EL TALLER DE CARLOS» ya viene instalado}} en uno de los tableros; los 4 paneles llegan sin perforar y toda la tornillería está clasificada en bolsitas (\textbf{{Bolsas A a E}}). Antes de taladrar, puedes probar tu propia distribución a escala 1:1 desde el móvil o PC en \textbf{{\color{{RojoTaller}}{web_domain}}}, y en la última página tienes tu \textbf{{Vale oficial por siluetas de vinilo a medida}}.}}
+\end{{trucoTaller}}
+
 \SubHead{{GUÍA RÁPIDA DE CONTENIDO}}
-\vspace{{0.5mm}}
-{{\renewcommand{{\arraystretch}}{{1.16}}\small
-\noindent
-\begin{{tabularx}}{{\textwidth}}{{@{{}} >{{\dinfont\color{{RojoTaller}}}}p{{1.65cm}} >{{\bfseries\color{{GrisGu}}}}p{{5.2cm}} X @{{}}}}
-  PÁG. 2 & Inventario y Herramientas & Checklist de Bolsas A--E, Sobre Vinilos (+ Transfer Tape) y herramientas de casa. \\
-  PÁG. 3 & Plano General 1:1 & Vista completa del sistema ({tot_w_cm} $\times$ {ph_cm} cm) y QR a {web_domain}. \\
-  PÁG. 4 & Paso 1 · Taladrado & Diseño en {web_domain}, 16 esquinas ({inset_cm} cm), rejilla ({y_outer_range}) y corte limpio. \\
-  PÁG. 5 & Paso 2 · Soportes en Mesa & Rejilla, barras {magbar_w_cm} cm (imán {magbar_act_cm} cm), PARFCO (aviso {thick_mm} mm) y caja MoKo. \\
-  PÁG. 6 & Paso 3 · Colgado en Pared & Tacos Fischer {wall_d}$\times${wall_l}, separadores traseros (6--8 mm) y juntas de {gap_mm} mm. \\
-  PÁG. 7 & Paso 4 · Vinilos y Trucos & Transfer Tape en melamina mate, ganchos, imanes zalati y trucos de taller. \\
-  PÁG. 8 & Tarjetón Recortable ($\blacktriangleright$) & «Vale Oficial por Siluetas de Vinilo a Medida» con QR a {web_domain}. \\
+\noindent{{\setlength{{\parskip}}{{0pt}}\renewcommand{{\arraystretch}}{{1.24}}\small
+\begin{{tabularx}}{{\textwidth}}{{@{{}} >{{\leavevmode\dinfont\fontsize{{10.5}}{{12}}\selectfont\color{{RojoTaller}}}}p{{1.55cm}} >{{\leavevmode\bfseries\color{{GrisGu}}}}p{{4.95cm}} >{{\leavevmode\raggedright\arraybackslash}}X @{{}}}}
+  \strut PÁG. 2 & \strut Inventario y Herramientas & \strut Checklist de Bolsas A--E, Sobre Vinilos (+ Transfer Tape) y herramientas de casa. \\
+  \strut PÁG. 3 & \strut Plano General 1:1 & \strut Vista completa del sistema ({tot_w_cm} $\times$ {ph_cm} cm) y QR a {web_domain}. \\
+  \strut PÁG. 4 & \strut Paso 1 · Taladrado & \strut Diseño en {web_domain}, 16 esquinas ({inset_cm} cm), rejilla ({y_outer_range}) y corte limpio. \\
+  \strut PÁG. 5 & \strut Paso 2 · Soportes en Mesa & \strut Rejilla, barras {magbar_w_cm} cm (imán {magbar_act_cm} cm), PARFCO (espesor {thick_mm} mm) y caja MoKo. \\
+  \strut PÁG. 6 & \strut Paso 3 · Colgado en Pared & \strut Tacos Fischer {wall_d}$\times${wall_l}, separadores traseros (6--8 mm) y juntas de {gap_mm} mm. \\
+  \strut PÁG. 7 & \strut Paso 4 · Vinilos y Trucos & \strut Aplicación con Transfer Tape, ganchos, imanes de neodimio y trucos de colgado. \\
+  \strut PÁG. 8 & \strut Tarjetón Recortable ($\blacktriangleright$) & \strut «Vale Oficial por Siluetas de Vinilo a Medida» con QR a {web_domain}. \\
 \end{{tabularx}}}}
 
 \vfill
@@ -493,7 +496,7 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
   \fill[GrisFondo] (0,0) rectangle (\textwidth, 0.80cm);
   \fill[GrisGu] (0,0) rectangle (0.18cm, 0.80cm);
   \node[anchor=west, text=GrisMedio] at (0.45cm, 0.40cm) {{\footnotesize\textbf{{Tiempo estimado de montaje:}} 90--120 min (recomendado entre 2 personas para colgar en pared).}};
-  \node[anchor=east, text=GrisGu] at (\textwidth-0.35cm, 0.40cm) {{\dinfont\fontsize{{10}}{{11}}\selectfont {web_domain} · VER. {version_str}}};
+  \node[anchor=east, text=GrisGu] at (\textwidth-0.35cm, 0.40cm) {{\dinfont\fontsize{{10}}{{11}}\selectfont {web_domain} · ESCALA 1:1}};
 \end{{tikzpicture}}
 
 % ==============================================================================
@@ -505,38 +508,34 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
 {{\small Antes de empezar, comprueba que tienes todos los componentes sobre la mesa. Toda la tornillería se ha clasificado por fases para que nunca mezcles tornillos largos con la melamina de \textbf{{{thick_mm} mm}}.}}
 
 \SubHead{{A) TABLEROS Y SOPORTES PRINCIPALES}}
-{{\renewcommand{{\arraystretch}}{{1.10}}\footnotesize
-\noindent
-\begin{{tabularx}}{{\textwidth}}{{@{{}} X @{{\hspace{{4mm}}}} X @{{}}}}
-  $\square$\hspace{{4pt}}\textbf{{4 Tableros Melamina Gris Gu}} ({pw_cm} $\times$ {ph_cm} $\times$ 1,6 cm; uno con cabecera preinstalada) &
+\noindent{{\setlength{{\parskip}}{{0pt}}\renewcommand{{\arraystretch}}{{1.12}}\footnotesize
+\begin{{tabularx}}{{\textwidth}}{{@{{}} >{{\leavevmode\raggedright\arraybackslash}}X @{{\hspace{{4mm}}}} >{{\leavevmode\raggedright\arraybackslash}}X @{{}}}}
+  $\square$\hspace{{4pt}}\textbf{{4 Tableros Melamina Gris Gu}} ({pw_cm} $\times$ {ph_cm} $\times$ 1,6 cm; uno con cabecera instalada) &
   $\square$\hspace{{4pt}}\textbf{{1 Rejilla 4 Taladros Yeabett}} (acero negro {yw_cm} $\times$ {yh_cm} cm, fondo {yd_cm} cm) \\
   $\square$\hspace{{4pt}}\textbf{{{magbar_cnt} Barras Magnéticas {magbar_w_cm} $\times$ {magbar_h_cm} cm}} (imán útil {magbar_act_cm} cm, {magbar_kg} kg/barra) &
   $\square$\hspace{{4pt}}\textbf{{1 Portadestornilladores PARFCO}} (acero negro {parfco_w_cm} cm, {parfco_holes} orificios) \\
-  $\square$\hspace{{4pt}}\textbf{{1 Caja Plástica MoKo}} ({moko_w_cm} $\times$ {moko_h_cm} cm: bolsillo {moko_fr_cm} + respaldo {moko_up_cm} cm) &
+  $\square$\hspace{{4pt}}\textbf{{1 Caja Organizadora MoKo}} ({moko_w_cm} $\times$ {moko_h_cm} cm: bolsillo {moko_fr_cm} + respaldo {moko_up_cm} cm) &
   $\square$\hspace{{4pt}}\textbf{{1 Sobre Vinilos Tricolor + Transfer Tape}} (pack inicial cortado) \\
 \end{{tabularx}}}}
 
-\vspace{{0.8mm}}
 \SubHead{{B) TORNILLERÍA Y ACCESORIOS CLASIFICADOS POR BOLSAS}}
-{{\renewcommand{{\arraystretch}}{{1.04}}\setlength{{\tabcolsep}}{{4pt}}
-\noindent
-\begin{{tabularx}}{{\textwidth}}{{@{{}} c c X p{{2.45cm}} @{{}}}}
+\noindent{{\setlength{{\parskip}}{{0pt}}\renewcommand{{\arraystretch}}{{1.05}}\setlength{{\tabcolsep}}{{4pt}}
+\begin{{tabularx}}{{\textwidth}}{{@{{}} c c >{{\leavevmode\raggedright\arraybackslash}}X >{{\leavevmode\raggedright\arraybackslash}}p{{2.60cm}} @{{}}}}
   \toprule
   \footnotesize\textbf{{OK}} & \footnotesize\textbf{{BOLSA}} & \footnotesize\textbf{{CONTENIDO DETALLADO}} & \footnotesize\textbf{{CUÁNDO SE USA}} \\
-  \midrule
+  \midrule\addlinespace[2.0pt]
   {bags_rows}
 \end{{tabularx}}}}
 
-\vspace{{2mm}}
 \SectionHeader{{SECCIÓN 2}}{{HERRAMIENTAS QUE NECESITARÁS DE CASA}}
 
 {{\small Prepara estas herramientas domésticas antes de iniciar el Paso 1 para trabajar de corrido y conseguir un acabado limpio:}}
 
-\vspace{{1mm}}
+\vspace{{0.5mm}}
 \noindent
-\begin{{tcolorbox}}[colback=GrisFondo, colframe=GrisBorde, boxrule=0.6pt, arc=2.5pt, left=7pt, right=7pt, top=4pt, bottom=4pt]
-  {{\renewcommand{{\arraystretch}}{{1.10}}\footnotesize
-  \begin{{tabularx}}{{\textwidth}}{{@{{}} X @{{\hspace{{4mm}}}} X @{{}}}}
+\begin{{tcolorbox}}[colback=GrisFondo, colframe=GrisBorde, boxrule=0.6pt, arc=2.5pt, left=7pt, right=7pt, top=3.5pt, bottom=3.5pt]
+  {{\setlength{{\parskip}}{{0pt}}\renewcommand{{\arraystretch}}{{1.10}}\footnotesize
+  \begin{{tabularx}}{{\textwidth}}{{@{{}} >{{\leavevmode\raggedright\arraybackslash}}X @{{\hspace{{4mm}}}} >{{\leavevmode\raggedright\arraybackslash}}X @{{}}}}
     {tools_rows}
   \end{{tabularx}}}}
 \end{{tcolorbox}}
@@ -558,10 +557,11 @@ A continuación se muestra un alzado completo a escala de los 4 paneles montados
 
 \vspace{{1.5mm}}
 \begin{{trucoTaller}}[IMPORTANTE: EJEMPLO ORIENTATIVO · PRUEBA TU PROPIO DISEÑO EN {web_domain}]
+  {{\setlength{{\parskip}}{{0pt}}%
   \noindent
   \begin{{tabularx}}{{\linewidth}}{{@{{}} X @{{\hspace{{4mm}}}} c @{{}}}}
     \parbox[c]{{\linewidth}}{{%
-      {{\small Salvo el rótulo \textbf{{«EL TALLER DE CARLOS»}} —preinstalado en uno de los tableros, que tú decides en qué posición colocar—, \textbf{{los 4 tableros llegan vírgenes sin agujeros}}.
+      {{\small Salvo el rótulo \textbf{{«EL TALLER DE CARLOS»}} —ya instalado en uno de los paneles, que puedes ubicar en la posición que prefieras—, \textbf{{los 4 tableros vienen sin perforar}}.
       Tienes libertad total para distribuir la rejilla de taladros, las {magbar_cnt} barras magnéticas, el portadestornilladores, la caja MoKo y tus vinilos donde más cómodo te resulte.\\[3pt]
       \textbf{{\color{{RojoTaller}}Configurador Web 1:1:}} Escanea el QR o entra en \textbf{{\color{{GrisGu}}{web_domain}}} desde el móvil o PC para \textbf{{arrastrar, rotar (0°--360°)}} soportes y siluetas, añadir tus propias herramientas y descargar tus cotas exactas antes de taladrar.}}
     }} &
@@ -573,26 +573,25 @@ A continuación se muestra un alzado completo a escala de los 4 paneles montados
         \vspace{{1pt}}
       \end{{minipage}}
     }}
-  \end{{tabularx}}
+  \end{{tabularx}}}}
 \end{{trucoTaller}}
 
-\vspace{{2mm}}
 \SubHead{{SISTEMA VISUAL TRICOLOR DE TALLER}}
-\noindent
+\noindent{{\setlength{{\parskip}}{{0pt}}%
 \begin{{tabularx}}{{\textwidth}}{{@{{}} X @{{\hspace{{3mm}}}} X @{{\hspace{{3mm}}}} X @{{}}}}
   \begin{{tcolorbox}}[colback=GrisFondo, colframe=AmarilloMaiz, boxrule=0.6pt, leftrule=4pt, arc=2pt, left=6pt, right=6pt, top=5pt, bottom=5pt, height=2.45cm]
     {{\dinfont\fontsize{{11}}{{12}}\selectfont\color{{GrisGu}}AMARILLO MAÍZ MATE}}\\[2pt]
-    {{\footnotesize Siluetas universales de herramientas manuales, kit 3 vinilos caja MoKo, brocas \textbf{{MADERA}} y puntas \textbf{{PLANO / TORX}}.}}
+    {{\footnotesize Siluetas de herramientas manuales, kit de 3 vinilos para la caja MoKo, brocas \textbf{{MADERA}} y puntas \textbf{{PLANO / TORX}}.}}
   \end{{tcolorbox}} &
   \begin{{tcolorbox}}[colback=GrisFondo, colframe=GrisGu, boxrule=0.6pt, leftrule=4pt, arc=2pt, left=6pt, right=6pt, top=5pt, bottom=5pt, height=2.45cm]
     {{\dinfont\fontsize{{11}}{{12}}\selectfont\color{{GrisGu}}BLANCO MATE}}\\[2pt]
-    {{\footnotesize Cabecera \textbf{{CARLOS}} (preinstalada), calibres (\textbf{{6-7}} a \textbf{{14-15}}, \textbf{{5M}}), rótulos \textbf{{LÁPICES / PEQ. HERR.}}, brocas \textbf{{METAL}} y \textbf{{PZ1/PZ2}}.}}
+    {{\footnotesize Cabecera \textbf{{CARLOS}} (instalada), calibres (\textbf{{6-7}} a \textbf{{14-15}}, \textbf{{5M}}), rótulos \textbf{{LÁPICES / PEQ. HERR.}}, brocas \textbf{{METAL}} y \textbf{{PZ1/PZ2}}.}}
   \end{{tcolorbox}} &
   \begin{{tcolorbox}}[colback=GrisFondo, colframe=RojoTaller, boxrule=0.6pt, leftrule=4pt, arc=2pt, left=6pt, right=6pt, top=5pt, bottom=5pt, height=2.45cm]
     {{\dinfont\fontsize{{11}}{{12}}\selectfont\color{{RojoTaller}}ROJO MATE}}\\[2pt]
-    {{\footnotesize Cabecera \textbf{{EL TALLER DE}} (preinstalada), brocas \textbf{{HORMIGÓN}} y puntas \textbf{{PH1 / PH2}} para identificación instantánea.}}
+    {{\footnotesize Cabecera \textbf{{EL TALLER DE}} (instalada), brocas \textbf{{HORMIGÓN}} y puntas \textbf{{PH1 / PH2}} para identificación instantánea.}}
   \end{{tcolorbox}}
-\end{{tabularx}}
+\end{{tabularx}}}}
 
 % ==============================================================================
 % PÁGINA 4 — PASO 1: DISEÑO LIBRE Y TALADRADO DE LOS PANELES
@@ -600,7 +599,7 @@ A continuación se muestra un alzado completo a escala de los 4 paneles montados
 \newpage
 \SectionHeader{{PASO 1}}{{DISEÑO LIBRE Y TALADRADO DE LOS PANELES (¡SIN AGUJEROS!)}}
 
-{{\small \textbf{{Paso 0 — Diseña tu distribución antes de taladrar:}} Prueba primero tu reparto ideal a escala 1:1 en \textbf{{\color{{RojoTaller}}{web_domain}}} (donde podrás sacar la \textbf{{Hoja de Cotas en cm}} de tu diseño) y/o extiende los 4 tableros en una mesa dejando \textbf{{1 cm ({gap_mm} mm)}} entre ellos con tus soportes y herramientas reales encima. \textit{{Solo cuando estés seguro, marca con lápiz y pasa al taladro.}}}}
+{{\small \textbf{{Diseña tu distribución antes de taladrar:}} Prueba primero tu reparto a escala 1:1 en \textbf{{\color{{RojoTaller}}{web_domain}}} (donde podrás imprimir la \textbf{{Hoja de Cotas en cm}} de tu diseño) o presenta los soportes y herramientas reales sobre los 4 tableros en una mesa dejando \textbf{{1 cm ({gap_mm} mm)}} entre ellos. \textit{{Cuando tengas clara tu disposición, marca con lápiz y pasa al taladro.}}}}
 
 \vspace{{1.5mm}}
 \noindent
@@ -609,24 +608,23 @@ A continuación se muestra un alzado completo a escala de los 4 paneles montados
   \includegraphics[width=0.92\textwidth]{{../manual/figures/fig_02_cotas_taladrado.pdf}}
 \end{{tcolorbox}}
 
-\vspace{{1mm}}
 \SubHead{{1.1 LOS 16 TALADROS DE ESQUINA (PARA COLGAR EN PARED)}}
 {{\small
-\begin{{enumerate}}[leftmargin=15pt, itemsep=1.2pt, topsep=1pt, parsep=0pt]
+\begin{{enumerate}}
   \item En cada uno de los 4 tableros ({pw_cm} $\times$ {ph_cm} cm), mide \textbf{{{inset_cm} cm ({inset_mm} mm)}} desde el borde lateral y \textbf{{{inset_cm} cm ({inset_mm} mm)}} desde el borde superior/inferior en las 4 esquinas.
   \item Haz los 16 agujeros pasantes con \textbf{{broca de madera Ø {drill_d} mm}} (con punta centradora y \textbf{{SIN percutor}}).
-  \item \textbf{{Excepción arriba en el panel de taladros:}} Si eliges la \textit{{Opción A}} (rejilla pegada arriba en $y = {y_top_mm}$ mm), \textbf{{no taladres las 2 esquinas superiores a {inset_cm} cm}}: los colisos exteriores de la rejilla son más abiertos (\textbf{{{y_outer_range}}}, a ~1,85--2,35 cm del borde) y debes marcarlos usando la rejilla real como plantilla.
+  \item \textbf{{Excepción arriba en el panel de taladros:}} Si eliges la \textit{{Opción A}} (rejilla enrasada arriba en $y = {y_top_mm}$ mm), \textbf{{no taladres las 2 esquinas superiores a {inset_cm} cm}}: los colisos exteriores de la rejilla son más abiertos (\textbf{{{y_outer_range}}}, a ~1,85--2,35 cm del borde) y se marcan usando la rejilla real como plantilla.
 \end{{enumerate}}}}
 
 \SubHead{{1.2 MARCADO Y TALADRADO DE LA REJILLA DE 4 TALADROS ({yw_cm} $\times$ {yh_cm} CM)}}
 {{\small
-\begin{{enumerate}}[leftmargin=15pt, itemsep=1.2pt, topsep=1pt, parsep=0pt]
-  \item \textbf{{Margen lateral ajustado ({y_margin} mm/lado):}} La rejilla mide {yw_cm} cm y el tablero {pw_cm} cm. Céntrala cuidadosamente y \textbf{{marca siempre con lápiz a través de sus 4 colisos reales}} (2 exteriores separados \textbf{{{y_outer_range}}} + 2 centrales).
-  \item \textbf{{Opción A (Recomendada — Arriba en $y = {y_top_mm}$ mm):}} Haz guía fina (\textbf{{Ø 2,5--3 mm}}) y pasante (\textbf{{Ø 5,5--6 mm}}) en los 4 colisos. En el Paso 3, los \textbf{{2 tirafondos largos de pared (Bolsa A)}} atravesarán los 2 colisos exteriores sujetando rejilla + tablero directos al muro, reforzados con \textbf{{2 pasantes centrales M5/M6 (Bolsa C)}}.
+\begin{{enumerate}}
+  \item \textbf{{Margen lateral ({y_margin} mm/lado):}} La rejilla mide {yw_cm} cm y el tablero {pw_cm} cm. Céntrala cuidadosamente y \textbf{{marca siempre con lápiz a través de sus 4 colisos reales}} (2 exteriores separados \textbf{{{y_outer_range}}} + 2 centrales).
+  \item \textbf{{Opción A (Enrasada arriba en $y = {y_top_mm}$ mm):}} Haz guía fina (\textbf{{Ø 2,5--3 mm}}) y pasante (\textbf{{Ø 5,5--6 mm}}) en los 4 colisos. En el Paso 3, los \textbf{{2 tirafondos largos de pared (Bolsa A)}} atravesarán los 2 colisos exteriores sujetando rejilla + tablero directos al muro, reforzados con \textbf{{2 pasantes centrales M5/M6 (Bolsa C)}}.
   \item \textbf{{Opción B (A cualquier otra altura):}} Haz los 4 taladros pasantes de \textbf{{Ø 5,5--6 mm}} y fija los 4 colisos con los 4 pasantes M5/M6 + arandela ancha + tuerca de la \textbf{{Bolsa C}}.
 \end{{enumerate}}}}
 
-\vspace{{1mm}}
+\vspace{{1.5mm}}
 \begin{{trucoTaller}}[TRUCO DE CARPINTERO: TALADRAR MELAMINA SIN DESCONCHARLA]
   {{\small Para evitar astillas en la melamina Gris Gu, usa siempre el \textbf{{método «sándwich»}}: (1) pega \textbf{{cinta de carrocero}} por delante y por detrás, (2) apoya firme un \textbf{{retal de madera mártir}} debajo de la salida de la broca, (3) usa \textbf{{broca de madera con punta centradora}} a velocidad media y \textbf{{NUNCA actives el percutor}}.}}
 \end{{trucoTaller}}
@@ -646,7 +644,7 @@ A continuación se muestra un alzado completo a escala de los 4 paneles montados
   \includegraphics[width=0.94\textwidth]{{../manual/figures/fig_03_montaje_mesa_secciones.pdf}}
 \end{{tcolorbox}}
 
-\vspace{{1mm}}
+\vspace{{0.8mm}}
 \begin{{alertaRoja}}[¡STOP! PELIGRO ESPESOR {thick_mm} MM — USA EXCLUSIVAMENTE LOS TORNILLOS DE LA BOLSA D]
   {{\small Los tableros tienen \textbf{{{thick_mm} mm de espesor}}. Los tornillos incluidos en las cajas originales de las barras magnéticas y del portadestornilladores PARFCO son \textbf{{DEMASIADO LARGOS}}: si los atornillas, \textbf{{atravesarán la madera por detrás}}, astillarán el tablero y rayarán la pared.
   \textbf{{Descártalos inmediatamente}} y usa \textbf{{EXCLUSIVAMENTE los tirafondos cortos de 3,5$\times$15 mm / 4$\times$16 mm de la BOLSA D}}.}}
@@ -654,23 +652,24 @@ A continuación se muestra un alzado completo a escala de los 4 paneles montados
 
 \SubHead{{2.1 REJILLA DE 4 TALADROS YEABETT (BOLSA C)}}
 {{\small
-\begin{{itemize}}[leftmargin=14pt, itemsep=1.2pt, topsep=1pt, parsep=0pt]
-  \item \textbf{{Opción A (arriba del todo):}} Pre-monta los \textbf{{2 tornillos pasantes M5$\times$25 (o M6)}} en los \textbf{{2 colisos centrales}} con \textbf{{arandela de ala ancha + tuerca trasera (Bolsa C)}}. Deja libres los 2 colisos exteriores ({y_outer_range}) para los tirafondos de pared del Paso 3.
+\begin{{itemize}}
+  \item \textbf{{Opción A (enrasada arriba):}} Pre-monta los \textbf{{2 tornillos pasantes M5$\times$25 (o M6)}} en los \textbf{{2 colisos centrales}} con \textbf{{arandela de ala ancha + tuerca trasera (Bolsa C)}}. Deja sin tornillo los 2 colisos exteriores ({y_outer_range}) para pasar los tirafondos de pared en el Paso 3.
   \item \textbf{{Opción B (altura independiente):}} Fija los \textbf{{4 colisos}} con los 4 pasantes M5/M6 + arandela ancha + tuerca (\textbf{{Bolsa C}}). Aprieta firme con llave fija o vaso sin aplastar la melamina.
 \end{{itemize}}}}
 
 \SubHead{{2.2 BARRAS MAGNÉTICAS ({magbar_w_cm} $\times$ {magbar_h_cm} CM) Y PARFCO ({parfco_w_cm} CM)}}
 {{\small
-\begin{{itemize}}[leftmargin=14pt, itemsep=1.2pt, topsep=1pt, parsep=0pt]
-  \item \textbf{{Zona magnética real ({magbar_act_cm} cm):}} Cada barra mide {magbar_w_cm} cm en total, pero el imán activo ocupa los \textbf{{{magbar_act_cm} cm centrales}} (las orejetas de {magbar_ear_cm} cm de cada extremo llevan los agujeros de tornillo y no imantan). Tenlo en cuenta al centrar tus llaves y brocas.
-  \item \textbf{{Truco de orden:}} Si vas a pegar la silueta de las 5 llaves fijas bajo la barra magnética, \textbf{{pega el vinilo primero}} antes de atornillar la barra encima. Haz un punto guía (Ø 2 mm, máx. 10 mm fondo) y atornilla con los tirafondos cortos de la \textbf{{BOLSA D}}.
+\begin{{itemize}}
+  \item \textbf{{Zona magnética útil ({magbar_act_cm} cm):}} Cada barra mide {magbar_w_cm} cm en total y el imán activo ocupa los \textbf{{{magbar_act_cm} cm centrales}} (las orejetas laterales de {magbar_ear_cm} cm alojan los agujeros de fijación y no imantan). Centra las herramientas dentro de esa franja.
+  \item \textbf{{Orden de montaje:}} Si vas a colocar la silueta de las 5 llaves fijas en una barra magnética, \textbf{{pega el vinilo primero}} sobre la madera antes de atornillar la barra encima con los tirafondos cortos de la \textbf{{BOLSA D}} (guía previa Ø 2 mm, máx. 10 mm fondo).
 \end{{itemize}}}}
 
-\SubHead{{2.3 CAJA PLÁSTICA MoKo ({moko_w_mm} $\times$ {moko_h_mm} MM) Y LOS {zalati_cnt} IMANES ZALATI LIBRES}}
+\SubHead{{2.3 CAJA ORGANIZADORA MoKo ({moko_w_mm} $\times$ {moko_h_mm} MM) E IMANES ATORNILLABLES}}
 {{\small
-\begin{{itemize}}[leftmargin=14pt, itemsep=1.2pt, topsep=1pt, parsep=0pt]
-  \item \textbf{{Kit de 3 vinilos MoKo (1/4 Lápices + 3/4 Pequeñas Herramientas):}} Las siluetas de lápices y pequeñas herramientas van partidas en \textbf{{2 mitades que encajan al borde superior de la caja}}: pega la \textbf{{mitad superior}} en la melamina (usando las muescas laterales de enrase), fija la caja, alinea la \textbf{{mitad inferior}} sobre el respaldo plástico ({moko_up_cm} cm) y remata el bolsillo frontal ({moko_fr_cm} cm) con el marco dividido y los rótulos \textbf{{LÁPICES}} y \textbf{{PEQUEÑAS HERRAMIENTAS}}.
-  \item \textbf{{Fijación recomendada (Bolsa E):}} Limpia la melamina y pega todo el dorso plano de la caja MoKo con la \textbf{{cinta de doble cara extrafuerte (Bolsa E)}} (puedes reforzar con unos puntos del adhesivo polímero). Así los \textbf{{{zalati_cnt} imanes redondos zalati (Bolsa D)}} quedan \textbf{{100\% libres}} para topes anti-balanceo y puntos magnéticos en tus paneles.
+\begin{{itemize}}
+  \item \textbf{{Kit de 3 vinilos MoKo (1/4 Lápices + 3/4 Pequeñas Herramientas):}} Las siluetas superiores van divididas en \textbf{{2 mitades que casan con el borde de la caja}}: pega la \textbf{{mitad superior}} en la melamina (usando las muescas laterales de enrase), fija la caja, alinea la \textbf{{mitad inferior}} en el respaldo plástico ({moko_up_cm} cm) y coloca en el bolsillo frontal ({moko_fr_cm} cm) el marco con los rótulos \textbf{{LÁPICES}} y \textbf{{PEQUEÑAS HERRAMIENTAS}}.
+  \item \textbf{{Fijación a la melamina (Bolsa E):}} Limpia con alcohol la trasera plana de la caja y el tablero, cubre el dorso con varias tiras verticales de \textbf{{cinta de doble cara extrafuerte (Bolsa E)}} y presiona 30 segundos (puedes añadir unos puntos de adhesivo polímero si vas a cargarla con mucho peso).
+  \item \textbf{{Puntos magnéticos sueltos ({zalati_cnt} imanes, Bolsa D):}} Atornilla cualquiera de los \textbf{{{zalati_cnt} imanes avellanados}} con un tirafondo corto (\textbf{{Bolsa D}}, apretando suave a mano) para crear soportes de puntas/llaves o topes anti-balanceo bajo herramientas largas.
 \end{{itemize}}}}
 
 % ==============================================================================
@@ -688,22 +687,21 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
   \includegraphics[width=\textwidth]{{../manual/figures/fig_04_colgado_pared_separadores.pdf}}
 \end{{tcolorbox}}
 
-\vspace{{2mm}}
 \SubHead{{SECUENCIA DE INSTALACIÓN EN 5 PASOS}}
-\begin{{enumerate}}[leftmargin=16pt, itemsep=3.2pt, topsep=2pt]
+\begin{{enumerate}}[leftmargin=16pt, itemsep=3.0pt, topsep=1.5pt, partopsep=0pt]
   \item \textbf{{Nivela y presenta el primer tablero:}} Empieza por un extremo (o por el panel de cabecera). Coloca el \textbf{{nivel de burbuja}} sobre el canto superior, ajústalo hasta clavar la burbuja y marca en la pared los 4 puntos a través de los agujeros de las esquinas.
   \item \textbf{{Taladra la pared e inserta los tacos (Bolsa A):}} Retira el tablero, taladra la pared con \textbf{{broca de pared/hormigón Ø {wall_d} mm}} (aquí sí puedes usar percutor si es ladrillo u hormigón) e introduce al ras los \textbf{{tacos multimaterial Fischer DuoPower {wall_d}$\times${wall_l} mm (Bolsa A)}}.
-  \item \textbf{{Coloca los 16 separadores traseros de 6--8 mm (Bolsa B):}} Antes de apretar los tirafondos largos \textbf{{5$\times$60 / 5$\times$70 mm (Bolsa A)}}, intercala un \textbf{{separador trasero de {spacer_mm} mm (Bolsa B)}} entre la espalda del tablero y la pared en cada una de las 16 esquinas. Esta cámara de aire permite que las \textbf{{tuercas traseras M5/M6}} de la rejilla de taladros queden libres sin rozar el muro y mantiene los 4 tableros en el mismo plano perfecto.
+  \item \textbf{{Coloca los 16 separadores traseros de 6--8 mm (Bolsa B):}} Antes de apretar los tirafondos largos \textbf{{5$\times$60 / 5$\times$70 mm (Bolsa A)}}, intercala un \textbf{{separador trasero de {spacer_mm} mm (Bolsa B)}} entre la espalda del tablero y la pared en cada una de las 16 esquinas. Esta cámara de aire deja espacio para las \textbf{{tuercas traseras M5/M6}} de la rejilla de taladros sin rozar el muro y mantiene los 4 tableros en el mismo plano.
   \item \textbf{{Clava las juntas de {gap_mm} mm (1 cm) sin medir (Bolsa B):}} Para colgar el segundo, tercer y cuarto panel, apoya dos \textbf{{separadores de junta de {gap_mm} mm (Bolsa B)}} contra el canto del panel ya colgado, acerca el siguiente tablero hasta hacer tope, enrasa el borde superior con el nivel de burbuja y marca los 4 taladros en la pared.
   \item \textbf{{Panel de taladros y tapatornillos finales (Bolsa A):}} Si montaste la rejilla arriba del todo (\textit{{Opción A}}), haz pasar los \textbf{{2 tirafondos superiores de pared (Bolsa A)}} a través de los 2 colisos exteriores ({y_outer_range}) de la rejilla + tablero + separador trasero directo a los tacos Fischer {wall_d}$\times${wall_l}. Por último, encaja a presión los \textbf{{16 tapatornillos gris antracita (Bolsa A)}} para ocultar todas las cabezas.
 \end{{enumerate}}
 
-\vspace{{2mm}}
+\vspace{{1.5mm}}
 \begin{{trucoTaller}}[TRUCO PARA QUE LOS SEPARADORES TRASEROS NO SE CAIGAN AL COLGAR]
   Sujetar una tuerca/arandela separadora detrás del tablero mientras aciertas en el taco puede desesperar a cualquiera. \textbf{{Solución rápida:}} pega cada separador trasero (\textbf{{Bolsa B}}) por la cara posterior del tablero centrado sobre su agujero usando una pequeña tira de \textbf{{cinta de carrocero}}. Así podrás presentar el panel con total comodidad y pasar el tirafondo a la primera sin que se mueva ni uno.
 \end{{trucoTaller}}
 
-\vspace{{2mm}}
+\vspace{{1.5mm}}
 \begin{{alertaRoja}}[VERIFICACIÓN ANTES DE CARGAR LOS TALADROS]
   Una vez atornillado el panel de la rejilla de taladros, comprueba con la mano que todos los tacos Fischer DuoPower {wall_d}$\times${wall_l} han expandido con firmeza y no giran locos. Si la pared fuese de pladur o ladrillo muy hueco, el taco DuoPower se anuda automáticamente al terminar de apretar: notarás un punto claro de resistencia firme.
 \end{{alertaRoja}}
@@ -714,35 +712,35 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
 \newpage
 \SectionHeader{{PASO 4}}{{VINILOS TRICOLOR, TRANSFER TAPE Y TRUCOS DE COLGADO}}
 
-{{\small Con los 4 paneles colgados y nivelados, llega el toque final: vestir tu taller con el \textbf{{SOBRE VINILOS}} y colocar los ganchos de la \textbf{{Bolsa E}} exactamente para tus herramientas.}}
+{{\small Con los 4 paneles colgados y nivelados, llega el toque final: vestir tu taller con el \textbf{{SOBRE VINILOS}} y colocar los ganchos de la \textbf{{Bolsa E}} a la medida de tus herramientas.}}
 
 \SubHead{{4.1 QUÉ INCLUYE TU PACK INICIAL TRICOLOR}}
 {{\small El \textbf{{SOBRE VINILOS}} incluye \textbf{{{included_cnt} piezas iniciales}} cortadas en vinilo permanente mate:
-\begin{{itemize}}[leftmargin=14pt, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
-  \item \textbf{{Siluetas universales (Amarillo Maíz):}} Martillo, llave inglesa, alicates, tijeras, flexómetro, juego de 5 llaves fijas (ajustado a los \textbf{{{magbar_act_cm} cm}} de pista magnética útil) y \textbf{{kit de 3 vinilos para la caja MoKo}} (siluetas en 2 mitades alineables sobre madera + respaldo {moko_up_cm} cm, y marco frontal 1/4 + 3/4).
-  \item \textbf{{Calibres y rótulos (Blanco Mate):}} Números \textbf{{6-7 · 8-9 · 10-11 · 12-13 · 14-15}}, rótulo \textbf{{5M}} del flexómetro y etiquetas \textbf{{LÁPICES / PEQUEÑAS HERRAMIENTAS}} de la caja MoKo.
-  \item \textbf{{Código tricolor instantáneo:}} Brocas \textbf{{\color{{RojoTaller}}HORMIGÓN (Rojo)}} · \textbf{{\color{{AmarilloOscuro}}MADERA (Amarillo)}} · \textbf{{METAL (Blanco)}} (24,2 cm para pista magnética de {magbar_act_cm} cm); destornilladores \textbf{{\color{{AmarilloOscuro}}PLANO / TORX}} · \textbf{{\color{{RojoTaller}}PH1 / PH2}} · \textbf{{PZ1 / PZ2}}.
-  \item \textbf{{Herramientas específicas bajo demanda (Vale pág. 8):}} Sierra de arco, pistola de silicona, cúters, estuche Allen u otras herramientas tuyas se cortan a medida 1:1 cuando confirmes tus modelos.
+\begin{{itemize}}
+  \item \textbf{{Siluetas en Amarillo Maíz:}} Martillo, llave inglesa, alicates, tijeras de electricista, flexómetro, juego de 5 llaves fijas y \textbf{{kit de 3 vinilos para la caja MoKo}} (coronación superior en madera, continuación en el respaldo de {moko_up_cm} cm y marco frontal dividido).
+  \item \textbf{{Calibres y rótulos en Blanco Mate:}} Medidas \textbf{{6-7 · 8-9 · 10-11 · 12-13 · 14-15}}, rótulo \textbf{{5M}} del flexómetro y etiquetas \textbf{{LÁPICES / PEQUEÑAS HERRAMIENTAS}} de la caja MoKo.
+  \item \textbf{{Código tricolor de identificación rápida:}} Etiquetas de brocas \textbf{{\color{{RojoTaller}}HORMIGÓN (Rojo)}} · \textbf{{\color{{AmarilloOscuro}}MADERA (Amarillo)}} · \textbf{{METAL (Blanco)}}, y guía de destornilladores \textbf{{\color{{AmarilloOscuro}}PLANO / TORX}} · \textbf{{\color{{RojoTaller}}PH1 / PH2}} · \textbf{{PZ1 / PZ2}}.
+  \item \textbf{{Ampliación a medida (Vale pág. 8):}} Para herramientas cuyo tamaño varía según tu modelo (sierra de arco, pistola de silicona, cúters, llaves Allen o cualquier herramienta adicional), usa el \textbf{{Vale de la página 8}} para pedir sus siluetas exactas a escala 1:1.
 \end{{itemize}}}}
 
 \SubHead{{4.2 CÓMO APLICAR LOS VINILOS CON CINTA TRANSPORTADORA (TRANSFER TAPE)}}
 {{\small
-\begin{{enumerate}}[leftmargin=15pt, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
+\begin{{enumerate}}
   \item \textbf{{Limpia la superficie:}} Pasa un paño con un poco de alcohol por la melamina Gris Gu (o el plástico de la caja MoKo) para eliminar polvo y grasa. Deja secar 1 minuto.
-  \item \textbf{{Usa la Cinta Transportadora transparente (Transfer Tape):}} Algunas piezas con letras sueltas (calibres, brocas o destornilladores) \textbf{{ya pueden venir preparadas con Transfer Tape transparente encima}}, listas para despegar el papel blanco trasero y pegar de una vez. Para el resto, encontrarás \textbf{{tiras de Transfer Tape reutilizables}} en el sobre: pega una tira encima del vinilo, frota con tarjeta para que se adhiera al plástico transparente, levántalo despacio despegando el papel blanco y trasládalo al panel.
-  \item \textbf{{Frota fuerte y retira a 180°:}} Una vez colocado en el tablero, \textbf{{frota con mucha firmeza}} usando una tarjeta de plástico (para que el adhesivo muerda la textura mate) y retira el Transfer Tape \textbf{{doblándolo casi 180° rasante al panel}}. \textit{{¡Guarda la tira transparente: sirve para varios pegados seguidos!}}
+  \item \textbf{{Usa la Cinta Transportadora transparente (Transfer Tape):}} Las piezas compuestas con letras o números sueltos \textbf{{llevan ya lámina transportadora transparente encima}}, listas para retirar el papel blanco trasero y pegar de una sola vez. Para las demás piezas o si divides etiquetas por separado, usa las \textbf{{tiras reutilizables}} incluidas en el sobre: pega una tira sobre el vinilo, frota con tarjeta, despega el soporte blanco y trasládalo al tablero.
+  \item \textbf{{Frota fuerte y retira a 180°:}} Una vez presentado en el panel, \textbf{{frota con mucha firmeza}} usando una tarjeta de plástico (para que el adhesivo se fije a la textura mate) y retira el Transfer Tape \textbf{{doblándolo casi 180° rasante a la madera}}. \textit{{¡Guarda la tira transparente: sirve para varios pegados seguidos!}}
 \end{{enumerate}}}}
 
 \SubHead{{4.3 ALCAYATAS Y GANCHOS (BOLSA E)}}
 {{\small Marca el punto de colgado, haz un agujero guía fino de \textbf{{Ø 2 mm}} (máx. 10 mm fondo) y enrosca las \textbf{{alcayatas cortas (12--16 mm, Bolsa E)}} sin atravesar los {thick_mm} mm. Para herramientas pesadas, usa los \textbf{{ganchos metálicos en «U» o «L»}} con tornillos cortos de la \textbf{{Bolsa D}}.}}
 
-\vspace{{1.5mm}}
-\begin{{trucoTaller}}[TRUCOS PRO DE COLGADO E IMANES ESTABILIZADORES ({zalati_cnt} IMANES BOLSA D)]
+\vspace{{2.5mm}}
+\begin{{trucoTaller}}[TRUCOS DE TALLER Y TOPES MAGNÉTICOS (BOLSA D)]
   {{\small
-  \begin{{itemize}}[leftmargin=13pt, itemsep=1.6pt, topsep=1pt, parsep=0pt]
-    \item \textbf{{Imanes anti-balanceo para sierra y pistola de silicona:}} Atornilla un pequeño \textbf{{imán redondo zalati (Bolsa D)}} a la altura de la hoja de la sierra o de la cuna metálica de la pistola para que hagan «clic» y no bailen al colgarlas (la pistola también encaja en una ranura de la rejilla de taladros).
+  \begin{{itemize}}
+    \item \textbf{{Topes magnéticos anti-balanceo:}} Atornilla un \textbf{{imán de neodimio (Bolsa D)}} a la altura de la hoja de la sierra o de la cuna metálica de la pistola de silicona para que hagan «clic» y no oscilen al colgarlas (la pistola también encaja en una ranura de la rejilla de taladros).
     \item \textbf{{Pista magnética útil ({magbar_act_cm} cm):}} Agrupa las herramientas metálicas en los \textbf{{{magbar_act_cm} cm centrales}} de cada barra de {magbar_w_cm} cm (los extremos de {magbar_ear_cm} cm son orejetas de atornillado sin imán).
-    \item \textbf{{Cúters, tijeras y llaves Allen:}} Dos alcayatas cortas sujetan cada cúter en horizontal; las tijeras de electricista van \textbf{{cerradas boca abajo}}; un estuche plegable de llaves Allen se imanta entero junto a las 5 llaves fijas (\textbf{{6-7}} a \textbf{{14-15}}).
+    \item \textbf{{Cúters, tijeras y llaves Allen:}} Dos alcayatas cortas sujetan cada cúter en horizontal; las tijeras de electricista cuelgan \textbf{{cerradas boca abajo}}; un estuche plegable de llaves Allen se imanta entero junto a las 5 llaves fijas (\textbf{{6-7}} a \textbf{{14-15}}).
   \end{{itemize}}}}
 \end{{trucoTaller}}
 
@@ -807,7 +805,7 @@ def _brother_half_label_tikz(
   \draw[black, line width=1.4pt] ({x0 + 2.0:.2f}, {warn_y0:.2f}) rectangle ({x1 - 2.0:.2f}, {warn_y0 + warn_h:.2f});
   \fill[black] ({x0 + 2.0:.2f}, {warn_y0:.2f}) rectangle ({x0 + 13.5:.2f}, {warn_y0 + warn_h:.2f});
   \node[anchor=center, text=white] at ({x0 + 7.75:.2f}, {warn_y0 + warn_h / 2.0:.2f}) {{\dinfont\fontsize{{9}}{{9.5}}\selectfont ¡STOP!}};
-  \node[anchor=west, text=black] at ({x0 + 14.8:.2f}, {warn_y0 + warn_h / 2.0:.2f}) {{\dinfont\fontsize{{9.2}}{{9.8}}\selectfont MÁX. 16 MM · NO USAR TORNILLOS AMAZON}};"""
+  \node[anchor=west, text=black] at ({x0 + 14.8:.2f}, {warn_y0 + warn_h / 2.0:.2f}) {{\dinfont\fontsize{{9.2}}{{9.8}}\selectfont MÁX. 16 MM · NO USAR TORNILLOS LARGOS}};"""
     else:
         body_y = y0 + hdr_h + 2.0
         warn_block = ""
@@ -896,7 +894,7 @@ def build_brother_stickers_latex(cfg: dict[str, Any]) -> str:
   \node[anchor=center] at ({lx1 - 14.15:.2f}, {s_y0 + 25.5:.2f}) {{\qrcode[height=16.5mm]{{{web_url}}}}};
   \node[anchor=center, text=black] at ({lx1 - 14.15:.2f}, {s_y0 + 37.8:.2f}) {{\dinfont\fontsize{{7.8}}{{8.2}}\selectfont {web_domain}}};
   \fill[black] ({lx0 + 1.6:.2f}, {s_y1 - 8.2:.2f}) rectangle ({lx1 - 1.6:.2f}, {s_y1 - 1.6:.2f});
-  \node[anchor=center, text=white] at ({(lx0 + lx1) / 2.0:.2f}, {s_y1 - 4.9:.2f}) {{\dinfont\fontsize{{9.5}}{{10}}\selectfont EDICIÓN REGALO · AMIGO INVISIBLE · CONFIGURACIÓN 100\% LIBRE}};"""
+  \node[anchor=center, text=white] at ({(lx0 + lx1) / 2.0:.2f}, {s_y1 - 4.9:.2f}) {{\dinfont\fontsize{{9.5}}{{10}}\selectfont EDICIÓN REGALO · AMIGO INVISIBLE · CONFIGURACIÓN MODULAR}};"""
 
     # Bottom-Right Full Quadrant: SOBRE VINILOS + TRANSFER TAPE (92.5 x 136.0 mm)
     v_bullets = "\n".join(rf"\item {_tex_escape(it)}" for it in bag_v["items"])

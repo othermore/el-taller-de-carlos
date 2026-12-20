@@ -44,8 +44,10 @@
 \definecolor{VerdeOk}{HTML}{15803D}
 
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4.5pt}
-\renewcommand{\arraystretch}{1.25}
+\setlength{\parskip}{3.8pt}
+\renewcommand{\arraystretch}{1.20}
+\setlist[itemize]{leftmargin=14pt, itemsep=1.5pt, topsep=1.0pt, partopsep=0pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=15pt, itemsep=1.8pt, topsep=1.0pt, partopsep=0pt, parsep=0pt}
 
 % --- Encabezado y Pie Industrial ---
 \pagestyle{fancy}
@@ -54,31 +56,32 @@
 \fancyhead[R]{\footnotesize\color{GrisMedio}MANUAL DE MONTAJE E INSTALACIÓN · SISTEMA MODULAR 161,8 $\times$ 80 CM}
 \renewcommand{\headrulewidth}{0.8pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{AmarilloMaiz}\leaders\hrule height \headrulewidth\hfill}}
-\fancyfoot[L]{\footnotesize\color{GrisMedio}Melamina Gris Gu (16 mm) · Configuración 100\% libre}
+\fancyfoot[L]{\footnotesize\color{GrisMedio}Melamina Gris Gu (16 mm) · Configuración modular libre}
 \fancyfoot[R]{\dinfont\fontsize{10.5}{11}\selectfont\color{GrisGu}PÁGINA \thepage}
 \renewcommand{\footrulewidth}{0.4pt}
 \renewcommand{\footrule}{\hbox to\headwidth{\color{GrisBorde}\leaders\hrule height \footrulewidth\hfill}}
 
 % --- Comandos de Maquetación ---
-\newcommand{\CheckBoxCell}{\color{GrisGu}$\square$}
+\newcommand{\CheckBoxCell}{\leavevmode\color{GrisGu}$\square$}
 
 \newcommand{\SectionHeader}[2]{%
+  \par\addvspace{13pt}%
   \noindent
-  \begin{tikzpicture}[baseline=(current bounding box.center)]
-    \fill[GrisGu] (0,0) rectangle (\textwidth, 0.92cm);
-    \fill[AmarilloMaiz] (0,0) rectangle (0.20cm, 0.92cm);
-    \fill[RojoTaller] (0.20cm, 0) rectangle (2.65cm, 0.92cm);
-    \node[anchor=center, text=white] at (1.42cm, 0.46cm) {\dinfont\fontsize{13.5}{14}\selectfont\textbf{#1}};
-    \node[anchor=west, text=BlancoVinilo] at (2.92cm, 0.46cm) {\dinfont\fontsize{15}{16}\selectfont\textbf{#2}};
-  \end{tikzpicture}
-  \vspace{4pt}
+  \begin{tikzpicture}[baseline=(current bounding box.south)]
+    \fill[GrisGu] (0,0) rectangle (\textwidth, 0.90cm);
+    \fill[AmarilloMaiz] (0,0) rectangle (0.20cm, 0.90cm);
+    \fill[RojoTaller] (0.20cm, 0) rectangle (2.65cm, 0.90cm);
+    \node[anchor=center, text=white] at (1.42cm, 0.45cm) {\dinfont\fontsize{13.5}{14}\selectfont\textbf{#1}};
+    \node[anchor=west, text=BlancoVinilo] at (2.92cm, 0.45cm) {\dinfont\fontsize{15}{16}\selectfont\textbf{#2}};
+  \end{tikzpicture}\par\nobreak\vspace{1.0pt}%
 }
 
 \newcommand{\SubHead}[1]{%
-  \vspace{3pt}\noindent
-  {\dinfont\fontsize{12.5}{13.5}\selectfont\color{GrisGu}\textbf{#1}}\\[-2pt]
-  {\color{AmarilloMaiz}\rule{2.4cm}{1.4pt}\color{GrisBorde}\rule{\dimexpr\textwidth-2.4cm}{0.5pt}}
-  \vspace{2pt}
+  \par\addvspace{11.5pt}%
+  {\setlength{\parskip}{0pt}%
+   \noindent{\dinfont\fontsize{12.5}{13.5}\selectfont\color{GrisGu}\textbf{#1}}\par\nobreak\nointerlineskip\vspace{2.2pt}%
+   \noindent{\color{AmarilloMaiz}\rule{2.4cm}{1.5pt}\color{GrisBorde}\rule{\dimexpr\textwidth-2.4cm}{0.5pt}}\par}%
+  \nobreak\vspace{-1.4pt}%
 }
 
 % --- Cajas tcolorbox Oficiales ---

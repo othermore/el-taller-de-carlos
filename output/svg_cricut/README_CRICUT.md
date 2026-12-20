@@ -26,7 +26,7 @@ Las 3 hojas `corte_*.svg` están recortadas exactamente al **bounding box ajusta
 
 - **`corte_rojo.svg` (3):** `04 PH` (Destornilladores PH1 · PH2), `12 HOR` (Etiqueta Brocas HORMIGÓN), `01` (Cabecera «EL TALLER DE»).
 - **`corte_blanco.svg` (6):** `02` (Cabecera «CARLOS»), `05 TXT` (MoKo 3/3 — LÁPICES y PEQ. HERRAMIENTAS), `04 PZ` (Destornilladores PZ1 · PZ2), `12 MET` (Etiqueta Brocas METAL), `11 5M` (Rótulo Flexómetro 5M), `14 CAL` (Calibres Llaves 6-7..14-15).
-- **`corte_amarillo_maiz.svg` (12):** `16` (Martillo de Madera (10 × 30 cm)), `06` (Llave Inglesa (200 mm)), `04 PLA` (Destornillador PLANO), `07` (Alicates Universales (180 mm)), `11` (Flexómetro (5m)), `08` (Tijeras de Electricista (140 mm · Cerradas)), `14` (Juego de 5 Llaves Fijas (6-7 a 14-15 · pista 24,5 cm)), `05 MID` (MoKo 2/3 — Siluetas Abajo (plástico 4,5 cm)), `04 TRX` (Destornillador TORX), `12 MAD` (Etiqueta Brocas MADERA), `05 FRT` (MoKo 3/3 — Marco 1/4+3/4 (bolsillo 7,5 cm)), `05 TOP` (MoKo 1/3 — Siluetas Arriba (madera)).
+- **`corte_amarillo_maiz.svg` (12):** `16` (Martillo de Madera (10 × 30 cm)), `06` (Llave Inglesa (200 mm)), `04 PLA` (Destornillador PLANO), `07` (Alicates Universales (180 mm)), `11` (Flexómetro (5m)), `08` (Tijeras de Electricista (140 mm)), `14` (Juego de 5 Llaves Fijas (6-7 a 14-15)), `05 MID` (MoKo 2/3 — Siluetas Abajo (plástico 4,5 cm)), `04 TRX` (Destornillador TORX), `12 MAD` (Etiqueta Brocas MADERA), `05 FRT` (MoKo 3/3 — Marco 1/4+3/4 (bolsillo 7,5 cm)), `05 TOP` (MoKo 1/3 — Siluetas Arriba (madera)).
 
 ## 2. Catálogo de las 16 Piezas Individuales (Escala 1:1)
 
@@ -39,13 +39,13 @@ Las 3 hojas `corte_*.svg` están recortadas exactamente al **bounding box ajusta
 | `05_fondo_caja_moko.svg` | Kit 3 Vinilos Caja MoKo (1/4 Lápices + 3/4 Pequeñas Herramientas) | Amarillo + Blanco | Sí | `135.0 × 170.0 mm` | **`13.50 × 15.95 cm`** |
 | `06_llave_inglesa.svg` | Llave Inglesa (200 mm) | Amarillo | Sí | `58.0 × 200.0 mm` | **`5.13 × 19.22 cm`** |
 | `07_alicates_universales.svg` | Alicates Universales (180 mm) | Amarillo | Sí | `56.0 × 180.0 mm` | **`5.08 × 17.47 cm`** |
-| `08_tijeras_electricista.svg` | Tijeras de Electricista (140 mm · Cerradas) | Amarillo | Sí | `56.0 × 140.0 mm` | **`5.29 × 13.25 cm`** |
+| `08_tijeras_electricista.svg` | Tijeras de Electricista (140 mm) | Amarillo | Sí | `56.0 × 140.0 mm` | **`5.29 × 13.25 cm`** |
 | `09_cuter_grande.svg` | Cúter Grande (18 mm · Horizontal) | Amarillo | Bajo demanda | `136.0 × 34.0 mm` | **`13.42 × 3.11 cm`** |
 | `10_cuter_pequeno.svg` | Cúter Pequeño (9 mm · Horizontal) | Amarillo | Bajo demanda | `104.0 × 20.0 mm` | **`10.17 × 1.60 cm`** |
 | `11_flexometro.svg` | Flexómetro (5m) | Amarillo + Blanco | Sí | `82.0 × 78.0 mm` | **`7.91 × 7.42 cm`** |
-| `12_etiquetas_brocas.svg` | Etiquetas Tricolor de Brocas (24,2 cm para pista magnética de 24,5 cm) | Amarillo + Blanco + Rojo | Sí | `242.0 × 28.0 mm` | **`24.20 × 2.63 cm`** |
-| `13_pistola_silicona.svg` | Pistola de Silicona (Vertical · Rótulo sobre Cartucho) | Amarillo + Rojo | Bajo demanda | `118.0 × 250.0 mm` | **`10.80 × 24.56 cm`** |
-| `14_juego_llaves_fijas.svg` | Juego de 5 Llaves Fijas (6-7 a 14-15 · pista 24,5 cm) | Amarillo + Blanco | Sí | `172.0 × 222.0 mm` | **`17.03 × 21.12 cm`** |
+| `12_etiquetas_brocas.svg` | Etiquetas Tricolor de Brocas (HORMIGÓN · MADERA · METAL) | Amarillo + Blanco + Rojo | Sí | `242.0 × 28.0 mm` | **`24.20 × 2.63 cm`** |
+| `13_pistola_silicona.svg` | Pistola de Silicona (Vertical) | Amarillo + Rojo | Bajo demanda | `118.0 × 250.0 mm` | **`10.80 × 24.56 cm`** |
+| `14_juego_llaves_fijas.svg` | Juego de 5 Llaves Fijas (6-7 a 14-15) | Amarillo + Blanco | Sí | `172.0 × 222.0 mm` | **`17.03 × 21.12 cm`** |
 | `15_juego_llaves_allen.svg` | Estuche Plegable Llaves Allen (Magnético) | Amarillo + Blanco | Bajo demanda | `62.0 × 178.0 mm` | **`5.66 × 17.48 cm`** |
 | `16_martillo.svg` | Martillo de Madera (10 × 30 cm) | Amarillo | Sí | `100.0 × 300.0 mm` | **`9.60 × 29.20 cm`** |
 

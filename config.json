@@ -186,7 +186,7 @@
       "short_screw_spec": "3,5 x 15 mm o 4 x 16 mm (Bolsa D - NO usar tornillos largos originales)"
     },
     "zalati_neodymium_magnets": {
-      "description": "12 imanes redondos de neodimio con orificio avellanado para atornillar (2 tope anti-balanceo para sierra y pistola de silicona + 10 libres para llaves, puntas o tornillería)",
+      "description": "12 imanes redondos de neodimio con orificio avellanado para atornillar (topes anti-balanceo para herramientas colgadas y puntos magnéticos para llaves, puntas o tornillería)",
       "count": 12,
       "diameter_mm": 16.0,
       "thickness_mm": 5.0,
@@ -222,7 +222,7 @@
     {
       "id": "hw_moko_box",
       "type": "moko_magnetic_box",
-      "label": "Caja MoKo (12,5×12 cm · bolsillo 7,5 + respaldo 4,5)",
+      "label": "Caja Organizadora MoKo (12,5 × 12 cm)",
       "panel_id": "panel_2",
       "x_mm": 54.0,
       "y_mm": 668.0,
@@ -242,7 +242,7 @@
     {
       "id": "hw_magbar_2_wrenches",
       "type": "magnetic_bar_30cm",
-      "label": "Barra Magnética 1 — Llaves y Allen (31×2,2 cm · imán 24,5 cm)",
+      "label": "Barra Magnética 1 — Llaves (31 × 2,2 cm)",
       "panel_id": "panel_3",
       "x_mm": 80.0,
       "y_mm": 485.0,
@@ -252,7 +252,7 @@
     {
       "id": "hw_magbar_1_brocas",
       "type": "magnetic_bar_30cm",
-      "label": "Barra Magnética 2 — Brocas (31×2,2 cm · imán 24,5 cm)",
+      "label": "Barra Magnética 2 — Brocas (31 × 2,2 cm)",
       "panel_id": "panel_3",
       "x_mm": 80.0,
       "y_mm": 706.0,
@@ -262,7 +262,7 @@
     {
       "id": "hw_magbar_3_allen",
       "type": "magnetic_bar_30cm",
-      "label": "Barra Magnética 3 — Uso Libre (31×2,2 cm · imán 24,5 cm)",
+      "label": "Barra Magnética 3 — Auxiliar (31 × 2,2 cm)",
       "panel_id": "panel_4",
       "x_mm": 43.5,
       "y_mm": 706.0,
@@ -392,7 +392,7 @@
     {
       "id": "08_tijeras_electricista",
       "filename": "08_tijeras_electricista.svg",
-      "name": "Tijeras de Electricista (140 mm · Cerradas)",
+      "name": "Tijeras de Electricista (140 mm)",
       "color_key": "vinyl_maize_yellow_matte",
       "preinstalled": false,
       "panel_id": "panel_1",
@@ -450,7 +450,7 @@
     {
       "id": "12_etiquetas_brocas",
       "filename": "12_etiquetas_brocas.svg",
-      "name": "Etiquetas Tricolor de Brocas (24,2 cm para pista magnética de 24,5 cm)",
+      "name": "Etiquetas Tricolor de Brocas (HORMIGÓN · MADERA · METAL)",
       "color_key": "vinyl_maize_yellow_matte",
       "multicolor": true,
       "preinstalled": false,
@@ -471,7 +471,7 @@
     {
       "id": "13_pistola_silicona",
       "filename": "13_pistola_silicona.svg",
-      "name": "Pistola de Silicona (Vertical · Rótulo sobre Cartucho)",
+      "name": "Pistola de Silicona (Vertical)",
       "color_key": "vinyl_maize_yellow_matte",
       "label_color_key": "vinyl_red_matte",
       "layered_multicolor": true,
@@ -488,7 +488,7 @@
     {
       "id": "14_juego_llaves_fijas",
       "filename": "14_juego_llaves_fijas.svg",
-      "name": "Juego de 5 Llaves Fijas (6-7 a 14-15 · pista 24,5 cm)",
+      "name": "Juego de 5 Llaves Fijas (6-7 a 14-15)",
       "color_key": "vinyl_maize_yellow_matte",
       "label_color_key": "vinyl_white_matte",
       "preinstalled": false,
@@ -572,11 +572,11 @@
       "title": "Fijación Soporte de Taladros",
       "subtitle": "Anclaje pasante reforzado para el soporte metálico Yeabett de 39 cm",
       "items": [
-        "4x Tornillos métricos pasantes M5 x 25 mm (o M6) — se usan 2 en los colisos centrales si los 2 exteriores van con los tirafondos a pared, o los 4 si se monta independiente",
+        "4x Tornillos métricos pasantes M5 x 25 mm (o M6) — se usan 2 en los colisos centrales si los 2 exteriores van con los tirafondos a pared, o los 4 si se monta a otra altura",
         "4x Arandelas de ala ancha (reparto de carga por detrás del tablero)",
         "4x Tuercas métricas M5 (o M6)"
       ],
-      "usage_step": "Paso 1 y Paso 2 (Panel 3 — Superior)"
+      "usage_step": "Paso 1 y Paso 2 (Rejilla de taladros)"
     },
     {
       "code": "BOLSA D",
@@ -584,9 +584,9 @@
       "subtitle": "Fijación sobre melamina de 16 mm SIN atravesar el tablero",
       "items": [
         "Tirafondos cortos 3,5 x 15 mm / 4 x 16 mm (para 3 barras magnéticas, portadestornilladores, imanes y ganchos)",
-        "12x Imanes redondos de neodimio zalati avellanados (topes anti-balanceo para herramientas colgadas y puntos magnéticos libres para llaves, puntas o tornillos)"
+        "12x Imanes redondos de neodimio avellanados (topes anti-balanceo para herramientas colgadas y puntos magnéticos atornillables para llaves, puntas o tornillos)"
       ],
-      "warning": "USAR EXCLUSIVAMENTE ESTOS TIRAFONDOS CORTOS. Descartar los tornillos largos incluidos en las cajas originales de Amazon.",
+      "warning": "USAR EXCLUSIVAMENTE ESTOS TIRAFONDOS CORTOS. Descartar los tornillos largos incluidos en las cajas originales de los soportes.",
       "usage_step": "Paso 2 y Paso 4"
     },
     {
@@ -594,7 +594,7 @@
       "title": "Ganchos y Adhesivos",
       "subtitle": "Fijación de la caja MoKo, colgado de herramientas y refuerzo",
       "items": [
-        "Cinta de doble cara extrafuerte (fijación recomendada para pegar firme la caja plástica MoKo a la melamina)",
+        "Cinta de doble cara extrafuerte (para fijar la caja organizadora MoKo a la melamina)",
         "Surtido de alcayatas / ganchos roscados de rosca corta (~12–16 mm)",
         "2–4x Ganchos metálicos atornillables en «U» o «L» (sierra, pistola de silicona, herramientas pesadas)",
         "1x Tubo pequeño de adhesivo de montaje polímero (refuerzo opcional)"
@@ -606,10 +606,10 @@
       "title": "Pack Tricolor de Vinilos + Cinta Transportadora",
       "subtitle": "Vinilo permanente mate en 3 colores (Amarillo Maíz, Blanco y Rojo) + Transfer Tape",
       "items": [
-        "Siluetas universales en Amarillo Maíz (martillo, llave inglesa, alicates, tijeras, flexómetro 5M, 5 llaves fijas y kit de 3 vinilos para la caja MoKo) + calibres en Blanco",
+        "Siluetas en Amarillo Maíz (martillo, llave inglesa, alicates, tijeras, flexómetro 5M, 5 llaves fijas y kit de 3 vinilos para la caja MoKo) + calibres en Blanco",
         "Código de 3 colores para distinguir al instante brocas (HORMIGÓN / MADERA / METAL) y puntas de destornillador (PLANO / PH / PZ / TORX)",
-        "Cinta transportadora transparente (Transfer Tape): algunas piezas con letras sueltas ya vienen preparadas con ella puesta + tiras reutilizables incluidas",
-        "Nota: «EL TALLER DE CARLOS» ya va preinstalado; usa el Vale final para pedir gratis las siluetas a medida de tus herramientas específicas (sierra, pistola de silicona, cúters, llaves Allen u otras)"
+        "Cinta transportadora transparente (Transfer Tape): las piezas con letras sueltas ya llevan lámina puesta encima + tiras reutilizables incluidas",
+        "El rótulo «EL TALLER DE CARLOS» ya viene instalado en su tablero; usa el Vale final para encargar a medida las siluetas de tus herramientas (sierra, pistola de silicona, cúters, llaves Allen u otras)"
       ],
       "usage_step": "Paso 4 (Personalización libre)"
     }

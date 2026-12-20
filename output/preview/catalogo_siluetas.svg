@@ -207,7 +207,7 @@
   <rect x="1180" y="422" width="360" height="10" fill="#1F2225"/>
   <rect x="1190" y="403" width="30" height="22" rx="4" fill="#F4B41A"/>
   <text x="1205" y="419" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="16" fill="#1F2225" text-anchor="middle">08</text>
-  <text x="1228" y="419" font-family="Helvetica Neue" font-weight="bold" font-size="12.5" fill="#F9FAFB">Tijeras de Electricista (140 mm · C…</text>
+  <text x="1228" y="419" font-family="Helvetica Neue" font-weight="bold" font-size="12.5" fill="#F9FAFB">Tijeras de Electricista (140 mm)</text>
   <rect x="1190" y="440" width="340" height="178" rx="4" fill="#2B2E31"/>
   <line x1="1246.667" y1="440" x2="1246.667" y2="618" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.8"/>
   <line x1="1303.333" y1="440" x2="1303.333" y2="618" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.8"/>
@@ -306,7 +306,7 @@
   <rect x="1180" y="714" width="360" height="10" fill="#1F2225"/>
   <rect x="1190" y="695" width="30" height="22" rx="4" fill="#F4B41A"/>
   <text x="1205" y="711" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="16" fill="#1F2225" text-anchor="middle">12</text>
-  <text x="1228" y="711" font-family="Helvetica Neue" font-weight="bold" font-size="12.5" fill="#F9FAFB">Etiquetas Tricolor de Brocas (24,2 …</text>
+  <text x="1228" y="711" font-family="Helvetica Neue" font-weight="bold" font-size="12.5" fill="#F9FAFB">Etiquetas Tricolor de Brocas (HORMI…</text>
   <rect x="1190" y="732" width="340" height="178" rx="4" fill="#2B2E31"/>
   <line x1="1246.667" y1="732" x2="1246.667" y2="910" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.8"/>
   <line x1="1303.333" y1="732" x2="1303.333" y2="910" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.8"/>
@@ -336,7 +336,7 @@
   <rect x="34" y="1006" width="360" height="10" fill="#1F2225"/>
   <rect x="44" y="987" width="30" height="22" rx="4" fill="#F4B41A"/>
   <text x="59" y="1003" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="16" fill="#1F2225" text-anchor="middle">13</text>
-  <text x="82" y="1003" font-family="Helvetica Neue" font-weight="bold" font-size="12.5" fill="#F9FAFB">Pistola de Silicona (Vertical · Rót…</text>
+  <text x="82" y="1003" font-family="Helvetica Neue" font-weight="bold" font-size="12.5" fill="#F9FAFB">Pistola de Silicona (Vertical)</text>
   <rect x="44" y="1024" width="340" height="178" rx="4" fill="#2B2E31"/>
   <line x1="100.667" y1="1024" x2="100.667" y2="1202" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.8"/>
   <line x1="157.333" y1="1024" x2="157.333" y2="1202" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.8"/>

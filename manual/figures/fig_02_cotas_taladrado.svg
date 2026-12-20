@@ -81,7 +81,7 @@
   <rect x="308" y="232" width="300" height="28" rx="4" fill="#FEF2F2" stroke="#D62828" stroke-width="1.2"/>
   <text x="458" y="250" font-family="Helvetica Neue" font-weight="bold" font-size="9.6" fill="#991B1B" text-anchor="middle">MARGEN: 3,5 mm/lado · MARCAR CON LA REJILLA REAL</text>
   <rect x="308" y="270" width="300" height="74" rx="5" fill="#FFFBEB" stroke="#F4B41A" stroke-width="1.3"/>
-  <text x="318" y="287" font-family="Helvetica Neue" font-weight="bold" font-size="9.6" fill="#92400E">OPCIÓN A (RECOMENDADA — Arriba en y = 14 mm):</text>
+  <text x="318" y="287" font-family="Helvetica Neue" font-weight="bold" font-size="9.6" fill="#92400E">OPCIÓN A (Enrasada arriba en y = 14 mm):</text>
   <circle cx="323" cy="302" r="4" fill="#D62828"/>
   <text x="332" y="305" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">2 exteriores (35–36 cm · ~2 cm al borde): a pared (Bolsa A)</text>
   <circle cx="323" cy="319" r="4" fill="#F4B41A"/>
