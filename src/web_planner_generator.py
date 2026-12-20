@@ -557,6 +557,13 @@ def _build_index_html(cfg: dict[str, Any]) -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, nocache" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="gptbot" content="noindex, nofollow" />
+  <meta name="ccbot" content="noindex, nofollow" />
+  <meta name="anthropic-ai" content="noindex, nofollow" />
+  <meta name="perplexitybot" content="noindex, nofollow" />
   <title>Configurador 1:1 — {full_title} ({domain})</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -3064,6 +3071,38 @@ def generate_web_planner(
 
     nojekyll_path = web_dir / ".nojekyll"
     nojekyll_path.write_text("", encoding="utf-8")
+
+    robots_lines = [
+        "# Bloqueo total de indexación para buscadores y agentes de IA",
+    ]
+    for agent in [
+        "Googlebot",
+        "Google-Extended",
+        "GoogleOther",
+        "Bingbot",
+        "DuckDuckBot",
+        "GPTBot",
+        "ChatGPT-User",
+        "OAI-SearchBot",
+        "ClaudeBot",
+        "Claude-Web",
+        "anthropic-ai",
+        "PerplexityBot",
+        "Perplexity-User",
+        "CCBot",
+        "Bytespider",
+        "Applebot",
+        "Applebot-Extended",
+        "Meta-ExternalAgent",
+        "Meta-ExternalFetcher",
+        "FacebookBot",
+        "Amazonbot",
+        "Cohere-ai",
+        "*",
+    ]:
+        robots_lines.extend([f"User-agent: {agent}", "Disallow: /", ""])
+    robots_path = web_dir / "robots.txt"
+    robots_path.write_text("\n".join(robots_lines), encoding="utf-8")
 
     readme_path = web_dir / "README_DEPLOY.md"
     readme_path.write_text(_build_deploy_readme(cfg), encoding="utf-8")

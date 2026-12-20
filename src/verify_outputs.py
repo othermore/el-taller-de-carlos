@@ -731,6 +731,16 @@ def verify_phase_3(cfg: dict[str, Any]) -> list[str]:
         if fpath.name == "index.html":
             if re.search(r'(?:href|src)="/', txt):
                 errors.append("Root-relative path found in output/web/index.html (must be ./ relative)")
+            if 'name="robots"' not in txt or "noindex" not in txt or "nofollow" not in txt:
+                errors.append("output/web/index.html missing meta robots noindex, nofollow directive")
+
+    robots_file = web_dir / "robots.txt"
+    if not robots_file.is_file():
+        errors.append("Missing output/web/robots.txt anti-crawler file")
+    else:
+        rtxt = robots_file.read_text(encoding="utf-8")
+        if "User-agent: *" not in rtxt or "Disallow: /" not in rtxt or "GPTBot" not in rtxt:
+            errors.append("output/web/robots.txt missing Disallow: / or AI crawler rules")
 
     # 4. Dynamic catalog sync check (all 16 vinyls + hardware + zalati + split sub-labels)
     catalog_data = json.loads((web_dir / "data" / "catalog.json").read_text(encoding="utf-8"))
