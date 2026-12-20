@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Configurador 1:1 — EL TALLER DE CARLOS (taller.kidux.org)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">1:1</div>
+      <div>
+        <div class="brand-title"><span class="red">EL TALLER DE</span> <span class="white">CARLOS</span></div>
+        <div class="brand-sub">Planificador Interactivo Modular · 161,8 × 80 cm · <span id="domainBadge">taller.kidux.org</span></div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <label class="ctrl-group" title="Elige en qué tablero va el rótulo preinstalado">
+        <span class="ctrl-label">Cabecera</span>
+        <select id="headerPanelSelect">
+          <option value="panel_1">Panel 1</option>
+          <option value="panel_2" selected>Panel 2</option>
+          <option value="panel_3">Panel 3</option>
+          <option value="panel_4">Panel 4</option>
+        </select>
+      </label>
+
+      <label class="ctrl-group" title="Rejilla visual de referencia">
+        <span class="ctrl-label">Rejilla</span>
+        <select id="gridSelect">
+          <option value="0">Sin rejilla</option>
+          <option value="10" selected>1 cm</option>
+          <option value="50">5 cm</option>
+        </select>
+      </label>
+
+      <label class="ctrl-group" title="Ajuste magnético al mover o rotar">
+        <span class="ctrl-label">Imán</span>
+        <select id="snapSelect">
+          <option value="5" selected>5 mm</option>
+          <option value="1">1 mm</option>
+          <option value="0">Libre</option>
+        </select>
+      </label>
+
+      <button id="btnClearance" class="btn btn-toggle active" title="Mostrar espacio de taladros y destornilladores reales">
+        <span class="dot"></span> Espacio herramientas
+      </button>
+      <button id="btnXray" class="btn btn-toggle" title="Atenuar soportes metálicos para ver y mover vinilos debajo">
+        Rayos X
+      </button>
+
+      <div class="btn-group">
+        <button id="btnUndo" class="btn" title="Deshacer (Ctrl/Cmd+Z)">↶</button>
+        <button id="btnRedo" class="btn" title="Rehacer (Ctrl/Cmd+Y)">↷</button>
+      </div>
+
+      <div class="btn-group">
+        <button id="btnZoomOut" class="btn" title="Alejar">−</button>
+        <button id="btnZoomFit" class="btn" title="Ajustar a pantalla">Ajustar</button>
+        <button id="btnZoomIn" class="btn" title="Acercar">+</button>
+      </div>
+
+      <div class="btn-group actions-right">
+        <button id="btnExample" class="btn" title="Cargar la propuesta orientativa del manual">Ejemplo</button>
+        <button id="btnClear" class="btn" title="Dejar solo los 4 paneles y el título preinstalado">Vaciar</button>
+        <button id="btnDimensions" class="btn btn-accent" title="Ver tabla de cotas en cm para taladrar y pegar">Cotas de Montaje</button>
+        <button id="btnExportPng" class="btn" title="Descargar imagen PNG de alta resolución">PNG</button>
+        <button id="btnShare" class="btn btn-primary" title="Copiar enlace de tu diseño para mandar por WhatsApp">Compartir</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Left Catalog Drawer -->
+    <aside class="sidebar" id="catalogSidebar">
+      <div class="sidebar-header">
+        <h2>Catálogo de Piezas</h2>
+        <span class="pill-count" id="placedCounter">0 colocadas</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="hardware">Soportes</button>
+        <button class="tab" data-tab="initial">Sobre Inicial</button>
+        <button class="tab" data-tab="vale">Vale Gratis</button>
+        <button class="tab" data-tab="custom">+ Propia</button>
+      </div>
+
+      <div id="catalogList" class="catalog-list"></div>
+
+      <form id="customToolForm" class="custom-form hidden">
+        <h3>Añadir herramienta propia (1:1)</h3>
+        <p class="form-hint">Crea una caja o silueta a escala real de cualquier herramienta tuya (sargento, nivel, dinamométrica...) para comprobar dónde cabe y pedir su vinilo.</p>
+        <label>
+          <span>Nombre de la herramienta</span>
+          <input type="text" id="customName" placeholder="Ej: Sargento 45 cm" maxlength="40" required />
+        </label>
+        <div class="form-row">
+          <label>
+            <span>Ancho (cm)</span>
+            <input type="number" id="customWidth" value="8" min="1.5" max="39" step="0.5" required />
+          </label>
+          <label>
+            <span>Alto (cm)</span>
+            <input type="number" id="customHeight" value="35" min="1.5" max="78" step="0.5" required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            <span>Forma</span>
+            <select id="customShape">
+              <option value="rect">Rectángulo técnico</option>
+              <option value="vertical">Silueta vertical</option>
+              <option value="horizontal">Silueta horizontal</option>
+            </select>
+          </label>
+          <label>
+            <span>Color vinilo</span>
+            <select id="customColor">
+              <option value="#F4B41A">Amarillo Maíz</option>
+              <option value="#F4F4F0">Blanco Mate</option>
+              <option value="#D62828">Rojo Mate</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">+ Añadir al Panel</button>
+        <div id="customSavedList" class="custom-saved-list"></div>
+      </form>
+    </aside>
+
+    <!-- Center Interactive 1:1 Canvas -->
+    <main class="stage-wrap">
+      <div class="status-ribbon" id="statusRibbon">
+        <span class="status-info" id="statusSummary">Arrastra o gira cualquier soporte y silueta · Escala real 1:1 (4 paneles de 39,7 × 80 cm + juntas de 1 cm)</span>
+        <span class="status-alerts" id="globalAlertsBadge"></span>
+      </div>
+
+      <div class="canvas-viewport" id="canvasViewport">
+        <div class="canvas-inner" id="canvasInner">
+          <svg id="plannerSvg" xmlns="http://www.w3.org/2000/svg" viewBox="-50 -70 1718 930"></svg>
+          <!-- Floating quick action bar over selected piece -->
+          <div id="floatingBar" class="floating-bar hidden">
+            <button data-act="rot-90" title="Girar -90° (Shift+R)">↺ −90°</button>
+            <button data-act="rot+90" title="Girar +90° (R)">↻ +90°</button>
+            <button data-act="rot180" title="Girar 180°">180°</button>
+            <button data-act="flip" title="Voltear horizontalmente (Espejo)">⇄ Espejo</button>
+            <button data-act="split" id="fbSplitBtn" class="hidden" title="Separar en etiquetas independientes">✂ Separar</button>
+            <button data-act="remove" class="danger" title="Devolver al cajón (Supr)">✕</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Inspector Panel -->
+    <aside class="inspector" id="inspectorPanel">
+      <div class="inspector-header">
+        <h2>Inspector de Pieza</h2>
+      </div>
+      <div id="inspectorEmpty" class="inspector-empty">
+        <p><strong>Toca o haz clic</strong> sobre cualquier soporte o vinilo del panel para:</p>
+        <ul>
+          <li>Ver y editar sus cotas exactas <strong>X / Y en cm</strong> desde el borde del tablero.</li>
+          <li><strong>Rotar libremente (0°–360°)</strong> desde el tirador circular <strong>⟳</strong>, con botones rápidos o la tecla <code>R</code>.</li>
+          <li>Voltear en <strong>espejo</strong>, separar etiquetas o devolver al cajón.</li>
+        </ul>
+        <div class="tip-box">
+          <strong>Atajos:</strong> Flechas <code>±5 mm</code> (<code>Shift</code> <code>±1 mm</code>) · <code>R</code> girar <code>+90°</code> · <code>Supr</code> quitar · <code>Ctrl/Cmd+Z</code> deshacer.
+        </div>
+      </div>
+
+      <div id="inspectorContent" class="inspector-content hidden">
+        <div class="insp-title-row">
+          <span class="insp-badge" id="inspBadge">Vinilo</span>
+          <h3 id="inspName">—</h3>
+        </div>
+        <div class="insp-meta" id="inspPanelInfo">Panel 1 · 10,0 × 20,0 cm</div>
+
+        <div id="inspAlerts" class="insp-alerts"></div>
+
+        <div class="insp-section">
+          <div class="insp-section-title">Posición exacta en el panel (borde rotado)</div>
+          <div class="coord-grid">
+            <label>
+              <span>X izq. (cm)</span>
+              <input type="number" id="inspX" step="0.1" />
+            </label>
+            <label>
+              <span>Y sup. (cm)</span>
+              <input type="number" id="inspY" step="0.1" />
+            </label>
+          </div>
+          <div class="coord-mm-readout" id="inspMmReadout">X: 0 mm · Y: 0 mm · Ocupación: 0 × 0 mm</div>
+        </div>
+
+        <div class="insp-section">
+          <div class="insp-section-title">Rotación y Orientación (desde el centro)</div>
+          <div class="rot-quick-row">
+            <button class="btn-sm" id="inspRotM90">↺ −90°</button>
+            <button class="btn-sm" id="inspRotP90">↻ +90°</button>
+            <button class="btn-sm" id="inspRot180">180°</button>
+            <button class="btn-sm" id="inspRotReset">0°</button>
+          </div>
+          <div class="rot-fine-row">
+            <button class="btn-sm" id="inspRotM15">−15°</button>
+            <input type="range" id="inspAngleRange" min="0" max="359" step="1" value="0" />
+            <button class="btn-sm" id="inspRotP15">+15°</button>
+          </div>
+          <div class="rot-num-row">
+            <label class="inline-num">
+              <span>Ángulo (°)</span>
+              <input type="number" id="inspAngleNum" min="0" max="359" step="1" value="0" />
+            </label>
+            <button class="btn-sm" id="inspFlipBtn">⇄ Espejo</button>
+          </div>
+        </div>
+
+        <div class="insp-actions">
+          <button id="inspSplitBtn" class="btn btn-accent full-width hidden">✂ Separar en etiquetas individuales</button>
+          <button id="inspDuplicateBtn" class="btn full-width hidden">+ Duplicar pieza</button>
+          <button id="inspRemoveBtn" class="btn btn-danger full-width">Devolver al cajón</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal: Hoja de Cotas de Montaje -->
+  <div id="dimensionsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <h2>Hoja de Cotas de Mi Diseño (Escala 1:1)</h2>
+          <p>Medidas exactas en <strong>cm</strong> desde el borde izquierdo (X) y superior (Y) de cada tablero (incluyendo rotación).</p>
+        </div>
+        <div class="modal-head-actions">
+          <button id="btnPrintDimensions" class="btn btn-primary">Imprimir / Guardar PDF</button>
+          <button class="btn modal-close" data-close="dimensionsModal">Cerrar</button>
+        </div>
+      </div>
+      <div id="dimensionsBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Compartir Enlace WhatsApp -->
+  <div id="shareModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2>Compartir Tu Diseño</h2>
+          <p>Envía este enlace por WhatsApp para guardar tu distribución o pedir tus siluetas a medida del Vale.</p>
+        </div>
+        <button class="btn modal-close" data-close="shareModal">Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <div class="share-url-row">
+          <input type="text" id="shareUrlInput" readonly />
+          <button id="btnCopyShareUrl" class="btn btn-primary">Copiar enlace</button>
+        </div>
+        <div id="shareSummaryBox" class="share-summary"></div>
+        <div class="share-cta-row">
+          <a id="btnWhatsAppShare" class="btn btn-whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./data/catalog_bundle.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
