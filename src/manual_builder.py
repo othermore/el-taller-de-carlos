@@ -931,9 +931,69 @@ def build_brother_stickers_latex(cfg: dict[str, Any]) -> str:
   \node[fill=white, inner sep=1.2pt, text=black] at ({lx0 + 13.0:.2f}, {by_mid:.2f}) {{\fontsize{{6.4}}{{6.8}}\selectfont $\blacktriangleright$ CORTAR POR AQUÍ}};
   \node[fill=white, inner sep=1.2pt, text=black] at ({lx1 - 8.5:.2f}, {by_mid:.2f}) {{\fontsize{{6.4}}{{6.8}}\selectfont $\blacktriangleleft$}};"""
 
+    # Page 2 — Top-Left Full Quadrant ONLY (leaving the other 3 quadrants 100% blank/reusable!):
+    # Master Box Lid Sticker ("CONTENIDO DE LA CAJA: SOPORTES + BOLSAS A-F")
+    b_y0, b_y1 = m_out, qh - m_seam  # 8.0 .. 144.0 (136.0 mm full quadrant, width 92.5 mm)
+    box_bags_lines = "\n".join(
+        rf"\item[$\square$] \textbf{{{_tex_escape(b['code'])}:}} {_tex_escape(b['title'])} {{\fontsize{{6.4}}{{7.4}}\selectfont · {_tex_escape(b['usage_step'])}}}"
+        for b in cfg["kit_bags"]
+        if b["code"].strip().upper() != "SOBRE VINILOS"
+    )
+    box_card = rf"""  % --- ETIQUETA TAPA DE CAJA PRINCIPAL ({lx0:.2f},{b_y0:.2f})..({lx1:.2f},{b_y1:.2f}) ---
+  \draw[black, line width=1.6pt] ({lx0:.2f}, {b_y0:.2f}) rectangle ({lx1:.2f}, {b_y1:.2f});
+  \fill[black] ({lx0:.2f}, {b_y0:.2f}) rectangle ({lx1:.2f}, {b_y0 + 21.5:.2f});
+  \node[anchor=west, text=white] at ({lx0 + 3.4:.2f}, {b_y0 + 4.4:.2f}) {{\dinfont\fontsize{{8.8}}{{9.2}}\selectfont SISTEMA MODULAR DE TALLER · 161,8 $\times$ 80 CM · ESCALA 1:1}};
+  \node[anchor=west, text=white] at ({lx0 + 3.2:.2f}, {b_y0 + 11.8:.2f}) {{\dinfont\fontsize{{20.5}}{{21}}\selectfont EL TALLER DE CARLOS}};
+  \node[anchor=west, text=white] at ({lx0 + 3.4:.2f}, {b_y0 + 17.8:.2f}) {{\sffamily\bfseries\fontsize{{7.5}}{{8.2}}\selectfont CAJA DE SOPORTES, ÚTILES Y TORNILLERÍA (BOLSAS A--F)}};
+
+  % Sección 1: Soportes y útiles físicos sueltos en la caja
+  \fill[black] ({lx0 + 2.8:.2f}, {b_y0 + 23.8:.2f}) rectangle ({lx1 - 2.8:.2f}, {b_y0 + 28.8:.2f});
+  \node[anchor=west, text=white] at ({lx0 + 4.4:.2f}, {b_y0 + 26.3:.2f}) {{\dinfont\fontsize{{9.2}}{{9.6}}\selectfont 1. SOPORTES Y ÚTILES INCLUIDOS EN ESTA CAJA}};
+  \node[anchor=north west, inner sep=0pt] at ({lx0 + 3.4:.2f}, {b_y0 + 30.6:.2f}) {{%
+    \begin{{minipage}}{{{col_w - 6.8:.2f}mm}}
+      \begin{{itemize}}[leftmargin=10pt, itemsep=1.5pt, topsep=0pt, parsep=0pt]
+        \fontsize{{7.3}}{{8.6}}\selectfont
+        \item[$\square$] \textbf{{1x Rejilla 4 taladros}} (acero negro, 39 $\times$ 4,5 cm · fondo 19 cm)
+        \item[$\square$] \textbf{{1x Portadestornilladores PARFCO}} (acero negro, 35 cm · 25 agujeros)
+        \item[$\square$] \textbf{{3x Barras magnéticas}} (31 $\times$ 2,2 cm · pista magnética 24,5 cm)
+        \item[$\square$] \textbf{{1x Caja organizadora MoKo}} (12,5 $\times$ 12 cm · vinilos ya instalados)
+        \item[$\square$] \textbf{{1x Juego de 4 espátulas plásticas}} (8 a 15 $\times$ 18 cm)
+      \end{{itemize}}
+    \end{{minipage}}
+  }};
+
+  % Sección 2: Las 6 bolsas clasificadas dentro de la caja
+  \fill[black] ({lx0 + 2.8:.2f}, {b_y0 + 61.5:.2f}) rectangle ({lx1 - 2.8:.2f}, {b_y0 + 66.5:.2f});
+  \node[anchor=west, text=white] at ({lx0 + 4.4:.2f}, {b_y0 + 64.0:.2f}) {{\dinfont\fontsize{{9.2}}{{9.6}}\selectfont 2. BOLSAS DE TORNILLERÍA Y FIJACIÓN (BOLSAS A--F)}};
+  \node[anchor=north west, inner sep=0pt] at ({lx0 + 3.4:.2f}, {b_y0 + 68.3:.2f}) {{%
+    \begin{{minipage}}{{{col_w - 6.8:.2f}mm}}
+      \begin{{itemize}}[leftmargin=10pt, itemsep=1.6pt, topsep=0pt, parsep=0pt]
+        \fontsize{{7.1}}{{8.4}}\selectfont
+        {box_bags_lines}
+      \end{{itemize}}
+    \end{{minipage}}
+  }};
+
+  % Pie con QR + recordatorio de tableros y carpeta
+  \draw[black, line width=0.8pt] ({lx0 + 2.8:.2f}, {b_y1 - 28.0:.2f}) -- ({lx1 - 2.8:.2f}, {b_y1 - 28.0:.2f});
+  \node[anchor=west, text=black] at ({lx0 + 3.4:.2f}, {b_y1 - 17.2:.2f}) {{%
+    \begin{{minipage}}{{63.5mm}}
+      \fontsize{{7.1}}{{8.5}}\selectfont
+      \textbf{{COMPLETAN TU KIT (FUERA DE LA CAJA):}}\\
+      $\bullet$ \textbf{{4 Tableros}} Melamina Gris Gu (39,7 $\times$ 80 cm).\\
+      $\bullet$ \textbf{{Carpeta}} con Manual, Tarjetón Vale y Vinilos.\\
+      Configurador 1:1 en \textbf{{{web_domain}}}.
+    \end{{minipage}}
+  }};
+  \node[anchor=center] at ({lx1 - 12.8:.2f}, {b_y1 - 18.2:.2f}) {{\qrcode[height=15.0mm]{{{web_url}}}}};
+  \node[anchor=center, text=black] at ({lx1 - 12.8:.2f}, {b_y1 - 8.4:.2f}) {{\dinfont\fontsize{{7.5}}{{7.9}}\selectfont {web_domain}}};
+  \fill[black] ({lx0:.2f}, {b_y1 - 6.2:.2f}) rectangle ({lx1:.2f}, {b_y1:.2f});
+  \node[anchor=west, text=white] at ({lx0 + 3.2:.2f}, {b_y1 - 3.1:.2f}) {{\dinfont\fontsize{{8.4}}{{8.8}}\selectfont EDICIÓN REGALO · AMIGO INVISIBLE}};
+  \node[anchor=east, text=white] at ({lx1 - 3.2:.2f}, {b_y1 - 3.1:.2f}) {{\dinfont\fontsize{{8.4}}{{8.8}}\selectfont CAJA PRINCIPAL 1/1}};"""
+
     return rf"""% ==============================================================================
-% PEGATINAS BOLSAS A4 (4 x 105 x 148.5 mm) — BROTHER MFC-L2710DW (Láser B/N)
-% Márgenes seguros: >= {m_out:.1f} mm exteriores A4, >= {m_seam:.1f} mm a cortes x=105 / y=148.5
+% PEGATINAS BOLSAS Y CAJA A4 (4 x 105 x 148.5 mm) — BROTHER MFC-L2710DW (Láser B/N)
+% Hoja 1: Bolsas A-F + Sobre Vinilos | Hoja 2: Etiqueta Caja (3 cuadrantes libres)
 % ==============================================================================
 \documentclass[10pt,a4paper]{{article}}
 
@@ -959,6 +1019,7 @@ def build_brother_stickers_latex(cfg: dict[str, Any]) -> str:
 \setlength{{\parindent}}{{0pt}}
 
 \begin{{document}}
+\null
 \begin{{tikzpicture}}[remember picture, overlay, shift={{(current page.north west)}}, x=1mm, y=-1mm]
 {card_a}
 {card_b}
@@ -968,6 +1029,11 @@ def build_brother_stickers_latex(cfg: dict[str, Any]) -> str:
 {card_f}
 {vinyl_card}
 {cut_marks}
+\end{{tikzpicture}}
+\newpage
+\null
+\begin{{tikzpicture}}[remember picture, overlay, shift={{(current page.north west)}}, x=1mm, y=-1mm]
+{box_card}
 \end{{tikzpicture}}
 \end{{document}}
 """

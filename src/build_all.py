@@ -80,7 +80,7 @@ def run_phase_2(
     for key, fpath in figs.items():
         print(f"    -> {key}: {fpath} ({fpath.stat().st_size / 1024:.1f} KB)")
 
-    print("2/2 Generando los 3 PDFs LaTeX (Manual 7p, Vale 1p cartulina, Pegatinas Brother 1p) y PNGs...")
+    print("2/2 Generando los 3 PDFs LaTeX (Manual 7p, Vale 1p cartulina, Pegatinas Brother 2p) y PNGs...")
     result = build_manual_pdf(cfg, manual_dir, output_manual_dir)
     print(f"    -> Fuente LaTeX: {result['tex_path']}")
     print(
@@ -92,7 +92,7 @@ def run_phase_2(
         f"({result['vale_pdf'].stat().st_size / 1024:.1f} KB)"
     )
     print(
-        f"    -> Pegatinas Brother (1 pág): {result['brother_pdf']} "
+        f"    -> Pegatinas Brother (2 págs): {result['brother_pdf']} "
         f"({result['brother_pdf'].stat().st_size / 1024:.1f} KB)"
     )
     print(

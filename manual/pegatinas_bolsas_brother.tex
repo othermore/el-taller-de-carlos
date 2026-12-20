@@ -1,6 +1,6 @@
 % ==============================================================================
-% PEGATINAS BOLSAS A4 (4 x 105 x 148.5 mm) — BROTHER MFC-L2710DW (Láser B/N)
-% Márgenes seguros: >= 8.0 mm exteriores A4, >= 4.5 mm a cortes x=105 / y=148.5
+% PEGATINAS BOLSAS Y CAJA A4 (4 x 105 x 148.5 mm) — BROTHER MFC-L2710DW (Láser B/N)
+% Hoja 1: Bolsas A-F + Sobre Vinilos | Hoja 2: Etiqueta Caja (3 cuadrantes libres)
 % ==============================================================================
 \documentclass[10pt,a4paper]{article}
 
@@ -26,6 +26,7 @@
 \setlength{\parindent}{0pt}
 
 \begin{document}
+\null
 \begin{tikzpicture}[remember picture, overlay, shift={(current page.north west)}, x=1mm, y=-1mm]
   % --- BOLSA A (8.00,8.00)..(100.50,71.25) ---
   \draw[black, line width=1.1pt] (8.00, 8.00) rectangle (100.50, 71.25);
@@ -193,5 +194,65 @@
   \draw[black, dashed, line width=0.75pt] (8.00, 222.75) -- (100.50, 222.75);
   \node[fill=white, inner sep=1.2pt, text=black] at (21.00, 222.75) {\fontsize{6.4}{6.8}\selectfont $\blacktriangleright$ CORTAR POR AQUÍ};
   \node[fill=white, inner sep=1.2pt, text=black] at (92.00, 222.75) {\fontsize{6.4}{6.8}\selectfont $\blacktriangleleft$};
+\end{tikzpicture}
+\newpage
+\null
+\begin{tikzpicture}[remember picture, overlay, shift={(current page.north west)}, x=1mm, y=-1mm]
+  % --- ETIQUETA TAPA DE CAJA PRINCIPAL (8.00,8.00)..(100.50,144.00) ---
+  \draw[black, line width=1.6pt] (8.00, 8.00) rectangle (100.50, 144.00);
+  \fill[black] (8.00, 8.00) rectangle (100.50, 29.50);
+  \node[anchor=west, text=white] at (11.40, 12.40) {\dinfont\fontsize{8.8}{9.2}\selectfont SISTEMA MODULAR DE TALLER · 161,8 $\times$ 80 CM · ESCALA 1:1};
+  \node[anchor=west, text=white] at (11.20, 19.80) {\dinfont\fontsize{20.5}{21}\selectfont EL TALLER DE CARLOS};
+  \node[anchor=west, text=white] at (11.40, 25.80) {\sffamily\bfseries\fontsize{7.5}{8.2}\selectfont CAJA DE SOPORTES, ÚTILES Y TORNILLERÍA (BOLSAS A--F)};
+
+  % Sección 1: Soportes y útiles físicos sueltos en la caja
+  \fill[black] (10.80, 31.80) rectangle (97.70, 36.80);
+  \node[anchor=west, text=white] at (12.40, 34.30) {\dinfont\fontsize{9.2}{9.6}\selectfont 1. SOPORTES Y ÚTILES INCLUIDOS EN ESTA CAJA};
+  \node[anchor=north west, inner sep=0pt] at (11.40, 38.60) {%
+    \begin{minipage}{85.70mm}
+      \begin{itemize}[leftmargin=10pt, itemsep=1.5pt, topsep=0pt, parsep=0pt]
+        \fontsize{7.3}{8.6}\selectfont
+        \item[$\square$] \textbf{1x Rejilla 4 taladros} (acero negro, 39 $\times$ 4,5 cm · fondo 19 cm)
+        \item[$\square$] \textbf{1x Portadestornilladores PARFCO} (acero negro, 35 cm · 25 agujeros)
+        \item[$\square$] \textbf{3x Barras magnéticas} (31 $\times$ 2,2 cm · pista magnética 24,5 cm)
+        \item[$\square$] \textbf{1x Caja organizadora MoKo} (12,5 $\times$ 12 cm · vinilos ya instalados)
+        \item[$\square$] \textbf{1x Juego de 4 espátulas plásticas} (8 a 15 $\times$ 18 cm)
+      \end{itemize}
+    \end{minipage}
+  };
+
+  % Sección 2: Las 6 bolsas clasificadas dentro de la caja
+  \fill[black] (10.80, 69.50) rectangle (97.70, 74.50);
+  \node[anchor=west, text=white] at (12.40, 72.00) {\dinfont\fontsize{9.2}{9.6}\selectfont 2. BOLSAS DE TORNILLERÍA Y FIJACIÓN (BOLSAS A--F)};
+  \node[anchor=north west, inner sep=0pt] at (11.40, 76.30) {%
+    \begin{minipage}{85.70mm}
+      \begin{itemize}[leftmargin=10pt, itemsep=1.6pt, topsep=0pt, parsep=0pt]
+        \fontsize{7.1}{8.4}\selectfont
+        \item[$\square$] \textbf{BOLSA A:} Anclaje a Pared {\fontsize{6.4}{7.4}\selectfont · Paso 3 (Colgado en pared)}
+\item[$\square$] \textbf{BOLSA B:} Separadores Traseros y de Junta {\fontsize{6.4}{7.4}\selectfont · Paso 3 (Detrás de cada esquina y entre paneles)}
+\item[$\square$] \textbf{BOLSA C:} Fijación Soporte de Taladros {\fontsize{6.4}{7.4}\selectfont · Paso 1 y Paso 2 (Rejilla de taladros)}
+\item[$\square$] \textbf{BOLSA D:} Tornillería Corta e Imanes {\fontsize{6.4}{7.4}\selectfont · Paso 2 y Paso 4}
+\item[$\square$] \textbf{BOLSA E:} Cintas de Montaje y Carrocero {\fontsize{6.4}{7.4}\selectfont · Pasos 1, 2 y 3}
+\item[$\square$] \textbf{BOLSA F:} Alcayatas y Ganchos {\fontsize{6.4}{7.4}\selectfont · Paso 4 (Colgado libre)}
+      \end{itemize}
+    \end{minipage}
+  };
+
+  % Pie con QR + recordatorio de tableros y carpeta
+  \draw[black, line width=0.8pt] (10.80, 116.00) -- (97.70, 116.00);
+  \node[anchor=west, text=black] at (11.40, 126.80) {%
+    \begin{minipage}{63.5mm}
+      \fontsize{7.1}{8.5}\selectfont
+      \textbf{COMPLETAN TU KIT (FUERA DE LA CAJA):}\\
+      $\bullet$ \textbf{4 Tableros} Melamina Gris Gu (39,7 $\times$ 80 cm).\\
+      $\bullet$ \textbf{Carpeta} con Manual, Tarjetón Vale y Vinilos.\\
+      Configurador 1:1 en \textbf{taller.kidux.org}.
+    \end{minipage}
+  };
+  \node[anchor=center] at (87.70, 125.80) {\qrcode[height=15.0mm]{https://taller.kidux.org}};
+  \node[anchor=center, text=black] at (87.70, 135.60) {\dinfont\fontsize{7.5}{7.9}\selectfont taller.kidux.org};
+  \fill[black] (8.00, 137.80) rectangle (100.50, 144.00);
+  \node[anchor=west, text=white] at (11.20, 140.90) {\dinfont\fontsize{8.4}{8.8}\selectfont EDICIÓN REGALO · AMIGO INVISIBLE};
+  \node[anchor=east, text=white] at (97.30, 140.90) {\dinfont\fontsize{8.4}{8.8}\selectfont CAJA PRINCIPAL 1/1};
 \end{tikzpicture}
 \end{document}

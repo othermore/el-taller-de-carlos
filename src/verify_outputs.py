@@ -577,12 +577,12 @@ def verify_phase_2(cfg: dict[str, Any]) -> list[str]:
             if not fpath.read_bytes()[:5] == b"%PDF-":
                 errors.append(f"Invalid PDF header in diagram: {fpath}")
 
-    # 2. All 3 separated PDFs (7p Manual, 1p Vale cardstock, 1p Brother B&W Stickers)
+    # 2. All 3 separated PDFs (7p Manual, 1p Vale cardstock, 2p Brother B&W Stickers)
     brother_pdf_name = str(cfg["sticker_sheet_brother"]["output_pdf"])
     pdf_jobs = [
         ("EL_TALLER_DE_CARLOS_Manual.pdf", "EL_TALLER_DE_CARLOS_Manual.log", 7),
         ("VALE_SILUETAS_CARLOS_A4.pdf", "VALE_SILUETAS_CARLOS_A4.log", 1),
-        (brother_pdf_name, f"{Path(brother_pdf_name).stem}.log", 1),
+        (brother_pdf_name, f"{Path(brother_pdf_name).stem}.log", 2),
     ]
     if not tex_path.is_file() or tex_path.stat().st_size == 0:
         errors.append(f"Missing or empty LaTeX source: {tex_path}")
@@ -638,11 +638,12 @@ def verify_phase_2(cfg: dict[str, Any]) -> list[str]:
             if ppng.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
                 errors.append(f"Invalid PNG signature in {ppng}")
 
-    brother_png = out_manual_dir / "pegatinas_brother_page_01.png"
-    if not brother_png.is_file() or brother_png.stat().st_size < 10_000:
-        errors.append(f"Missing or small Brother sticker audit PNG: {brother_png}")
-    elif brother_png.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
-        errors.append(f"Invalid PNG signature in {brother_png}")
+    for b_idx in (1, 2):
+        brother_png = out_manual_dir / f"pegatinas_brother_page_0{b_idx}.png"
+        if not brother_png.is_file() or brother_png.stat().st_size < 10_000:
+            errors.append(f"Missing or small Brother sticker audit PNG: {brother_png}")
+        elif brother_png.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
+            errors.append(f"Invalid PNG signature in {brother_png}")
 
     # 4. Dynamic MoKo re-parameterization test on LaTeX builder (125 -> 145 mm)
     with DEFAULT_CONFIG_PATH.open("r", encoding="utf-8") as fh:
@@ -856,7 +857,7 @@ def main() -> int:
             for err in p2_errors:
                 print(f"  - {err}")
         else:
-            print("[FASE 2] OK — 0 errores (4 figuras PDF + Manual 7p + Vale 1p + Brother 1p + PNGs + test MoKo)")
+            print("[FASE 2] OK — 0 errores (4 figuras PDF + Manual 7p + Vale 1p + Brother 2p + PNGs + test MoKo)")
         all_errors.extend(p2_errors)
 
     if args.all or args.phase == 3:
