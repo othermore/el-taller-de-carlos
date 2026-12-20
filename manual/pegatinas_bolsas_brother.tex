@@ -1,0 +1,196 @@
+% ==============================================================================
+% PEGATINAS BOLSAS A4 (4 x 105 x 148.5 mm) — BROTHER MFC-L2710DW (Láser B/N)
+% Márgenes seguros: >= 8.0 mm exteriores A4, >= 4.5 mm a cortes x=105 / y=148.5
+% ==============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper, margin=0mm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish, es-noshorthands]{babel}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{qrcode}
+
+\setmainfont{Helvetica Neue}
+\setsansfont{Helvetica Neue}
+\newfontfamily\dinfont[
+  Path=/System/Library/Fonts/Supplemental/,
+  BoldFont=DIN Condensed Bold.ttf,
+  Ligatures=TeX,
+  LetterSpace=3.0
+]{DIN Condensed Bold.ttf}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay, shift={(current page.north west)}, x=1mm, y=-1mm]
+  % --- BOLSA A (8.00,8.00)..(100.50,71.25) ---
+  \draw[black, line width=1.1pt] (8.00, 8.00) rectangle (100.50, 71.25);
+  \fill[black] (8.00, 8.00) rectangle (100.50, 19.20);
+  \node[anchor=west, text=white] at (10.60, 12.30) {\dinfont\fontsize{15.5}{16}\selectfont BOLSA A};
+  \node[anchor=west, text=white] at (10.60, 16.80) {\sffamily\bfseries\fontsize{7.2}{7.8}\selectfont Anclaje a Pared};
+  \node[anchor=east, text=white] at (98.10, 12.50) {\dinfont\fontsize{8.2}{8.8}\selectfont EL TALLER DE CARLOS};
+  \node[anchor=north west, inner sep=0pt] at (10.40, 21.20) {%
+    \begin{minipage}{87.70mm}
+      \begin{itemize}[leftmargin=8pt, itemsep=1.2pt, topsep=0pt, parsep=0pt]
+        \fontsize{7.1}{8.4}\selectfont
+        \item 16x Tacos multimaterial Fischer DuoPower $\varnothing$ 8 x 40 mm
+\item 16x Tirafondos de pared 5 x 60 mm (o 5 x 70 mm)
+\item 16x Tapatornillos gris antracita / negro
+      \end{itemize}
+    \end{minipage}
+  };
+  \draw[black, line width=0.6pt] (8.00, 65.05) -- (100.50, 65.05);
+  \node[anchor=west, text=black] at (10.40, 68.15) {\fontsize{6.8}{7.2}\selectfont\textbf{USO:} Paso 3 (Colgado en pared)};
+  \node[anchor=east, text=black] at (98.10, 68.15) {\fontsize{6.8}{7.2}\selectfont $\square$ OK};
+  % --- BOLSA B (8.00,77.25)..(100.50,144.00) ---
+  \draw[black, line width=1.1pt] (8.00, 77.25) rectangle (100.50, 144.00);
+  \fill[black] (8.00, 77.25) rectangle (100.50, 88.45);
+  \node[anchor=west, text=white] at (10.60, 81.55) {\dinfont\fontsize{15.5}{16}\selectfont BOLSA B};
+  \node[anchor=west, text=white] at (10.60, 86.05) {\sffamily\bfseries\fontsize{7.2}{7.8}\selectfont Separadores Traseros y de Junta};
+  \node[anchor=east, text=white] at (98.10, 81.75) {\dinfont\fontsize{8.2}{8.8}\selectfont EL TALLER DE CARLOS};
+  \node[anchor=north west, inner sep=0pt] at (10.40, 90.45) {%
+    \begin{minipage}{87.70mm}
+      \begin{itemize}[leftmargin=8pt, itemsep=1.2pt, topsep=0pt, parsep=0pt]
+        \fontsize{7.1}{8.4}\selectfont
+        \item 16x Separadores traseros (tuercas M8/M10 o arandelas gruesas de 6–8 mm)
+\item Separadores de junta de 10 mm (1 cm) para alinear los 4 tableros sin medir
+      \end{itemize}
+    \end{minipage}
+  };
+  \draw[black, line width=0.6pt] (8.00, 137.80) -- (100.50, 137.80);
+  \node[anchor=west, text=black] at (10.40, 140.90) {\fontsize{6.8}{7.2}\selectfont\textbf{USO:} Paso 3 (Detrás de cada esquina y entre paneles)};
+  \node[anchor=east, text=black] at (98.10, 140.90) {\fontsize{6.8}{7.2}\selectfont $\square$ OK};
+  % --- BOLSA C (109.50,8.00)..(202.00,71.25) ---
+  \draw[black, line width=1.1pt] (109.50, 8.00) rectangle (202.00, 71.25);
+  \fill[black] (109.50, 8.00) rectangle (202.00, 19.20);
+  \node[anchor=west, text=white] at (112.10, 12.30) {\dinfont\fontsize{15.5}{16}\selectfont BOLSA C};
+  \node[anchor=west, text=white] at (112.10, 16.80) {\sffamily\bfseries\fontsize{7.2}{7.8}\selectfont Fijación Soporte de Taladros};
+  \node[anchor=east, text=white] at (199.60, 12.50) {\dinfont\fontsize{8.2}{8.8}\selectfont EL TALLER DE CARLOS};
+  \node[anchor=north west, inner sep=0pt] at (111.90, 21.20) {%
+    \begin{minipage}{87.70mm}
+      \begin{itemize}[leftmargin=8pt, itemsep=1.2pt, topsep=0pt, parsep=0pt]
+        \fontsize{7.1}{8.4}\selectfont
+        \item 4x Tornillos métricos pasantes M5 x 25 mm (o M6) — se usan 2 en los colisos centrales si los 2 exteriores van con los tirafondos a pared, o los 4 si se monta independiente
+\item 4x Arandelas de ala ancha (reparto de carga por detrás del tablero)
+\item 4x Tuercas métricas M5 (o M6)
+      \end{itemize}
+    \end{minipage}
+  };
+  \draw[black, line width=0.6pt] (109.50, 65.05) -- (202.00, 65.05);
+  \node[anchor=west, text=black] at (111.90, 68.15) {\fontsize{6.8}{7.2}\selectfont\textbf{USO:} Paso 1 y Paso 2 (Panel 3 — Superior)};
+  \node[anchor=east, text=black] at (199.60, 68.15) {\fontsize{6.8}{7.2}\selectfont $\square$ OK};
+  % --- BOLSA E (109.50,77.25)..(202.00,144.00) ---
+  \draw[black, line width=1.1pt] (109.50, 77.25) rectangle (202.00, 144.00);
+  \fill[black] (109.50, 77.25) rectangle (202.00, 88.45);
+  \node[anchor=west, text=white] at (112.10, 81.55) {\dinfont\fontsize{15.5}{16}\selectfont BOLSA E};
+  \node[anchor=west, text=white] at (112.10, 86.05) {\sffamily\bfseries\fontsize{7.2}{7.8}\selectfont Ganchos y Adhesivos};
+  \node[anchor=east, text=white] at (199.60, 81.75) {\dinfont\fontsize{8.2}{8.8}\selectfont EL TALLER DE CARLOS};
+  \node[anchor=north west, inner sep=0pt] at (111.90, 90.45) {%
+    \begin{minipage}{87.70mm}
+      \begin{itemize}[leftmargin=8pt, itemsep=1.2pt, topsep=0pt, parsep=0pt]
+        \fontsize{7.1}{8.4}\selectfont
+        \item Cinta de doble cara extrafuerte (fijación recomendada para pegar firme la caja plástica MoKo a la melamina)
+\item Surtido de alcayatas / ganchos roscados de rosca corta (\textasciitilde{}12–16 mm)
+\item 2–4x Ganchos metálicos atornillables en «U» o «L» (sierra, pistola de silicona, herramientas pesadas)
+\item 1x Tubo pequeño de adhesivo de montaje polímero (refuerzo opcional)
+      \end{itemize}
+    \end{minipage}
+  };
+  \draw[black, line width=0.6pt] (109.50, 137.80) -- (202.00, 137.80);
+  \node[anchor=west, text=black] at (111.90, 140.90) {\fontsize{6.8}{7.2}\selectfont\textbf{USO:} Paso 2 y Paso 4};
+  \node[anchor=east, text=black] at (199.60, 140.90) {\fontsize{6.8}{7.2}\selectfont $\square$ OK};
+  % --- BOLSA D (8.00,153.00)..(100.50,219.75) ---
+  \draw[black, line width=1.1pt] (8.00, 153.00) rectangle (100.50, 219.75);
+  \fill[black] (8.00, 153.00) rectangle (100.50, 164.20);
+  \node[anchor=west, text=white] at (10.60, 157.30) {\dinfont\fontsize{15.5}{16}\selectfont BOLSA D};
+  \node[anchor=west, text=white] at (10.60, 161.80) {\sffamily\bfseries\fontsize{7.2}{7.8}\selectfont Tornillería Corta e Imanes};
+  \node[anchor=east, text=white] at (98.10, 157.50) {\dinfont\fontsize{8.2}{8.8}\selectfont EL TALLER DE CARLOS};
+  \draw[black, line width=1.4pt] (10.00, 165.60) rectangle (98.50, 174.00);
+  \fill[black] (10.00, 165.60) rectangle (21.50, 174.00);
+  \node[anchor=center, text=white] at (15.75, 169.80) {\dinfont\fontsize{9}{9.5}\selectfont ¡STOP!};
+  \node[anchor=west, text=black] at (22.80, 169.80) {\dinfont\fontsize{9.2}{9.8}\selectfont MÁX. 16 MM · NO USAR TORNILLOS AMAZON};
+  \node[anchor=north west, inner sep=0pt] at (10.40, 175.60) {%
+    \begin{minipage}{87.70mm}
+      \begin{itemize}[leftmargin=8pt, itemsep=1.2pt, topsep=0pt, parsep=0pt]
+        \fontsize{7.1}{8.4}\selectfont
+        \item Tirafondos cortos 3,5 x 15 mm / 4 x 16 mm (para 3 barras magnéticas, portadestornilladores, imanes y ganchos)
+\item 12x Imanes redondos de neodimio zalati avellanados (topes anti-balanceo para herramientas colgadas y puntos magnéticos libres para llaves, puntas o tornillos)
+      \end{itemize}
+    \end{minipage}
+  };
+  \draw[black, line width=0.6pt] (8.00, 213.55) -- (100.50, 213.55);
+  \node[anchor=west, text=black] at (10.40, 216.65) {\fontsize{6.8}{7.2}\selectfont\textbf{USO:} Paso 2 y Paso 4};
+  \node[anchor=east, text=black] at (98.10, 216.65) {\fontsize{6.8}{7.2}\selectfont $\square$ OK};
+  % --- SELLO REGALO KIT MODULAR (8.00,225.75)..(100.50,289.00) ---
+  \draw[black, line width=1.6pt] (8.00, 225.75) rectangle (100.50, 289.00);
+  \draw[black, line width=0.6pt] (9.60, 227.35) rectangle (98.90, 287.40);
+  \fill[black] (9.60, 227.35) rectangle (98.90, 237.95);
+  \node[anchor=center, text=white] at (54.25, 232.65) {\dinfont\fontsize{13.5}{14}\selectfont SISTEMA MODULAR DE TALLER · ESCALA 1:1};
+  \node[anchor=west, text=black] at (12.50, 248.25) {\dinfont\fontsize{16}{17}\selectfont EL TALLER DE};
+  \node[anchor=west, text=black] at (12.20, 261.25) {\dinfont\fontsize{31}{32}\selectfont CARLOS};
+  \node[anchor=west, text=black] at (12.50, 272.25) {\sffamily\bfseries\fontsize{7.4}{8.6}\selectfont\begin{minipage}{57mm}
+    4 Tableros Melamina Gris Gu (161,8 $\times$ 80 cm)\\
+    Configurador web 1:1: \textbf{taller.kidux.org}
+  \end{minipage}};
+  \draw[black, line width=0.8pt] (76.00, 240.75) rectangle (96.70, 266.75);
+  \node[anchor=center] at (86.35, 251.25) {\qrcode[height=16.5mm]{https://taller.kidux.org}};
+  \node[anchor=center, text=black] at (86.35, 263.55) {\dinfont\fontsize{7.8}{8.2}\selectfont taller.kidux.org};
+  \fill[black] (9.60, 280.80) rectangle (98.90, 287.40);
+  \node[anchor=center, text=white] at (54.25, 284.10) {\dinfont\fontsize{9.5}{10}\selectfont EDICIÓN REGALO · AMIGO INVISIBLE · CONFIGURACIÓN 100\% LIBRE};
+  % --- SOBRE VINILOS + TRANSFER TAPE FULL QUADRANT (109.50,153.00)..(202.00,289.00) ---
+  \draw[black, line width=1.6pt] (109.50, 153.00) rectangle (202.00, 289.00);
+  \fill[black] (109.50, 153.00) rectangle (202.00, 173.00);
+  \node[anchor=west, text=white] at (113.00, 160.20) {\dinfont\fontsize{22}{23}\selectfont SOBRE VINILOS};
+  \node[anchor=west, text=white] at (113.00, 167.50) {\sffamily\bfseries\fontsize{8.4}{9.0}\selectfont Pack Tricolor Permanente + Transfer Tape};
+  \draw[black, line width=1.1pt] (112.50, 176.00) rectangle (199.00, 187.50);
+  \node[anchor=center, text=black, align=center] at (155.75, 181.75) {%
+    \begin{minipage}{84mm}
+      \centering\fontsize{7.8}{9.0}\selectfont
+      \textbf{3 COLORES MATE:} Amarillo Maíz (siluetas) · Blanco (calibres y \textbf{Lápices / Peq. Herr.}) · Rojo (acentos). \textbf{¡Incluye Transfer Tape reutilizable!}
+    \end{minipage}
+  };
+  \node[anchor=north west, inner sep=0pt] at (113.00, 191.00) {%
+    \begin{minipage}{85.50mm}
+      \begin{itemize}[leftmargin=9pt, itemsep=3.0pt, topsep=0pt, parsep=0pt]
+        \fontsize{7.9}{9.6}\selectfont
+        \item Siluetas universales en Amarillo Maíz (martillo, llave inglesa, alicates, tijeras, flexómetro 5M, 5 llaves fijas y kit de 3 vinilos para la caja MoKo) + calibres en Blanco
+\item Código de 3 colores para distinguir al instante brocas (HORMIGÓN / MADERA / METAL) y puntas de destornillador (PLANO / PH / PZ / TORX)
+\item Cinta transportadora transparente (Transfer Tape): algunas piezas con letras sueltas ya vienen preparadas con ella puesta + tiras reutilizables incluidas
+\item Nota: «EL TALLER DE CARLOS» ya va preinstalado; usa el Vale final para pedir gratis las siluetas a medida de tus herramientas específicas (sierra, pistola de silicona, cúters, llaves Allen u otras)
+      \end{itemize}
+    \end{minipage}
+  };
+  % Footer with mini QR to taller.kidux.org + Transfer Tape tip
+  \draw[black, line width=0.9pt] (112.50, 260.50) -- (199.00, 260.50);
+  \node[anchor=west, text=black] at (113.00, 271.50) {%
+    \begin{minipage}{63mm}
+      \fontsize{7.5}{9.0}\selectfont
+      \textbf{CONSEJO DE PEGADO (PASO 4):}\\
+      Limpia con alcohol, frota fuerte con tarjeta de plástico y retira el Transfer Tape doblado a 180°.\\
+      Prueba tu diseño 1:1 en \textbf{taller.kidux.org}.
+    \end{minipage}
+  };
+  \node[anchor=center] at (189.00, 270.50) {\qrcode[height=15.5mm]{https://taller.kidux.org}};
+  \node[anchor=center, text=black] at (189.00, 280.50) {\dinfont\fontsize{7.6}{8.0}\selectfont taller.kidux.org};
+  \fill[black] (109.50, 282.80) rectangle (202.00, 289.00);
+  \node[anchor=west, text=white] at (112.70, 285.90) {\fontsize{7.2}{7.6}\selectfont\textbf{USO:} Paso 4 (Personalización libre)};
+  \node[anchor=east, text=white] at (198.80, 285.90) {\dinfont\fontsize{8.2}{8.6}\selectfont EL TALLER DE CARLOS};
+  % --- Marcas de corte con tijera a 74.25 mm en los 3 cuadrantes partidos ---
+  % Cuadrante Sup-Izq (y = 74.25 mm)
+  \draw[black, dashed, line width=0.75pt] (8.00, 74.25) -- (100.50, 74.25);
+  \node[fill=white, inner sep=1.2pt, text=black] at (21.00, 74.25) {\fontsize{6.4}{6.8}\selectfont $\blacktriangleright$ CORTAR POR AQUÍ};
+  \node[fill=white, inner sep=1.2pt, text=black] at (92.00, 74.25) {\fontsize{6.4}{6.8}\selectfont $\blacktriangleleft$};
+  % Cuadrante Sup-Der (y = 74.25 mm)
+  \draw[black, dashed, line width=0.75pt] (109.50, 74.25) -- (202.00, 74.25);
+  \node[fill=white, inner sep=1.2pt, text=black] at (122.50, 74.25) {\fontsize{6.4}{6.8}\selectfont $\blacktriangleright$ CORTAR POR AQUÍ};
+  \node[fill=white, inner sep=1.2pt, text=black] at (193.50, 74.25) {\fontsize{6.4}{6.8}\selectfont $\blacktriangleleft$};
+  % Cuadrante Inf-Izq (y = 222.75 mm)
+  \draw[black, dashed, line width=0.75pt] (8.00, 222.75) -- (100.50, 222.75);
+  \node[fill=white, inner sep=1.2pt, text=black] at (21.00, 222.75) {\fontsize{6.4}{6.8}\selectfont $\blacktriangleright$ CORTAR POR AQUÍ};
+  \node[fill=white, inner sep=1.2pt, text=black] at (92.00, 222.75) {\fontsize{6.4}{6.8}\selectfont $\blacktriangleleft$};
+\end{tikzpicture}
+\end{document}

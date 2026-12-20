@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="242.00mm" height="28.00mm" viewBox="0 0 242.00 28.00">
+  <g id="layer_silhouette">
+    <path fill="#D62828" fill-rule="evenodd" stroke="none" id="drill_bracket_1" d="M 0 22.3 C 0 21.858 0.358 21.5 0.8 21.5 L 2.6 21.5 C 2.931 21.5 3.2 21.769 3.2 22.1 L 3.2 24.1 C 3.2 24.376 3.424 24.6 3.7 24.6 L 70.3 24.6 C 70.576 24.6 70.8 24.376 70.8 24.1 L 70.8 22.1 C 70.8 21.769 71.069 21.5 71.4 21.5 L 73.2 21.5 C 73.642 21.5 74 21.858 74 22.3 L 74 26.8 C 74 27.463 73.463 28 72.8 28 L 1.2 28 C 0.537 28 0 27.463 0 26.8 Z"/>
+    <path fill="#F4B41A" fill-rule="evenodd" stroke="none" id="drill_bracket_2" d="M 84 22.3 C 84 21.858 84.358 21.5 84.8 21.5 L 86.6 21.5 C 86.931 21.5 87.2 21.769 87.2 22.1 L 87.2 24.1 C 87.2 24.376 87.424 24.6 87.7 24.6 L 154.3 24.6 C 154.576 24.6 154.8 24.376 154.8 24.1 L 154.8 22.1 C 154.8 21.769 155.069 21.5 155.4 21.5 L 157.2 21.5 C 157.642 21.5 158 21.858 158 22.3 L 158 26.8 C 158 27.463 157.463 28 156.8 28 L 85.2 28 C 84.537 28 84 27.463 84 26.8 Z"/>
+    <path fill="#F4F4F0" fill-rule="evenodd" stroke="none" id="drill_bracket_3" d="M 168 22.3 C 168 21.858 168.358 21.5 168.8 21.5 L 170.6 21.5 C 170.931 21.5 171.2 21.769 171.2 22.1 L 171.2 24.1 C 171.2 24.376 171.424 24.6 171.7 24.6 L 238.3 24.6 C 238.576 24.6 238.8 24.376 238.8 24.1 L 238.8 22.1 C 238.8 21.769 239.069 21.5 239.4 21.5 L 241.2 21.5 C 241.642 21.5 242 21.858 242 22.3 L 242 26.8 C 242 27.463 241.463 28 240.8 28 L 169.2 28 C 168.537 28 168 27.463 168 26.8 Z"/>
+  </g>
+  <g id="layer_labels">
+    <text x="37" y="19.784" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="20.442" text-anchor="middle" fill="#D62828" stroke="none" letter-spacing="0.6" id="drill_label_1">HORMIGÓN</text>
+    <text x="121" y="18.078" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="20.442" text-anchor="middle" fill="#F4B41A" stroke="none" letter-spacing="1.4" id="drill_label_2">MADERA</text>
+    <text x="205" y="18.078" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="20.442" text-anchor="middle" fill="#F4F4F0" stroke="none" letter-spacing="1.4" id="drill_label_3">METAL</text>
+  </g>
+</svg>

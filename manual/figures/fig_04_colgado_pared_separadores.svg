@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900.00mm" height="325.00mm" viewBox="0 0 900.00 325.00">
+  <rect x="0" y="0" width="900" height="325" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="508" height="309" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="8" y="8" width="508" height="30" rx="6" fill="#2B2E31"/>
+  <rect x="8" y="28" width="508" height="10" fill="#2B2E31"/>
+  <text x="262" y="28" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="15.5" letter-spacing="0.8" fill="#F4F4F0" text-anchor="middle">1. ANCLAJE A PARED CON SEPARADOR TRASERO (6–8 mm)</text>
+  <rect x="28" y="66" width="170" height="202" fill="#E5E7EB" stroke="#4B5563" stroke-width="1.5"/>
+  <line x1="38" y1="66" x2="28" y2="76" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="56" y1="66" x2="28" y2="94" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="74" y1="66" x2="44" y2="112" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="92" y1="66" x2="62" y2="130" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="110" y1="66" x2="80" y2="148" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="128" y1="66" x2="98" y2="166" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="146" y1="66" x2="116" y2="184" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="164" y1="66" x2="134" y2="202" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="182" y1="66" x2="152" y2="220" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="198" y1="86" x2="28" y2="268" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="198" y1="108" x2="38" y2="268" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="198" y1="130" x2="60" y2="268" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="198" y1="152" x2="82" y2="268" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="198" y1="174" x2="104" y2="268" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="198" y1="196" x2="126" y2="268" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="198" y1="218" x2="148" y2="268" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="198" y1="240" x2="170" y2="268" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="198" y1="262" x2="192" y2="268" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="86" y="92" font-family="Helvetica Neue" font-weight="bold" font-size="10.5" fill="#374151" text-anchor="middle">PARED / MURO</text>
+  <text x="86" y="106" font-family="Helvetica Neue" font-size="8.8" fill="#6B7280" text-anchor="middle">Broca pared Ø 8 mm</text>
+  <rect x="198" y="66" width="34" height="202" fill="#FFFBEB"/>
+  <rect x="232" y="66" width="62" height="202" fill="#9CA3AF" stroke="#111827" stroke-width="1.4"/>
+  <rect x="232" y="66" width="6" height="202" fill="#2B2E31"/>
+  <rect x="288" y="66" width="6" height="202" fill="#2B2E31"/>
+  <text x="263" y="92" font-family="Helvetica Neue" font-weight="bold" font-size="9.5" fill="#111827" text-anchor="middle">PANEL</text>
+  <text x="263" y="105" font-family="Helvetica Neue" font-size="8.8" fill="#111827" text-anchor="middle">16 mm</text>
+  <rect x="98" y="157" width="100" height="20" rx="4" fill="#9CA3AF" stroke="#374151" stroke-width="1.1"/>
+  <rect x="122" y="157" width="44" height="20" fill="#D62828" fill-opacity="0.88"/>
+  <text x="114" y="148" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#991B1B" text-anchor="middle">Taco Fischer DuoPower 8×40</text>
+  <rect x="199" y="149" width="32" height="36" rx="3" fill="#F4B41A" stroke="#92400E" stroke-width="1.3"/>
+  <polygon points="108,167 118,163 295,163 306,156 306,178 295,171 118,171" fill="#E5E7EB" stroke="#111827" stroke-width="1.1"/>
+  <path d="M 307 151 L 316 151 C 321 151 323 158 323 167 C 323 176 321 183 316 183 L 307 183 Z" fill="#2B2E31" stroke="#111827" stroke-width="1.2"/>
+  <rect x="214" y="218" width="18" height="26" rx="2" fill="#D1D5DB" stroke="#4B5563" stroke-width="1.0"/>
+  <text x="150" y="234" font-family="Helvetica Neue" font-size="8.2" fill="#15803D" text-anchor="end">Tuerca trasera M5/M6</text>
+  <text x="150" y="245" font-family="Helvetica Neue" font-weight="bold" font-size="8.2" fill="#15803D" text-anchor="end">¡NO toca la pared!</text>
+  <line x1="154" y1="232" x2="210" y2="232" stroke="#15803D" stroke-width="1.0" stroke-dasharray="3 2"/>
+  <line x1="198" y1="286" x2="232" y2="286" stroke="#B45309" stroke-width="1.2"/>
+  <line x1="198" y1="281.5" x2="198" y2="290.5" stroke="#B45309" stroke-width="1.2"/>
+  <line x1="232" y1="281.5" x2="232" y2="290.5" stroke="#B45309" stroke-width="1.2"/>
+  <rect x="200.36" y="279.16" width="29.28" height="10.925" rx="2" fill="#FFFFFF"/>
+  <text x="215" y="288.85" font-family="Helvetica Neue" font-weight="bold" font-size="9.5" fill="#B45309" text-anchor="middle">7 mm</text>
+  <line x1="232" y1="286" x2="294" y2="286" stroke="#111827" stroke-width="1.2"/>
+  <line x1="232" y1="281.5" x2="232" y2="290.5" stroke="#111827" stroke-width="1.2"/>
+  <line x1="294" y1="281.5" x2="294" y2="290.5" stroke="#111827" stroke-width="1.2"/>
+  <rect x="245.7" y="279.16" width="34.6" height="10.925" rx="2" fill="#FFFFFF"/>
+  <text x="263" y="288.85" font-family="Helvetica Neue" font-weight="bold" font-size="9.5" fill="#111827" text-anchor="middle">16 mm</text>
+  <rect x="334" y="68" width="170" height="226" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="344" y="88" font-family="Helvetica Neue" font-weight="bold" font-size="9.5" fill="#1F2937">ELEMENTOS DEL ANCLAJE:</text>
+  <circle cx="349" cy="108" r="4" fill="#D62828"/>
+  <text x="358" y="111" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#1F2937">Taco 8×40 (Bolsa A)</text>
+  <text x="358" y="122" font-family="Helvetica Neue" font-size="8.2" fill="#6B7280">Multimaterial para muro.</text>
+  <circle cx="349" cy="142" r="4" fill="#F4B41A"/>
+  <text x="358" y="145" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#92400E">Separador 6–8 mm (Bolsa B)</text>
+  <text x="358" y="156" font-family="Helvetica Neue" font-size="8.2" fill="#6B7280">16 tuercas/arandelas detrás</text>
+  <text x="358" y="166" font-family="Helvetica Neue" font-size="8.2" fill="#6B7280">de las 16 esquinas.</text>
+  <circle cx="349" cy="186" r="4" fill="#9CA3AF"/>
+  <text x="358" y="189" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#1F2937">Tirafondo 5×60/70 (Bolsa A)</text>
+  <text x="358" y="200" font-family="Helvetica Neue" font-size="8.2" fill="#6B7280">Arriba en taladros, puede</text>
+  <text x="358" y="210" font-family="Helvetica Neue" font-size="8.2" fill="#6B7280">sujetar también la rejilla.</text>
+  <circle cx="349" cy="230" r="4" fill="#2B2E31"/>
+  <text x="358" y="233" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#1F2937">Tapatornillos (Bolsa A)</text>
+  <text x="358" y="244" font-family="Helvetica Neue" font-size="8.2" fill="#6B7280">Acabado oculto antracita.</text>
+  <text x="344" y="264" font-family="Helvetica Neue" font-weight="bold" font-size="8.3" fill="#B45309">Truco: sujeta el separador</text>
+  <text x="344" y="275" font-family="Helvetica Neue" font-size="8.2" fill="#6B7280">trasero con un trozo de cinta</text>
+  <text x="344" y="286" font-family="Helvetica Neue" font-size="8.2" fill="#6B7280">al acercar el panel a la pared.</text>
+  <rect x="528" y="8" width="364" height="309" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="528" y="8" width="364" height="30" rx="6" fill="#2B2E31"/>
+  <rect x="528" y="28" width="364" height="10" fill="#2B2E31"/>
+  <text x="710" y="28" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="15.5" letter-spacing="0.8" fill="#F4F4F0" text-anchor="middle">2. NIVELACIÓN Y JUNTAS EXACTAS (10 mm)</text>
+  <rect x="604" y="58" width="212" height="22" rx="3" fill="#F4B41A" stroke="#92400E" stroke-width="1.3"/>
+  <rect x="692" y="62" width="36" height="14" rx="4" fill="#ECFDF5" stroke="#065F46" stroke-width="1.0"/>
+  <ellipse cx="710" cy="69" rx="7" ry="4.5" fill="#34D399"/>
+  <line x1="702" y1="62" x2="702" y2="76" stroke="#065F46" stroke-width="0.9"/>
+  <line x1="718" y1="62" x2="718" y2="76" stroke="#065F46" stroke-width="0.9"/>
+  <text x="646" y="73" font-family="Helvetica Neue" font-weight="bold" font-size="8.5" fill="#111827" text-anchor="middle">NIVEL</text>
+  <text x="774" y="73" font-family="Helvetica Neue" font-weight="bold" font-size="8.5" fill="#111827" text-anchor="middle">A RAS</text>
+  <rect x="560" y="84" width="136" height="154" rx="2" fill="#2B2E31" stroke="#111827" stroke-width="1.3"/>
+  <rect x="724" y="84" width="136" height="154" rx="2" fill="#2B2E31" stroke="#111827" stroke-width="1.3"/>
+  <text x="628" y="164" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="20" fill="#F4F4F0" text-anchor="middle">PANEL N</text>
+  <text x="792" y="164" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="20" fill="#F4F4F0" text-anchor="middle">PANEL N+1</text>
+  <rect x="697" y="108" width="26" height="18" rx="3" fill="#D62828" stroke="#7F1D1D" stroke-width="1.1"/>
+  <text x="710" y="120" font-family="Helvetica Neue" font-weight="bold" font-size="8.0" fill="#FFFFFF" text-anchor="middle">10</text>
+  <rect x="697" y="198" width="26" height="18" rx="3" fill="#D62828" stroke="#7F1D1D" stroke-width="1.1"/>
+  <text x="710" y="210" font-family="Helvetica Neue" font-weight="bold" font-size="8.0" fill="#FFFFFF" text-anchor="middle">10</text>
+  <line x1="696" y1="254" x2="724" y2="254" stroke="#D62828" stroke-width="1.2"/>
+  <line x1="696" y1="249.5" x2="696" y2="258.5" stroke="#D62828" stroke-width="1.2"/>
+  <line x1="724" y1="249.5" x2="724" y2="258.5" stroke="#D62828" stroke-width="1.2"/>
+  <rect x="674.08" y="247.16" width="71.84" height="10.925" rx="2" fill="#FFFFFF"/>
+  <text x="710" y="256.85" font-family="Helvetica Neue" font-weight="bold" font-size="9.5" fill="#D62828" text-anchor="middle">10 mm (1 cm)</text>
+  <text x="710" y="282" font-family="Helvetica Neue" font-weight="bold" font-size="9.5" fill="#1F2937" text-anchor="middle">Usa los separadores de junta (Bolsa B)</text>
+  <text x="710" y="296" font-family="Helvetica Neue" font-size="8.8" fill="#4B5563" text-anchor="middle">Apoya el siguiente tablero contra las cuñas de 10 mm</text>
+  <text x="710" y="308" font-family="Helvetica Neue" font-size="8.8" fill="#4B5563" text-anchor="middle">y enrasa el borde superior con el nivel sin medir.</text>
+</svg>

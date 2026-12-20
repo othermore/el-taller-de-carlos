@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+output/manual/*.aux
+output/manual/*.log
+output/manual/*.out
+manual/*.aux
+manual/*.log
+manual/*.out

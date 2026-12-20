@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900.00mm" height="345.00mm" viewBox="0 0 900.00 345.00">
+  <rect x="0" y="0" width="900" height="345" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="296" height="329" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="8" y="8" width="296" height="30" rx="6" fill="#2B2E31"/>
+  <rect x="8" y="28" width="296" height="10" fill="#2B2E31"/>
+  <text x="156" y="28" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="15" letter-spacing="0.8" fill="#F4F4F0" text-anchor="middle">(A) TIRAFONDOS EN MELAMINA 16 mm</text>
+  <rect x="20" y="48" width="272" height="128" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
+  <rect x="28" y="55" width="130" height="20" rx="3" fill="#15803D"/>
+  <text x="93" y="69" font-family="Helvetica Neue" font-weight="bold" font-size="9.2" fill="#FFFFFF" text-anchor="middle">CORRECTO (BOLSA D)</text>
+  <rect x="118" y="86" width="48" height="78" fill="#9CA3AF" stroke="#111827" stroke-width="1.3"/>
+  <rect x="118" y="86" width="5" height="78" fill="#2B2E31"/>
+  <rect x="161" y="86" width="5" height="78" fill="#2B2E31"/>
+  <rect x="96" y="96" width="22" height="58" rx="2" fill="#16181A" stroke="#6B7280" stroke-width="1.0"/>
+  <polygon points="90,118 96,121 155,121 160,125 155,129 96,129 90,132" fill="#E5E7EB" stroke="#111827" stroke-width="1.0"/>
+  <text x="176" y="114" font-family="Helvetica Neue" font-weight="bold" font-size="9.5" fill="#166534">3,5×15 / 4×16 mm</text>
+  <text x="176" y="128" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">Se queda dentro</text>
+  <text x="176" y="140" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">de los 16 mm sin</text>
+  <text x="176" y="152" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">asomar por detrás.</text>
+  <text x="176" y="165" font-family="Helvetica Neue" font-weight="bold" font-size="7.8" fill="#4B5563">Barras 31×2,2 (imán 24,5 cm)</text>
+  <rect x="20" y="186" width="272" height="140" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"/>
+  <rect x="28" y="193" width="170" height="20" rx="3" fill="#D62828"/>
+  <text x="113" y="207" font-family="Helvetica Neue" font-weight="bold" font-size="9.2" fill="#FFFFFF" text-anchor="middle">PROHIBIDO (CAJAS AMAZON)</text>
+  <rect x="118" y="224" width="48" height="86" fill="#9CA3AF" stroke="#111827" stroke-width="1.3"/>
+  <rect x="118" y="224" width="5" height="86" fill="#2B2E31"/>
+  <rect x="161" y="224" width="5" height="86" fill="#2B2E31"/>
+  <rect x="96" y="234" width="22" height="62" rx="2" fill="#16181A" stroke="#6B7280" stroke-width="1.0"/>
+  <polygon points="90,258 96,261 206,261 214,265 206,269 96,269 90,272" fill="#EF4444" stroke="#7F1D1D" stroke-width="1.1"/>
+  <polygon points="166,252 178,244 174,258 184,265 174,272 178,286 166,278" fill="#D62828" fill-opacity="0.35" stroke="#D62828" stroke-width="1.0"/>
+  <text x="220" y="258" font-family="Helvetica Neue" font-weight="bold" font-size="9.5" fill="#991B1B">¡ATRAVIESA!</text>
+  <text x="220" y="272" font-family="Helvetica Neue" font-size="8.6" fill="#7F1D1D">Revienta la cara</text>
+  <text x="220" y="284" font-family="Helvetica Neue" font-size="8.6" fill="#7F1D1D">trasera y daña</text>
+  <text x="220" y="296" font-family="Helvetica Neue" font-size="8.6" fill="#7F1D1D">la pared.</text>
+  <line x1="118" y1="318" x2="166" y2="318" stroke="#111827" stroke-width="1.2"/>
+  <line x1="118" y1="313.5" x2="118" y2="322.5" stroke="#111827" stroke-width="1.2"/>
+  <line x1="166" y1="313.5" x2="166" y2="322.5" stroke="#111827" stroke-width="1.2"/>
+  <rect x="125.4" y="311.52" width="33.2" height="10.35" rx="2" fill="#FFFFFF"/>
+  <text x="142" y="320.7" font-family="Helvetica Neue" font-weight="bold" font-size="9" fill="#111827" text-anchor="middle">16 mm</text>
+  <rect x="316" y="8" width="276" height="329" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="316" y="8" width="276" height="30" rx="6" fill="#2B2E31"/>
+  <rect x="316" y="28" width="276" height="10" fill="#2B2E31"/>
+  <text x="454" y="28" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="15" letter-spacing="0.8" fill="#F4F4F0" text-anchor="middle">(B) TORNILLO PASANTE TALADROS (BOLSA C)</text>
+  <rect x="428" y="72" width="48" height="156" fill="#9CA3AF" stroke="#111827" stroke-width="1.3"/>
+  <rect x="428" y="72" width="5" height="156" fill="#2B2E31"/>
+  <rect x="471" y="72" width="5" height="156" fill="#2B2E31"/>
+  <rect x="414" y="96" width="14" height="92" rx="2" fill="#16181A" stroke="#6B7280" stroke-width="1.1"/>
+  <rect x="342" y="170" width="74" height="9" rx="3" fill="#374151" stroke="#111827" stroke-width="1.0"/>
+  <rect x="404" y="132" width="10" height="20" rx="2" fill="#D1D5DB" stroke="#111827" stroke-width="1.1"/>
+  <rect x="414" y="137" width="88" height="10" fill="#E5E7EB" stroke="#111827" stroke-width="1.0"/>
+  <rect x="476" y="120" width="6" height="44" rx="1" fill="#F4B41A" stroke="#92400E" stroke-width="1.0"/>
+  <rect x="482" y="130" width="14" height="24" rx="2" fill="#D1D5DB" stroke="#111827" stroke-width="1.1"/>
+  <line x1="476" y1="206" x2="502" y2="206" stroke="#B45309" stroke-width="1.2"/>
+  <line x1="476" y1="201.5" x2="476" y2="210.5" stroke="#B45309" stroke-width="1.2"/>
+  <line x1="502" y1="201.5" x2="502" y2="210.5" stroke="#B45309" stroke-width="1.2"/>
+  <rect x="467.36" y="199.52" width="43.28" height="10.35" rx="2" fill="#FFFFFF"/>
+  <text x="489" y="208.7" font-family="Helvetica Neue" font-weight="bold" font-size="9" fill="#B45309" text-anchor="middle">~5–6 mm</text>
+  <line x1="428" y1="56" x2="476" y2="56" stroke="#111827" stroke-width="1.2"/>
+  <line x1="428" y1="51.5" x2="428" y2="60.5" stroke="#111827" stroke-width="1.2"/>
+  <line x1="476" y1="51.5" x2="476" y2="60.5" stroke="#111827" stroke-width="1.2"/>
+  <rect x="434.7" y="49.16" width="34.6" height="10.925" rx="2" fill="#FFFFFF"/>
+  <text x="452" y="58.85" font-family="Helvetica Neue" font-weight="bold" font-size="9.5" fill="#111827" text-anchor="middle">16 mm</text>
+  <text x="374" y="114" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#1F2937" text-anchor="middle">Pletina acero</text>
+  <text x="374" y="126" font-family="Helvetica Neue" font-size="8.4" fill="#4B5563" text-anchor="middle">+ rejilla 19 cm</text>
+  <text x="536" y="124" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#92400E" text-anchor="middle">Arandela</text>
+  <text x="536" y="135" font-family="Helvetica Neue" font-size="8.4" fill="#92400E" text-anchor="middle">ala ancha</text>
+  <text x="536" y="152" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#1F2937" text-anchor="middle">+ Tuerca M5/M6</text>
+  <rect x="330" y="242" width="248" height="82" rx="5" fill="#FFFBEB" stroke="#F4B41A" stroke-width="1.2"/>
+  <text x="340" y="260" font-family="Helvetica Neue" font-weight="bold" font-size="9.2" fill="#92400E">POR QUÉ USAMOS SEPARADORES TRASEROS:</text>
+  <text x="340" y="276" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">La arandela ancha reparte la carga por detrás</text>
+  <text x="340" y="289" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">y la tuerca sobresale ~5 mm. Los separadores</text>
+  <text x="340" y="302" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">de 6–8 mm (Bolsa B) en el Paso 3 dejan esa</text>
+  <text x="340" y="315" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">cámara libre para que no roce la pared.</text>
+  <rect x="604" y="8" width="288" height="329" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="604" y="8" width="288" height="30" rx="6" fill="#2B2E31"/>
+  <rect x="604" y="28" width="288" height="10" fill="#2B2E31"/>
+  <text x="748" y="28" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="15" letter-spacing="0.8" fill="#F4F4F0" text-anchor="middle">(C) CAJA MoKo (125 × 120 mm)</text>
+  <rect x="616" y="48" width="264" height="196" rx="5" fill="#FFFFFF" stroke="#F4B41A" stroke-width="1.3"/>
+  <rect x="624" y="55" width="248" height="18" rx="3" fill="#F4B41A"/>
+  <text x="748" y="67.5" font-family="Helvetica Neue" font-weight="bold" font-size="8.4" fill="#111827" text-anchor="middle">FIJACIÓN: CINTA DOBLE CARA EXTRAFUERTE (BOLSA E)</text>
+  <rect x="630" y="84" width="20" height="148" fill="#2B2E31" stroke="#111827" stroke-width="1.1"/>
+  <rect x="650" y="84" width="4.5" height="44" fill="#F4B41A"/>
+  <rect x="651" y="124" width="5" height="102" fill="#D62828" fill-opacity="0.90"/>
+  <polygon points="657,124 667,124 667,164 700,164 700,226 657,226" fill="#16181A" stroke="#6B7280" stroke-width="1.1"/>
+  <rect x="667" y="131" width="4" height="26" fill="#F4B41A"/>
+  <rect x="700" y="172" width="4" height="46" fill="#F4B41A"/>
+  <text x="679" y="198" font-family="Helvetica Neue" font-weight="bold" font-size="8.2" fill="#F4F4F0" text-anchor="middle">MoKo</text>
+  <text x="716" y="96" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#B45309">1. Siluetas Arriba (madera)</text>
+  <text x="716" y="108" font-family="Helvetica Neue" font-size="8.2" fill="#4B5563">Puntas (50 mm arriba).</text>
+  <text x="716" y="128" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#B45309">2. Siluetas Abajo (4,5 cm)</text>
+  <text x="716" y="140" font-family="Helvetica Neue" font-size="8.2" fill="#4B5563">Continúan sobre el plástico.</text>
+  <text x="716" y="160" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#B45309">3. Frontal 1/4 + 3/4 (7,5 cm)</text>
+  <text x="716" y="172" font-family="Helvetica Neue" font-size="8.2" fill="#4B5563">Lápices / Peq. Herramientas.</text>
+  <text x="716" y="194" font-family="Helvetica Neue" font-weight="bold" font-size="8.6" fill="#D62828">Cinta doble cara (Bolsa E)</text>
+  <text x="716" y="206" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">En todo el dorso plano</text>
+  <text x="716" y="217" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">(+ polímero opcional).</text>
+  <rect x="616" y="252" width="264" height="74" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
+  <text x="626" y="270" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#166534">12 IMANES ZALATI 100% LIBRES (BOLSA D)</text>
+  <text x="626" y="286" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">Al fijar la caja MoKo con cinta doble cara,</text>
+  <text x="626" y="299" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">los 12 imanes de neodimio quedan íntegros</text>
+  <text x="626" y="312" font-family="Helvetica Neue" font-size="8.4" fill="#1F2937">para topes anti-balanceo y puntos libres.</text>
+</svg>

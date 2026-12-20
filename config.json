@@ -1,0 +1,627 @@
+{
+  "project": {
+    "title_top": "EL TALLER DE",
+    "title_main": "CARLOS",
+    "full_title": "EL TALLER DE CARLOS",
+    "subtitle": "Manual de Montaje e Instalación — Panel Organizador Modular",
+    "recipient_name": "Carlos",
+    "occasion": "Regalo de Amigo Invisible",
+    "layout_philosophy": "orientative_modular",
+    "layout_disclaimer": "Solo el rótulo «EL TALLER DE CARLOS» va preinstalado en la parte superior de uno de los tableros (Panel 2 en el ejemplo). La ubicación de todos los soportes, ganchos y siluetas de vinilo en los planos es una propuesta orientativa: Carlos puede distribuir libremente accesorios y herramientas a su gusto y solicitar nuevos vinilos a medida.",
+    "web_domain": "taller.kidux.org",
+    "web_url": "https://taller.kidux.org",
+    "version": "1.2.0",
+    "units": "mm"
+  },
+  "typography": {
+    "vinyl_font_family": "DIN Condensed",
+    "vinyl_font_file": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+    "vinyl_secondary_font_family": "DIN Alternate",
+    "vinyl_secondary_font_file": "/System/Library/Fonts/Supplemental/DIN Alternate Bold.ttf",
+    "manual_heading_font": "DIN Condensed",
+    "manual_body_font": "Helvetica Neue",
+    "manual_accent_font": "Avenir Next Condensed"
+  },
+  "palette": {
+    "melamine_gris_gu": {
+      "name": "Gris Gu (Finsa / RAL 7043)",
+      "hex": "#2B2E31",
+      "rgb": [43, 46, 49]
+    },
+    "vinyl_red_matte": {
+      "name": "Rojo Mate (Cricut Smart Vinyl Permanente)",
+      "hex": "#D62828",
+      "rgb": [214, 40, 40]
+    },
+    "vinyl_white_matte": {
+      "name": "Blanco Mate (Cricut Smart Vinyl Permanente)",
+      "hex": "#F4F4F0",
+      "rgb": [244, 244, 240]
+    },
+    "vinyl_maize_yellow_matte": {
+      "name": "Amarillo Maíz Mate (Cricut Smart Vinyl Permanente)",
+      "hex": "#F4B41A",
+      "rgb": [244, 180, 26]
+    },
+    "hardware_black": {
+      "name": "Acero Negro Mate",
+      "hex": "#16181A",
+      "rgb": [22, 24, 26]
+    },
+    "magnetic_track": {
+      "name": "Banda Magnética Acero",
+      "hex": "#3E4348",
+      "rgb": [62, 67, 72]
+    }
+  },
+  "panels": {
+    "count": 4,
+    "width_mm": 397.0,
+    "height_mm": 800.0,
+    "thickness_mm": 16.0,
+    "gap_between_panels_mm": 10.0,
+    "total_width_mm": 1618.0,
+    "total_height_mm": 800.0,
+    "wall_holes": {
+      "inset_x_mm": 30.0,
+      "inset_y_mm": 30.0,
+      "panel_drill_diameter_mm": 6.0,
+      "wall_plug_diameter_mm": 8.0,
+      "wall_plug_length_mm": 40.0,
+      "wall_screw_spec": "5 x 60 mm / 5 x 70 mm",
+      "back_spacer_thickness_mm": 7.0,
+      "screw_cap_diameter_mm": 14.0,
+      "corner_exclusion_zone_mm": 52.0
+    },
+    "definitions": [
+      {
+        "id": "panel_1",
+        "number": 1,
+        "name": "Panel 1 (Izquierda)",
+        "zone_title": "Corte, Manuales y Destornilladores",
+        "offset_x_mm": 0.0
+      },
+      {
+        "id": "panel_2",
+        "number": 2,
+        "name": "Panel 2 (Centro-Izquierda)",
+        "zone_title": "Cabecera, Martillo, Marcado y Ampliación",
+        "offset_x_mm": 407.0
+      },
+      {
+        "id": "panel_3",
+        "number": 3,
+        "name": "Panel 3 (Centro-Derecha)",
+        "zone_title": "Taladros, Llaves y Brocas",
+        "offset_x_mm": 814.0
+      },
+      {
+        "id": "panel_4",
+        "number": 4,
+        "name": "Panel 4 (Derecha)",
+        "zone_title": "Zona de Ampliación Libre",
+        "offset_x_mm": 1221.0
+      }
+    ]
+  },
+  "cricut": {
+    "machine": "Cricut Maker 3 (Sin tapete / Smart Vinyl)",
+    "roll_width_mm": 330.0,
+    "roll_length_mm": 1520.0,
+    "max_cut_width_mm": 297.0,
+    "safe_nesting_width_mm": 290.0,
+    "nesting_margin_mm": 6.0,
+    "scissor_channel_gap_mm": 10.0,
+    "min_letter_height_mm": 13.0,
+    "min_stroke_width_mm": 2.2,
+    "min_counter_hole_mm": 2.4
+  },
+  "parameterized_accessories": {
+    "moko_magnetic_box": {
+      "description": "Caja plástica magnética negra MoKo (12,5 x 12,0 cm totales: bolsillo frontal 12,5 x 7,5 cm dividido en 1/4 Lápices + 3/4 Pequeñas Herramientas, y respaldo trasero superior 12,5 x 4,5 cm). Fijar a la melamina con cinta de doble cara extrafuerte (Bolsa E).",
+      "width_mm": 125.0,
+      "height_mm": 120.0,
+      "front_pocket_height_mm": 75.0,
+      "upper_backplate_height_mm": 45.0,
+      "left_compartment_ratio": 0.25,
+      "depth_mm": 42.0,
+      "compartments": 2,
+      "mounting_method": "cinta_doble_cara_extrafuerte",
+      "topper_protrusion_above_mm": 50.0,
+      "topper_overlap_behind_box_mm": 0.0,
+      "topper_side_extension_mm": 5.0,
+      "backplate_decal_width_mm": 117.0,
+      "backplate_decal_height_mm": 41.0,
+      "front_decal_width_mm": 115.0,
+      "front_decal_height_mm": 59.0,
+      "placement_center_x_mm": 116.5
+    },
+    "yeabett_drill_holder": {
+      "description": "Soporte de rejilla metálica negra Yeabett para 4 taladros (pletina trasera 39 x 4,5 cm, rejilla 19 cm, 4 agujeros en línea: exteriores entre 35 y 36 cm + 2 centrados)",
+      "width_mm": 390.0,
+      "height_mm": 45.0,
+      "depth_mm": 190.0,
+      "slots_count": 4,
+      "slot_width_mm": 45.0,
+      "bridge_width_mm": 35.0,
+      "outer_holes_spacing_mm": 355.0,
+      "outer_holes_spacing_min_mm": 350.0,
+      "outer_holes_spacing_max_mm": 360.0,
+      "top_clearance_mm": 14.0,
+      "mounts_over_top_wall_screws": true,
+      "top_wall_screws_note": "Opción recomendada (pegada arriba en y=14 mm): presentar la rejilla real como plantilla (sus 2 colisos exteriores están separados entre 35 y 36 cm, a ~1,85–2,35 cm de cada canto lateral, más abiertos que los 3 cm estándar). Los 2 propios tirafondos largos de pared (Bolsa A, tacos Fischer 8x40) atraviesan esos 2 colisos exteriores sujetando rejilla + tablero directos a la pared, y se añaden 2 tornillos pasantes M5/M6 (Bolsa C) en los 2 colisos centrales. Alternativa: montarla a otra altura usando los 4 pasantes M5/M6 (Bolsa C).",
+      "side_margin_mm": 3.5,
+      "through_bolt_spec": "4x M5 x 25 mm (o M6) + arandela ala ancha + tuerca",
+      "through_bolt_drill_mm": 5.5,
+      "pilot_drill_mm": 2.5,
+      "mounting_holes_rel_mm": [
+        [17.5, 16.0],
+        [135.0, 16.0],
+        [255.0, 16.0],
+        [372.5, 16.0]
+      ],
+      "hanging_drills_clearance_below_mm": 180.0
+    },
+    "parfco_screwdriver_holder": {
+      "description": "Portadestornilladores PARFCO acero al carbono negro, 25 agujeros",
+      "width_mm": 350.0,
+      "height_mm": 42.0,
+      "depth_mm": 55.0,
+      "holes_count": 25,
+      "mounting_holes_rel_x_mm": [18.0, 175.0, 332.0],
+      "short_screw_spec": "3,5 x 15 mm o 4 x 16 mm (Bolsa D - NO usar tornillos largos originales)",
+      "handles_clearance_above_mm": 98.0,
+      "shafts_clearance_below_mm": 148.0
+    },
+    "magnetic_bar_30cm": {
+      "description": "Barra magnética de acero de 31 x 2,2 cm (pista magnética útil central de 24,5 cm; extremos de 3,25 cm no magnéticos con agujeros de fijación)",
+      "count": 3,
+      "width_mm": 310.0,
+      "height_mm": 22.0,
+      "active_magnetic_width_mm": 245.0,
+      "dead_end_ear_mm": 32.5,
+      "thickness_mm": 14.0,
+      "capacity_kg": 10.0,
+      "mounting_holes_rel_x_mm": [15.0, 295.0],
+      "short_screw_spec": "3,5 x 15 mm o 4 x 16 mm (Bolsa D - NO usar tornillos largos originales)"
+    },
+    "zalati_neodymium_magnets": {
+      "description": "12 imanes redondos de neodimio con orificio avellanado para atornillar (2 tope anti-balanceo para sierra y pistola de silicona + 10 libres para llaves, puntas o tornillería)",
+      "count": 12,
+      "diameter_mm": 16.0,
+      "thickness_mm": 5.0,
+      "stabilizer_magnets_example": [
+        {
+          "id": "mag_stab_sierra",
+          "label": "Imán tope sierra",
+          "panel_id": "panel_1",
+          "cx_mm": 153.0,
+          "cy_mm": 242.0
+        },
+        {
+          "id": "mag_stab_silicona",
+          "label": "Imán tope silicona",
+          "panel_id": "panel_1",
+          "cx_mm": 282.0,
+          "cy_mm": 204.0
+        }
+      ]
+    }
+  },
+  "hardware_placement": [
+    {
+      "id": "hw_parfco",
+      "type": "parfco_screwdriver_holder",
+      "label": "Portadestornilladores PARFCO (35 cm)",
+      "panel_id": "panel_1",
+      "x_mm": 23.5,
+      "y_mm": 620.0,
+      "width_mm": 350.0,
+      "height_mm": 42.0
+    },
+    {
+      "id": "hw_moko_box",
+      "type": "moko_magnetic_box",
+      "label": "Caja MoKo (12,5×12 cm · bolsillo 7,5 + respaldo 4,5)",
+      "panel_id": "panel_2",
+      "x_mm": 54.0,
+      "y_mm": 668.0,
+      "width_mm": 125.0,
+      "height_mm": 120.0
+    },
+    {
+      "id": "hw_yeabett_drills",
+      "type": "yeabett_drill_holder",
+      "label": "Soporte Rejilla 4 Taladros (39 × 4,5 cm)",
+      "panel_id": "panel_3",
+      "x_mm": 3.5,
+      "y_mm": 14.0,
+      "width_mm": 390.0,
+      "height_mm": 45.0
+    },
+    {
+      "id": "hw_magbar_2_wrenches",
+      "type": "magnetic_bar_30cm",
+      "label": "Barra Magnética 1 — Llaves y Allen (31×2,2 cm · imán 24,5 cm)",
+      "panel_id": "panel_3",
+      "x_mm": 80.0,
+      "y_mm": 485.0,
+      "width_mm": 310.0,
+      "height_mm": 22.0
+    },
+    {
+      "id": "hw_magbar_1_brocas",
+      "type": "magnetic_bar_30cm",
+      "label": "Barra Magnética 2 — Brocas (31×2,2 cm · imán 24,5 cm)",
+      "panel_id": "panel_3",
+      "x_mm": 80.0,
+      "y_mm": 706.0,
+      "width_mm": 310.0,
+      "height_mm": 22.0
+    },
+    {
+      "id": "hw_magbar_3_allen",
+      "type": "magnetic_bar_30cm",
+      "label": "Barra Magnética 3 — Uso Libre (31×2,2 cm · imán 24,5 cm)",
+      "panel_id": "panel_4",
+      "x_mm": 43.5,
+      "y_mm": 706.0,
+      "width_mm": 310.0,
+      "height_mm": 22.0
+    }
+  ],
+  "vinyl_items": [
+    {
+      "id": "01_cabecera_el_taller_de",
+      "filename": "01_cabecera_el_taller_de.svg",
+      "name": "Cabecera «EL TALLER DE»",
+      "color_key": "vinyl_red_matte",
+      "preinstalled": true,
+      "panel_id": "panel_2",
+      "x_mm": 54.5,
+      "y_mm": 14.0,
+      "width_mm": 288.0,
+      "height_mm": 26.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": true,
+      "text_primary": "EL TALLER DE"
+    },
+    {
+      "id": "02_cabecera_carlos",
+      "filename": "02_cabecera_carlos.svg",
+      "name": "Cabecera «CARLOS»",
+      "color_key": "vinyl_white_matte",
+      "preinstalled": true,
+      "panel_id": "panel_2",
+      "x_mm": 54.5,
+      "y_mm": 46.0,
+      "width_mm": 288.0,
+      "height_mm": 74.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": true,
+      "text_primary": "CARLOS"
+    },
+    {
+      "id": "03_sierra_de_arco",
+      "filename": "03_sierra_de_arco.svg",
+      "name": "Sierra de Arco (Vertical)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "label_color_key": "vinyl_white_matte",
+      "preinstalled": false,
+      "panel_id": "panel_1",
+      "x_mm": 50.0,
+      "y_mm": 16.0,
+      "width_mm": 125.0,
+      "height_mm": 325.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": false,
+      "label_text": "SIERRA"
+    },
+    {
+      "id": "04_leyenda_destornilladores",
+      "filename": "04_leyenda_destornilladores.svg",
+      "name": "Guía Tricolor de Destornilladores (PARFCO 35 cm)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "multicolor": true,
+      "preinstalled": false,
+      "panel_id": "panel_1",
+      "x_mm": 33.5,
+      "y_mm": 488.0,
+      "width_mm": 330.0,
+      "height_mm": 40.0,
+      "rotate_90_for_cricut": true,
+      "include_in_cricut_sheet": true,
+      "tip_labels": ["PLANO", "PH1", "PH2", "PZ1", "PZ2", "TORX"],
+      "tip_specs": [
+        {"label": "PLANO", "color_key": "vinyl_maize_yellow_matte", "group": "plano"},
+        {"label": "PH1", "color_key": "vinyl_red_matte", "group": "ph"},
+        {"label": "PH2", "color_key": "vinyl_red_matte", "group": "ph"},
+        {"label": "PZ1", "color_key": "vinyl_white_matte", "group": "pz"},
+        {"label": "PZ2", "color_key": "vinyl_white_matte", "group": "pz"},
+        {"label": "TORX", "color_key": "vinyl_maize_yellow_matte", "group": "torx"}
+      ]
+    },
+    {
+      "id": "05_fondo_caja_moko",
+      "filename": "05_fondo_caja_moko.svg",
+      "name": "Kit 3 Vinilos Caja MoKo (1/4 Lápices + 3/4 Pequeñas Herramientas)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "label_color_key": "vinyl_white_matte",
+      "multicolor": true,
+      "preinstalled": false,
+      "panel_id": "panel_2",
+      "parameterized_from": "moko_magnetic_box",
+      "x_mm": 49.0,
+      "y_mm": 618.0,
+      "width_mm": 135.0,
+      "height_mm": 170.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": true,
+      "left_compartment_label": "LÁPICES",
+      "right_compartment_lines": ["PEQUEÑAS", "HERRAMIENTAS"],
+      "utensils": ["lapiz_carpintero", "portaminas_boli", "punzon_pequeno", "rotulador_grueso", "regla_graduada", "escuadra_pequena"]
+    },
+    {
+      "id": "06_llave_inglesa",
+      "filename": "06_llave_inglesa.svg",
+      "name": "Llave Inglesa (200 mm)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "preinstalled": false,
+      "panel_id": "panel_3",
+      "x_mm": 18.0,
+      "y_mm": 390.0,
+      "width_mm": 58.0,
+      "height_mm": 200.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": true
+    },
+    {
+      "id": "07_alicates_universales",
+      "filename": "07_alicates_universales.svg",
+      "name": "Alicates Universales (180 mm)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "preinstalled": false,
+      "panel_id": "panel_1",
+      "x_mm": 318.0,
+      "y_mm": 276.0,
+      "width_mm": 56.0,
+      "height_mm": 180.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": true
+    },
+    {
+      "id": "08_tijeras_electricista",
+      "filename": "08_tijeras_electricista.svg",
+      "name": "Tijeras de Electricista (140 mm · Cerradas)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "preinstalled": false,
+      "panel_id": "panel_1",
+      "x_mm": 196.0,
+      "y_mm": 310.0,
+      "width_mm": 56.0,
+      "height_mm": 140.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": true
+    },
+    {
+      "id": "09_cuter_grande",
+      "filename": "09_cuter_grande.svg",
+      "name": "Cúter Grande (18 mm · Horizontal)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "preinstalled": false,
+      "panel_id": "panel_2",
+      "x_mm": 188.0,
+      "y_mm": 744.0,
+      "width_mm": 136.0,
+      "height_mm": 34.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": false
+    },
+    {
+      "id": "10_cuter_pequeno",
+      "filename": "10_cuter_pequeno.svg",
+      "name": "Cúter Pequeño (9 mm · Horizontal)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "preinstalled": false,
+      "panel_id": "panel_2",
+      "x_mm": 188.0,
+      "y_mm": 698.0,
+      "width_mm": 104.0,
+      "height_mm": 20.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": false
+    },
+    {
+      "id": "11_flexometro",
+      "filename": "11_flexometro.svg",
+      "name": "Flexómetro (5m)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "label_color_key": "vinyl_white_matte",
+      "preinstalled": false,
+      "panel_id": "panel_1",
+      "x_mm": 64.0,
+      "y_mm": 368.0,
+      "width_mm": 82.0,
+      "height_mm": 78.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": true,
+      "label_text": "5M"
+    },
+    {
+      "id": "12_etiquetas_brocas",
+      "filename": "12_etiquetas_brocas.svg",
+      "name": "Etiquetas Tricolor de Brocas (24,2 cm para pista magnética de 24,5 cm)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "multicolor": true,
+      "preinstalled": false,
+      "panel_id": "panel_3",
+      "x_mm": 114.0,
+      "y_mm": 668.0,
+      "width_mm": 242.0,
+      "height_mm": 28.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": true,
+      "categories": ["HORMIGÓN", "MADERA", "METAL"],
+      "category_specs": [
+        {"label": "HORMIGÓN", "color_key": "vinyl_red_matte"},
+        {"label": "MADERA", "color_key": "vinyl_maize_yellow_matte"},
+        {"label": "METAL", "color_key": "vinyl_white_matte"}
+      ]
+    },
+    {
+      "id": "13_pistola_silicona",
+      "filename": "13_pistola_silicona.svg",
+      "name": "Pistola de Silicona (Vertical · Rótulo sobre Cartucho)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "label_color_key": "vinyl_red_matte",
+      "layered_multicolor": true,
+      "preinstalled": false,
+      "panel_id": "panel_1",
+      "x_mm": 196.0,
+      "y_mm": 16.0,
+      "width_mm": 118.0,
+      "height_mm": 250.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": false,
+      "label_text": "SILICONA"
+    },
+    {
+      "id": "14_juego_llaves_fijas",
+      "filename": "14_juego_llaves_fijas.svg",
+      "name": "Juego de 5 Llaves Fijas (6-7 a 14-15 · pista 24,5 cm)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "label_color_key": "vinyl_white_matte",
+      "preinstalled": false,
+      "panel_id": "panel_3",
+      "x_mm": 113.0,
+      "y_mm": 376.0,
+      "width_mm": 172.0,
+      "height_mm": 222.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": true,
+      "sizes_mm": ["6-7", "8-9", "10-11", "12-13", "14-15"]
+    },
+    {
+      "id": "15_juego_llaves_allen",
+      "filename": "15_juego_llaves_allen.svg",
+      "name": "Estuche Plegable Llaves Allen (Magnético)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "label_color_key": "vinyl_white_matte",
+      "preinstalled": false,
+      "panel_id": "panel_3",
+      "x_mm": 295.0,
+      "y_mm": 398.0,
+      "width_mm": 62.0,
+      "height_mm": 178.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": false,
+      "title_text": "ALLEN"
+    },
+    {
+      "id": "16_martillo",
+      "filename": "16_martillo.svg",
+      "name": "Martillo de Madera (10 × 30 cm)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "preinstalled": false,
+      "panel_id": "panel_2",
+      "x_mm": 292.0,
+      "y_mm": 420.0,
+      "width_mm": 100.0,
+      "height_mm": 300.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": true
+    }
+  ],
+  "sticker_sheet_brother": {
+    "printer_model": "Brother MFC-L2710DW (Láser monocromo A4 · sin impresión a sangre)",
+    "output_pdf": "PEGATINAS_BOLSAS_A4_4x105x148_Brother.pdf",
+    "sheet_width_mm": 210.0,
+    "sheet_height_mm": 297.0,
+    "quadrant_cols": 2,
+    "quadrant_rows": 2,
+    "quadrant_width_mm": 105.0,
+    "quadrant_height_mm": 148.5,
+    "safe_outer_margin_mm": 8.0,
+    "safe_seam_margin_mm": 4.5,
+    "sub_cut_height_mm": 74.25
+  },
+  "kit_bags": [
+    {
+      "code": "BOLSA A",
+      "title": "Anclaje a Pared",
+      "subtitle": "Fijación de los 4 paneles al muro (4 puntos por panel)",
+      "items": [
+        "16x Tacos multimaterial Fischer DuoPower Ø 8 x 40 mm",
+        "16x Tirafondos de pared 5 x 60 mm (o 5 x 70 mm)",
+        "16x Tapatornillos gris antracita / negro"
+      ],
+      "usage_step": "Paso 3 (Colgado en pared)"
+    },
+    {
+      "code": "BOLSA B",
+      "title": "Separadores Traseros y de Junta",
+      "subtitle": "Holgura trasera (6–8 mm) y separación exacta de 10 mm entre paneles",
+      "items": [
+        "16x Separadores traseros (tuercas M8/M10 o arandelas gruesas de 6–8 mm)",
+        "Separadores de junta de 10 mm (1 cm) para alinear los 4 tableros sin medir"
+      ],
+      "usage_step": "Paso 3 (Detrás de cada esquina y entre paneles)"
+    },
+    {
+      "code": "BOLSA C",
+      "title": "Fijación Soporte de Taladros",
+      "subtitle": "Anclaje pasante reforzado para el soporte metálico Yeabett de 39 cm",
+      "items": [
+        "4x Tornillos métricos pasantes M5 x 25 mm (o M6) — se usan 2 en los colisos centrales si los 2 exteriores van con los tirafondos a pared, o los 4 si se monta independiente",
+        "4x Arandelas de ala ancha (reparto de carga por detrás del tablero)",
+        "4x Tuercas métricas M5 (o M6)"
+      ],
+      "usage_step": "Paso 1 y Paso 2 (Panel 3 — Superior)"
+    },
+    {
+      "code": "BOLSA D",
+      "title": "Tornillería Corta e Imanes",
+      "subtitle": "Fijación sobre melamina de 16 mm SIN atravesar el tablero",
+      "items": [
+        "Tirafondos cortos 3,5 x 15 mm / 4 x 16 mm (para 3 barras magnéticas, portadestornilladores, imanes y ganchos)",
+        "12x Imanes redondos de neodimio zalati avellanados (topes anti-balanceo para herramientas colgadas y puntos magnéticos libres para llaves, puntas o tornillos)"
+      ],
+      "warning": "USAR EXCLUSIVAMENTE ESTOS TIRAFONDOS CORTOS. Descartar los tornillos largos incluidos en las cajas originales de Amazon.",
+      "usage_step": "Paso 2 y Paso 4"
+    },
+    {
+      "code": "BOLSA E",
+      "title": "Ganchos y Adhesivos",
+      "subtitle": "Fijación de la caja MoKo, colgado de herramientas y refuerzo",
+      "items": [
+        "Cinta de doble cara extrafuerte (fijación recomendada para pegar firme la caja plástica MoKo a la melamina)",
+        "Surtido de alcayatas / ganchos roscados de rosca corta (~12–16 mm)",
+        "2–4x Ganchos metálicos atornillables en «U» o «L» (sierra, pistola de silicona, herramientas pesadas)",
+        "1x Tubo pequeño de adhesivo de montaje polímero (refuerzo opcional)"
+      ],
+      "usage_step": "Paso 2 y Paso 4"
+    },
+    {
+      "code": "SOBRE VINILOS",
+      "title": "Pack Tricolor de Vinilos + Cinta Transportadora",
+      "subtitle": "Vinilo permanente mate en 3 colores (Amarillo Maíz, Blanco y Rojo) + Transfer Tape",
+      "items": [
+        "Siluetas universales en Amarillo Maíz (martillo, llave inglesa, alicates, tijeras, flexómetro 5M, 5 llaves fijas y kit de 3 vinilos para la caja MoKo) + calibres en Blanco",
+        "Código de 3 colores para distinguir al instante brocas (HORMIGÓN / MADERA / METAL) y puntas de destornillador (PLANO / PH / PZ / TORX)",
+        "Cinta transportadora transparente (Transfer Tape): algunas piezas con letras sueltas ya vienen preparadas con ella puesta + tiras reutilizables incluidas",
+        "Nota: «EL TALLER DE CARLOS» ya va preinstalado; usa el Vale final para pedir gratis las siluetas a medida de tus herramientas específicas (sierra, pistola de silicona, cúters, llaves Allen u otras)"
+      ],
+      "usage_step": "Paso 4 (Personalización libre)"
+    }
+  ],
+  "household_tools_needed": [
+    "Taladro percutor / atornillador",
+    "Broca para madera Ø 5,5 o 6 mm (con punta centradora) + broca fina guía Ø 2,5–3 mm",
+    "Broca para pared/hormigón Ø 8 mm (para tacos Fischer DuoPower 8x40)",
+    "Nivel de burbuja (imprescindible para el primer panel)",
+    "Flexómetro (cinta métrica) y lápiz",
+    "Destornillador / puntas PZ2 y PH2",
+    "Llave fija o vaso para tuercas M5 / M6 (8 mm o 10 mm)",
+    "Cinta de carrocero y un retal de madera o cartón grueso (para taladrar la melamina sin astillar)"
+  ]
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="288.00mm" height="26.00mm" viewBox="0 0 288.00 26.00">
+  <g id="layer_bars">
+    <path fill="#D62828" fill-rule="evenodd" stroke="none" id="header_bars" d="M 0 11.25 C 0 10.422 0.672 9.75 1.5 9.75 L 61.746 9.75 C 62.516 9.75 62.825 10.289 62.437 10.954 L 59.572 15.854 C 59.444 16.073 59.135 16.25 58.882 16.25 L 1.5 16.25 C 0.672 16.25 0 15.578 0 14.75 Z M 228.428 10.146 C 228.556 9.927 228.865 9.75 229.118 9.75 L 286.5 9.75 C 287.328 9.75 288 10.422 288 11.25 L 288 14.75 C 288 15.578 287.328 16.25 286.5 16.25 L 226.254 16.25 C 225.484 16.25 225.175 15.711 225.563 15.046 Z"/>
+  </g>
+  <g id="layer_labels">
+    <text x="144" y="23.572" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="29.696" text-anchor="middle" fill="#D62828" stroke="none" letter-spacing="2.1" id="header_top_text">EL TALLER DE</text>
+  </g>
+</svg>

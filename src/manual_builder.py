@@ -1,0 +1,1102 @@
+"""Parametric LaTeX (XeLaTeX) manual, standalone voucher, and Brother B&W sticker sheet builder.
+
+Generates 3 production-ready PDFs dynamically from `config.json` into `output/manual/`:
+1. `EL_TALLER_DE_CARLOS_Manual.pdf` (8 A4 pages — Print shop color 100g: Págs 1–7 Manual + Pág 8 Vale).
+2. `VALE_SILUETAS_CARLOS_A4.pdf` (1 A4 page — Print shop heavy cardstock 200–250g).
+3. `PEGATINAS_BOLSAS_A4_4x105x148_Brother.pdf` (1 A4 page — Home Brother MFC-L2710DW B&W
+   monochrome laser on pre-cut 4x 105x148.5 mm adhesive sheets with >= 8 mm outer margin
+   and >= 4.5 mm seam clearance).
+
+Renders every page of the manual (`page_01.png`..`page_08.png`) and the Brother sticker
+sheet (`pegatinas_brother_page_01.png`) at 180 DPI via `/opt/homebrew/bin/gs` for QA.
+"""
+
+from __future__ import annotations
+
+import subprocess
+from pathlib import Path
+from typing import Any
+
+XELATEX_BIN = "/opt/homebrew/bin/xelatex"
+GS_BIN = "/opt/homebrew/bin/gs"
+
+
+def _tex_escape(text: str) -> str:
+    """Escape special LaTeX characters in dynamic strings from `config.json`."""
+    replacements = [
+        ("\\", r"\textbackslash{}"),
+        ("&", r"\&"),
+        ("%", r"\%"),
+        ("$", r"\$"),
+        ("#", r"\#"),
+        ("_", r"\_"),
+        ("{", r"\{"),
+        ("}", r"\}"),
+        ("~", r"\textasciitilde{}"),
+        ("^", r"\textasciicircum{}"),
+    ]
+    out = str(text)
+    for src, dst in replacements:
+        out = out.replace(src, dst)
+    out = out.replace("×", r"$\times$")
+    out = out.replace("Ø", r"$\varnothing$")
+    return out
+
+
+def _es_num(val: float, decimals: int = 1) -> str:
+    txt = f"{val:.{decimals}f}"
+    if decimals > 0:
+        txt = txt.rstrip("0").rstrip(".")
+    return txt.replace(".", ",")
+
+
+def _build_bags_table_rows(cfg: dict[str, Any]) -> str:
+    rows: list[str] = []
+    for bag in cfg["kit_bags"]:
+        code = _tex_escape(bag["code"])
+        title = _tex_escape(bag["title"])
+        usage = _tex_escape(bag["usage_step"])
+        is_d = bag["code"].strip().upper() == "BOLSA D"
+        is_v = bag["code"].strip().upper() == "SOBRE VINILOS"
+        if is_d:
+            badge_bg = "RojoTaller"
+            badge_fg = "white"
+        elif is_v:
+            badge_bg = "AmarilloMaiz"
+            badge_fg = "GrisGu"
+        else:
+            badge_bg = "GrisGu"
+            badge_fg = "white"
+
+        items_tex = r" \textbullet{} ".join(_tex_escape(it) for it in bag["items"])
+        if bag.get("warning"):
+            items_tex += (
+                r"\newline \textcolor{RojoTaller}{\textbf{\scriptsize AVISO: "
+                + _tex_escape(bag["warning"])
+                + r"}}"
+            )
+        rows.append(
+            rf"\CheckBoxCell & "
+            rf"\colorbox{{{badge_bg}}}{{\parbox[c]{{2.05cm}}{{\centering\dinfont\fontsize{{9}}{{10}}\selectfont\color{{{badge_fg}}}{code}}}}} & "
+            rf"{{\footnotesize\textbf{{{title}}}: {items_tex}}} & "
+            rf"{{\scriptsize\color{{GrisMedio}} {usage}}} \\ \midrule"
+        )
+    if rows:
+        rows[-1] = rows[-1].replace(r"\midrule", r"\bottomrule")
+    return "\n".join(rows)
+
+
+def _build_household_tools_grid(cfg: dict[str, Any]) -> str:
+    tools = list(cfg["household_tools_needed"])
+    half = (len(tools) + 1) // 2
+    left_col = tools[:half]
+    right_col = tools[half:]
+    rows: list[str] = []
+    for i in range(half):
+        l_txt = rf"$\square$\hspace{{4pt}} {_tex_escape(left_col[i])}"
+        r_txt = (
+            rf"$\square$\hspace{{4pt}} {_tex_escape(right_col[i])}"
+            if i < len(right_col)
+            else ""
+        )
+        rows.append(rf"{l_txt} & {r_txt} \\")
+    return "\n".join(rows)
+
+
+def _common_manual_preamble(
+    tot_w_cm: str, ph_cm: str, thick_mm: str
+) -> str:
+    return rf"""\documentclass[10pt,a4paper]{{article}}
+
+\usepackage[a4paper, left=15mm, right=15mm, top=19mm, bottom=16mm, headheight=22pt, headsep=5mm, footskip=7mm]{{geometry}}
+\usepackage{{fontspec}}
+\usepackage[spanish, es-noshorthands]{{babel}}
+\usepackage{{xcolor}}
+\usepackage{{graphicx}}
+\usepackage{{tikz}}
+\usepackage{{tabularx}}
+\usepackage{{booktabs}}
+\usepackage{{enumitem}}
+\usepackage{{amssymb}}
+\usepackage{{fancyhdr}}
+\usepackage{{array}}
+\usepackage{{qrcode}}
+\usepackage[most]{{tcolorbox}}
+
+% --- Tipografías industriales del sistema (macOS verificado) ---
+\setmainfont{{Helvetica Neue}}
+\setsansfont{{Helvetica Neue}}
+\newfontfamily\dinfont[
+  Path=/System/Library/Fonts/Supplemental/,
+  BoldFont=DIN Condensed Bold.ttf,
+  Ligatures=TeX,
+  LetterSpace=3.5
+]{{DIN Condensed Bold.ttf}}
+
+% --- Paleta Industrial Oficial ---
+\definecolor{{GrisGu}}{{HTML}}{{2B2E31}}
+\definecolor{{GrisOscuro}}{{HTML}}{{1F2225}}
+\definecolor{{GrisMedio}}{{HTML}}{{525860}}
+\definecolor{{GrisClaro}}{{HTML}}{{9CA3AF}}
+\definecolor{{GrisFondo}}{{HTML}}{{F5F6F8}}
+\definecolor{{GrisBorde}}{{HTML}}{{D1D5DB}}
+\definecolor{{RojoTaller}}{{HTML}}{{D62828}}
+\definecolor{{RojoFondo}}{{HTML}}{{FDF2F2}}
+\definecolor{{AmarilloMaiz}}{{HTML}}{{F4B41A}}
+\definecolor{{AmarilloFondo}}{{HTML}}{{FFFBEB}}
+\definecolor{{AmarilloOscuro}}{{HTML}}{{92400E}}
+\definecolor{{BlancoVinilo}}{{HTML}}{{F4F4F0}}
+\definecolor{{VerdeOk}}{{HTML}}{{15803D}}
+
+\setlength{{\parindent}}{{0pt}}
+\setlength{{\parskip}}{{4.5pt}}
+\renewcommand{{\arraystretch}}{{1.25}}
+
+% --- Encabezado y Pie Industrial ---
+\pagestyle{{fancy}}
+\fancyhf{{}}
+\fancyhead[L]{{\dinfont\fontsize{{11}}{{12}}\selectfont\color{{RojoTaller}}EL TALLER DE \color{{GrisGu}}CARLOS}}
+\fancyhead[R]{{\footnotesize\color{{GrisMedio}}MANUAL DE MONTAJE E INSTALACIÓN · SISTEMA MODULAR {tot_w_cm} $\times$ {ph_cm} CM}}
+\renewcommand{{\headrulewidth}}{{0.8pt}}
+\renewcommand{{\headrule}}{{\hbox to\headwidth{{\color{{AmarilloMaiz}}\leaders\hrule height \headrulewidth\hfill}}}}
+\fancyfoot[L]{{\footnotesize\color{{GrisMedio}}Melamina Gris Gu ({thick_mm} mm) · Configuración 100\% libre}}
+\fancyfoot[R]{{\dinfont\fontsize{{10.5}}{{11}}\selectfont\color{{GrisGu}}PÁGINA \thepage}}
+\renewcommand{{\footrulewidth}}{{0.4pt}}
+\renewcommand{{\footrule}}{{\hbox to\headwidth{{\color{{GrisBorde}}\leaders\hrule height \footrulewidth\hfill}}}}
+
+% --- Comandos de Maquetación ---
+\newcommand{{\CheckBoxCell}}{{\color{{GrisGu}}$\square$}}
+
+\newcommand{{\SectionHeader}}[2]{{%
+  \noindent
+  \begin{{tikzpicture}}[baseline=(current bounding box.center)]
+    \fill[GrisGu] (0,0) rectangle (\textwidth, 0.92cm);
+    \fill[AmarilloMaiz] (0,0) rectangle (0.20cm, 0.92cm);
+    \fill[RojoTaller] (0.20cm, 0) rectangle (2.65cm, 0.92cm);
+    \node[anchor=center, text=white] at (1.42cm, 0.46cm) {{\dinfont\fontsize{{13.5}}{{14}}\selectfont\textbf{{#1}}}};
+    \node[anchor=west, text=BlancoVinilo] at (2.92cm, 0.46cm) {{\dinfont\fontsize{{15}}{{16}}\selectfont\textbf{{#2}}}};
+  \end{{tikzpicture}}
+  \vspace{{4pt}}
+}}
+
+\newcommand{{\SubHead}}[1]{{%
+  \vspace{{3pt}}\noindent
+  {{\dinfont\fontsize{{12.5}}{{13.5}}\selectfont\color{{GrisGu}}\textbf{{#1}}}}\\[-2pt]
+  {{\color{{AmarilloMaiz}}\rule{{2.4cm}}{{1.4pt}}\color{{GrisBorde}}\rule{{\dimexpr\textwidth-2.4cm}}{{0.5pt}}}}
+  \vspace{{2pt}}
+}}
+
+% --- Cajas tcolorbox Oficiales ---
+\newtcolorbox{{alertaRoja}}[1][]{{%
+  enhanced,
+  breakable=false,
+  colback=RojoFondo,
+  colframe=RojoTaller,
+  boxrule=0.6pt,
+  leftrule=4.2pt,
+  arc=2.5pt,
+  left=8pt, right=8pt, top=5.5pt, bottom=5.5pt,
+  before skip=5pt, after skip=5pt,
+  title={{\dinfont\fontsize{{12}}{{13}}\selectfont\color{{white}}\textbf{{#1}}}},
+  colbacktitle=RojoTaller,
+  attach boxed title to top left={{xshift=0mm, yshift=-0.5mm}},
+  boxed title style={{arc=1.5pt, top=2.5pt, bottom=2.5pt, left=7pt, right=7pt, boxrule=0pt}}
+}}
+
+\newtcolorbox{{trucoTaller}}[1][]{{%
+  enhanced,
+  breakable=false,
+  colback=AmarilloFondo,
+  colframe=AmarilloMaiz,
+  boxrule=0.6pt,
+  leftrule=4.2pt,
+  arc=2.5pt,
+  left=8pt, right=8pt, top=5.5pt, bottom=5.5pt,
+  before skip=5pt, after skip=5pt,
+  title={{\dinfont\fontsize{{11.5}}{{12.5}}\selectfont\color{{GrisGu}}\textbf{{#1}}}},
+  colbacktitle=AmarilloMaiz,
+  attach boxed title to top left={{xshift=0mm, yshift=-0.5mm}},
+  boxed title style={{arc=1.5pt, top=2.5pt, bottom=2.5pt, left=7pt, right=7pt, boxrule=0pt}}
+}}
+"""
+
+
+def _build_vale_page_body(web_domain: str, web_url: str, banner_title: str) -> str:
+    """Build the A4 voucher page body shared between Manual Page 8 and standalone Vale PDF."""
+    return rf"""\thispagestyle{{empty}}
+\vspace*{{-7mm}}
+\noindent
+\begin{{tikzpicture}}
+  \fill[GrisGu] (0,0) rectangle (\textwidth, 1.05cm);
+  \fill[RojoTaller] (0,0) rectangle (\textwidth, 0.12cm);
+  \node[anchor=west, text=BlancoVinilo] at (0.35cm, 0.66cm) {{\dinfont\fontsize{{14}}{{15}}\selectfont {banner_title}}};
+  \node[anchor=west, text=GrisClaro] at (0.35cm, 0.28cm) {{\scriptsize Recortar por la línea discontinua exterior y entregar junto al sobre de vinilos (recomendado en cartulina 200--250 g).}};
+\end{{tikzpicture}}
+
+\vspace{{10mm}}
+\begin{{center}}
+\begin{{tikzpicture}}
+  % Línea exterior de corte con tijera
+  \draw[dashed, line width=1.0pt, color=GrisMedio] (0,0) rectangle (17.2cm, 21.8cm);
+  \node[fill=white, inner sep=3pt, font=\footnotesize\color{{GrisMedio}}] at (2.4cm, 21.8cm) {{$\blacktriangleright$ RECORTAR POR LA LÍNEA DISCONTINUA}};
+  \node[fill=white, inner sep=3pt, font=\footnotesize\color{{GrisMedio}}] at (14.8cm, 0.0cm) {{$\blacktriangleright$ RECORTAR}};
+
+  % Placa industrial principal Gris Gu
+  \fill[GrisGu] (0.35cm, 0.35cm) rectangle (16.85cm, 21.45cm);
+  \draw[AmarilloMaiz, line width=2.2pt] (0.62cm, 0.62cm) rectangle (16.58cm, 21.18cm);
+  \draw[white, opacity=0.22, line width=0.6pt] (0.82cm, 0.82cm) rectangle (16.38cm, 20.98cm);
+
+  % 4 remaches metálicos de esquina
+  \foreach \rx/\ry in {{1.15/20.65, 16.05/20.65, 1.15/1.15, 16.05/1.15}} {{
+    \fill[GrisClaro] (\rx, \ry) circle (0.19cm);
+    \draw[GrisOscuro, line width=0.8pt] (\rx, \ry) circle (0.19cm);
+    \draw[GrisOscuro, line width=0.6pt] (\rx-0.11, \ry-0.11) -- (\rx+0.11, \ry+0.11);
+  }}
+
+  % Sello superior rojo
+  \fill[RojoTaller] (2.2cm, 19.35cm) rectangle (15.0cm, 20.30cm);
+  \node[text=white] at (8.6cm, 19.82cm) {{\dinfont\fontsize{{15}}{{16}}\selectfont\textbf{{VALE OFICIAL · AMPLIACIÓN «EL TALLER DE CARLOS»}}}};
+
+  % Titular protagonista
+  \node[text=AmarilloMaiz, align=center] at (8.6cm, 17.55cm) {{\dinfont\fontsize{{40}}{{42}}\selectfont\textbf{{VALE POR SILUETAS}}}};
+  \node[text=BlancoVinilo, align=center] at (8.6cm, 15.95cm) {{\dinfont\fontsize{{40}}{{42}}\selectfont\textbf{{DE VINILO A MEDIDA}}}};
+
+  % Subtítulo en pastilla
+  \fill[GrisOscuro] (2.4cm, 14.35cm) rectangle (14.8cm, 15.10cm);
+  \draw[AmarilloMaiz, line width=0.9pt] (2.4cm, 14.35cm) rectangle (14.8cm, 15.10cm);
+  \node[text=AmarilloMaiz] at (8.6cm, 14.72cm) {{\dinfont\fontsize{{12.5}}{{13}}\selectfont EDICIÓN ILIMITADA AMIGO INVISIBLE · ESCALA REAL 1:1}};
+
+  % Texto cercano de bienvenida
+  \node[anchor=north, text=BlancoVinilo, align=center] at (8.6cm, 13.75cm) {{%
+    \begin{{minipage}}{{13.8cm}}
+      \centering\normalsize
+      ¿Tienes \textbf{{sierra de arco, pistola de silicona, cúters, llaves Allen, sargentos, llave de fuerza}} o cualquier herramienta nueva que quieras integrar en tu panel?\\[4pt]
+      Canjea este vale las veces que quieras y te entregaré su \textbf{{\color{{AmarilloMaiz}}silueta exacta en vinilo permanente mate}} cortada, pelada y lista para pegar sobre tu melamina Gris Gu.
+    \end{{minipage}}
+  }};
+
+  % 3 Tarjetas de pasos (1, 2, 3) equilibradas con pie técnico
+  \foreach \num/\xcard/\titulo/\desc/\foot in {{
+    1/1.25/COLOCA Y MIDE/{{Pon tu herramienta plana sobre una mesa o folio junto a un flexómetro o regla.}}/{{Referencia real 1:1}},
+    2/6.25/FOTO CENITAL/{{Haz una foto recta desde arriba (sin ángulo) y apunta su largo $\times$ ancho en cm.}}/{{Sin perspectiva}},
+    3/11.25/ENVÍA Y PEGA/{{Mándamela por WhatsApp (o tu enlace web) y te doy tu vinilo cortado a escala 1:1.}}/{{Gratis e ilimitado}}
+  }} {{
+    \fill[white] (\xcard cm, 5.75cm) rectangle (\xcard cm + 4.70cm, 10.65cm);
+    \fill[AmarilloMaiz] (\xcard cm, 9.72cm) rectangle (\xcard cm + 4.70cm, 10.65cm);
+    \fill[GrisGu] (\xcard cm + 0.18cm, 9.88cm) rectangle (\xcard cm + 0.88cm, 10.48cm);
+    \node[text=AmarilloMaiz] at (\xcard cm + 0.53cm, 10.18cm) {{\dinfont\fontsize{{15}}{{16}}\selectfont \num}};
+    \node[anchor=west, text=GrisGu] at (\xcard cm + 1.05cm, 10.18cm) {{\dinfont\fontsize{{13.5}}{{14}}\selectfont \titulo}};
+    \node[anchor=north, text=GrisGu, align=center] at (\xcard cm + 2.35cm, 9.20cm) {{%
+      \begin{{minipage}}{{4.1cm}}
+        \centering\small\sffamily \desc
+      \end{{minipage}}
+    }};
+    \draw[AmarilloMaiz, line width=1.2pt] (\xcard cm + 0.65cm, 6.52cm) -- (\xcard cm + 4.05cm, 6.52cm);
+    \node[text=GrisMedio] at (\xcard cm + 2.35cm, 6.12cm) {{\dinfont\fontsize{{10}}{{11}}\selectfont \foot}};
+  }}
+
+  % Nota inferior con QR compacto + taller.kidux.org
+  \fill[GrisOscuro] (1.25cm, 2.75cm) rectangle (15.95cm, 5.20cm);
+  \draw[RojoTaller, line width=1.0pt] (1.25cm, 2.75cm) rectangle (15.95cm, 5.20cm);
+  \node[anchor=west, text=BlancoVinilo, align=left] at (1.55cm, 3.98cm) {{%
+    \begin{{minipage}}{{11.4cm}}
+      \small
+      \textbf{{\color{{AmarilloMaiz}}PLANIFICADOR WEB 1:1 — {web_domain}}}\\[3pt]
+      Todas las siluetas nuevas que diseñemos para ti aparecerán automáticamente en \textbf{{\color{{AmarilloMaiz}}{web_domain}}} para que las muevas, rotes y pruebes en tu panel antes de pegarlas. También puedes enviarme el enlace de tu diseño por WhatsApp.\\[2.5pt]
+      {{\footnotesize\color{{GrisClaro}}\textbf{{Colores:}} Amarillo Maíz Mate (siluetas) · Blanco Mate (calibres) · Rojo Mate (acentos).}}
+    \end{{minipage}}
+  }};
+  \fill[white] (13.45cm, 2.95cm) rectangle (15.72cm, 5.02cm);
+  \node[anchor=center] at (14.585cm, 4.14cm) {{\qrcode[height=15mm]{{{web_url}}}}};
+  \node[anchor=center, text=GrisGu] at (14.585cm, 3.16cm) {{\dinfont\fontsize{{8.2}}{{8.5}}\selectfont {web_domain}}};
+
+  % Banda inferior de firma y validez
+  \draw[GrisClaro, opacity=0.45, line width=0.6pt] (1.25cm, 2.25cm) -- (15.95cm, 2.25cm);
+  \node[anchor=west, text=BlancoVinilo] at (1.35cm, 1.55cm) {{\dinfont\fontsize{{12}}{{13}}\selectfont TITULAR: \color{{AmarilloMaiz}}CARLOS}};
+  \node[anchor=center, text=BlancoVinilo] at (8.6cm, 1.55cm) {{\dinfont\fontsize{{12}}{{13}}\selectfont WEB: \color{{AmarilloMaiz}}{web_domain}}};
+  \node[anchor=east, text=BlancoVinilo] at (15.85cm, 1.55cm) {{\dinfont\fontsize{{12}}{{13}}\selectfont CADUCIDAD: \color{{RojoTaller}}NUNCA}};
+\end{{tikzpicture}}
+\end{{center}}"""
+
+
+def build_latex_source(cfg: dict[str, Any]) -> str:
+    """Generate the clean 8-page A4 print-shop manual dynamically from `config.json`."""
+    panels = cfg["panels"]
+    wh = panels["wall_holes"]
+    acc = cfg["parameterized_accessories"]
+    moko = acc["moko_magnetic_box"]
+    yeabett = acc["yeabett_drill_holder"]
+    parfco = acc["parfco_screwdriver_holder"]
+    magbar = acc["magnetic_bar_30cm"]
+    zalati = acc["zalati_neodymium_magnets"]
+
+    pw_cm = _es_num(float(panels["width_mm"]) / 10.0, 1)
+    ph_cm = _es_num(float(panels["height_mm"]) / 10.0, 0)
+    tot_w_cm = _es_num(float(panels["total_width_mm"]) / 10.0, 1)
+    thick_mm = _es_num(float(panels["thickness_mm"]), 0)
+    gap_mm = _es_num(float(panels["gap_between_panels_mm"]), 0)
+    inset_cm = _es_num(float(wh["inset_x_mm"]) / 10.0, 1)
+    inset_mm = _es_num(float(wh["inset_x_mm"]), 0)
+    drill_d = _es_num(float(wh["panel_drill_diameter_mm"]), 0)
+    wall_d = _es_num(float(wh["wall_plug_diameter_mm"]), 0)
+    wall_l = _es_num(float(wh["wall_plug_length_mm"]), 0)
+    spacer_mm = _es_num(float(wh["back_spacer_thickness_mm"]), 0)
+
+    yw_cm = _es_num(float(yeabett["width_mm"]) / 10.0, 0)
+    yh_cm = _es_num(float(yeabett["height_mm"]) / 10.0, 1)
+    yd_cm = _es_num(float(yeabett["depth_mm"]) / 10.0, 0)
+    y_margin = _es_num(float(yeabett["side_margin_mm"]), 1)
+    y_outer_min_cm = _es_num(float(yeabett.get("outer_holes_spacing_min_mm", 350.0)) / 10.0, 0)
+    y_outer_max_cm = _es_num(float(yeabett.get("outer_holes_spacing_max_mm", 360.0)) / 10.0, 0)
+    y_outer_range = f"{y_outer_min_cm}--{y_outer_max_cm} cm"
+    y_top_mm = _es_num(float(yeabett["top_clearance_mm"]), 0)
+
+    moko_w_cm = _es_num(float(moko["width_mm"]) / 10.0, 1)
+    moko_h_cm = _es_num(float(moko["height_mm"]) / 10.0, 1)
+    moko_w_mm = _es_num(float(moko["width_mm"]), 0)
+    moko_h_mm = _es_num(float(moko["height_mm"]), 0)
+    moko_top_mm = _es_num(float(moko["topper_protrusion_above_mm"]), 0)
+    moko_up_cm = _es_num(float(moko.get("upper_backplate_height_mm", 45.0)) / 10.0, 1)
+    moko_fr_cm = _es_num(float(moko.get("front_pocket_height_mm", 75.0)) / 10.0, 1)
+
+    parfco_w_cm = _es_num(float(parfco["width_mm"]) / 10.0, 0)
+    parfco_holes = int(parfco["holes_count"])
+    magbar_w_cm = _es_num(float(magbar["width_mm"]) / 10.0, 0)
+    magbar_h_cm = _es_num(float(magbar["height_mm"]) / 10.0, 1)
+    magbar_act_cm = _es_num(float(magbar.get("active_magnetic_width_mm", 245.0)) / 10.0, 1)
+    magbar_ear_cm = _es_num(float(magbar.get("dead_end_ear_mm", 32.5)) / 10.0, 2)
+    magbar_cnt = int(magbar["count"])
+    magbar_kg = _es_num(float(magbar["capacity_kg"]), 0)
+    zalati_cnt = int(zalati["count"])
+
+    bags_rows = _build_bags_table_rows(cfg)
+    tools_rows = _build_household_tools_grid(cfg)
+
+    included_cnt = sum(
+        1 for it in cfg["vinyl_items"] if it.get("include_in_cricut_sheet", True)
+    )
+    web_domain = _tex_escape(str(cfg["project"].get("web_domain", "taller.kidux.org")))
+    web_url = str(cfg["project"].get("web_url", f"https://{web_domain}"))
+    version_str = _tex_escape(str(cfg["project"].get("version", "1.3.0")))
+
+    preamble = _common_manual_preamble(tot_w_cm, ph_cm, thick_mm)
+    vale_page = _build_vale_page_body(
+        web_domain, web_url, "ANEXO RECORTABLE · TARJETÓN PARA CARLOS"
+    )
+
+    tex = rf"""% ==============================================================================
+% EL TALLER DE CARLOS — Manual de Montaje e Instalación (8 Páginas A4 · Imprenta)
+% Generado paramétricamente desde config.json por src/manual_builder.py
+% ==============================================================================
+{preamble}
+\begin{{document}}
+
+% ==============================================================================
+% PÁGINA 1 — PORTADA INDUSTRIAL DE REGALO
+% ==============================================================================
+\thispagestyle{{empty}}
+\vspace*{{-9mm}}
+\noindent
+\begin{{tikzpicture}}
+  \fill[GrisGu] (0,0) rectangle (\textwidth, 9.3cm);
+  \fill[AmarilloMaiz] (0, 9.04cm) rectangle (\textwidth, 9.3cm);
+  \fill[RojoTaller] (0, 9.04cm) rectangle (4.2cm, 9.3cm);
+  \foreach \x in {{1.2, 2.4, ..., 17.0}} {{
+    \draw[white, opacity=0.04, line width=0.4pt] (\x, 0.2) -- (\x, 8.95);
+  }}
+  \foreach \y in {{1.2, 2.4, ..., 8.4}} {{
+    \draw[white, opacity=0.04, line width=0.4pt] (0.2, \y) -- (17.8, \y);
+  }}
+  \node[anchor=west, fill=GrisOscuro, draw=AmarilloMaiz, line width=0.8pt, inner xsep=8pt, inner ysep=3.5pt]
+    at (0.85cm, 8.15cm) {{\dinfont\fontsize{{10}}{{10.5}}\selectfont\color{{AmarilloMaiz}}MODULAR WORKSHOP SYSTEM · ESCALA 1:1 · {tot_w_cm} $\times$ {ph_cm} CM}};
+  \node[anchor=east, text=GrisClaro]
+    at (\textwidth-0.85cm, 8.15cm) {{\dinfont\fontsize{{10}}{{10.5}}\selectfont EDICIÓN REGALO · AMIGO INVISIBLE}};
+
+  \node[anchor=west, text=RojoTaller] at (0.85cm, 6.45cm) {{\dinfont\fontsize{{32}}{{34}}\selectfont EL TALLER DE}};
+  \node[anchor=west, text=BlancoVinilo] at (0.80cm, 4.15cm) {{\dinfont\fontsize{{72}}{{72}}\selectfont CARLOS}};
+
+  \fill[GrisOscuro] (12.60cm, 3.65cm) rectangle (13.68cm, 6.25cm);
+  \fill[GrisOscuro] (13.84cm, 3.65cm) rectangle (14.92cm, 6.25cm);
+  \fill[GrisOscuro] (15.08cm, 3.65cm) rectangle (16.16cm, 6.25cm);
+  \fill[GrisOscuro] (16.32cm, 3.65cm) rectangle (17.40cm, 6.25cm);
+  \draw[AmarilloMaiz, opacity=0.75, line width=0.7pt] (12.60cm, 3.65cm) rectangle (13.68cm, 6.25cm);
+  \draw[AmarilloMaiz, opacity=0.75, line width=0.7pt] (13.84cm, 3.65cm) rectangle (14.92cm, 6.25cm);
+  \draw[AmarilloMaiz, opacity=0.75, line width=0.7pt] (15.08cm, 3.65cm) rectangle (16.16cm, 6.25cm);
+  \draw[AmarilloMaiz, opacity=0.75, line width=0.7pt] (16.32cm, 3.65cm) rectangle (17.40cm, 6.25cm);
+  \fill[RojoTaller] (13.98cm, 5.98cm) rectangle (14.78cm, 6.10cm);
+  \fill[BlancoVinilo] (13.98cm, 5.72cm) rectangle (14.78cm, 5.92cm);
+  \fill[AmarilloMaiz] (12.76cm, 4.95cm) rectangle (13.10cm, 6.08cm);
+  \fill[AmarilloMaiz] (13.20cm, 5.15cm) rectangle (13.54cm, 6.08cm);
+  \fill[AmarilloMaiz] (15.22cm, 4.55cm) rectangle (16.02cm, 5.20cm);
+  \node[anchor=north, text=GrisClaro] at (15.00cm, 3.55cm) {{\dinfont\fontsize{{8.5}}{{9}}\selectfont 4 PANELES · {tot_w_cm} $\times$ {ph_cm} CM}};
+
+  \fill[RojoTaller] (0.85cm, 2.55cm) rectangle (3.85cm, 2.71cm);
+  \fill[BlancoVinilo] (4.00cm, 2.55cm) rectangle (7.00cm, 2.71cm);
+  \fill[AmarilloMaiz] (7.15cm, 2.55cm) rectangle (\textwidth-0.85cm, 2.71cm);
+
+  \node[anchor=west, text=BlancoVinilo] at (0.85cm, 1.65cm) {{\dinfont\fontsize{{21}}{{22}}\selectfont MANUAL DE MONTAJE E INSTALACIÓN}};
+  \node[anchor=west, text=GrisClaro] at (0.85cm, 0.85cm) {{\sffamily\small Panel Organizador Modular de 4 Tableros en Melamina Gris Gu + Soportes de Acero + Vinilo Tricolor}};
+\end{{tikzpicture}}
+
+\vspace{{4mm}}
+
+\noindent
+\begin{{tabularx}}{{\textwidth}}{{@{{}}X@{{\hspace{{2.5mm}}}}X@{{\hspace{{2.5mm}}}}X@{{\hspace{{2.5mm}}}}X@{{}}}}
+  \begin{{tcolorbox}}[colback=GrisFondo, colframe=GrisGu, boxrule=0.6pt, toprule=2.5pt, arc=2pt, left=5.5pt, right=5.5pt, top=5pt, bottom=5pt, height=2.25cm]
+    {{\dinfont\fontsize{{9}}{{9.5}}\selectfont\color{{GrisMedio}}ESTRUCTURA}}\\[2pt]
+    {{\dinfont\fontsize{{15.5}}{{16.5}}\selectfont\color{{GrisGu}}4 TABLEROS}}\\[2pt]
+    {{\scriptsize {pw_cm} $\times$ {ph_cm} $\times$ 1,6 cm\\Melamina Gris Gu mate}}
+  \end{{tcolorbox}} &
+  \begin{{tcolorbox}}[colback=GrisFondo, colframe=AmarilloMaiz, boxrule=0.6pt, toprule=2.5pt, arc=2pt, left=5.5pt, right=5.5pt, top=5pt, bottom=5pt, height=2.25cm]
+    {{\dinfont\fontsize{{9}}{{9.5}}\selectfont\color{{GrisMedio}}SUPERFICIE TOTAL}}\\[2pt]
+    {{\dinfont\fontsize{{15.5}}{{16.5}}\selectfont\color{{GrisGu}}{tot_w_cm} $\times$ {ph_cm} CM}}\\[2pt]
+    {{\scriptsize 3 juntas exactas de {gap_mm} mm\\Separación pared 6--8 mm}}
+  \end{{tcolorbox}} &
+  \begin{{tcolorbox}}[colback=GrisFondo, colframe=RojoTaller, boxrule=0.6pt, toprule=2.5pt, arc=2pt, left=5.5pt, right=5.5pt, top=5pt, bottom=5pt, height=2.25cm]
+    {{\dinfont\fontsize{{9}}{{9.5}}\selectfont\color{{GrisMedio}}DISTRIBUCIÓN}}\\[2pt]
+    {{\dinfont\fontsize{{15.5}}{{16.5}}\selectfont\color{{GrisGu}}100\% LIBRE}}\\[2pt]
+    {{\scriptsize Tableros vírgenes sin taladrar\\Soportes y ganchos libres}}
+  \end{{tcolorbox}} &
+  \begin{{tcolorbox}}[colback=GrisFondo, colframe=GrisGu, boxrule=0.6pt, toprule=2.5pt, arc=2pt, left=5.5pt, right=5.5pt, top=5pt, bottom=5pt, height=2.25cm]
+    {{\dinfont\fontsize{{9}}{{9.5}}\selectfont\color{{GrisMedio}}ACABADO GRÁFICO}}\\[2pt]
+    {{\dinfont\fontsize{{15.5}}{{16.5}}\selectfont\color{{GrisGu}}TRICOLOR + VALE}}\\[2pt]
+    {{\scriptsize Pack inicial + Vale final\\para siluetas a medida 1:1}}
+  \end{{tcolorbox}}
+\end{{tabularx}}
+
+\vspace{{2.5mm}}
+
+\begin{{trucoTaller}}[¡BIENVENIDO A TU NUEVO TALLER, CARLOS!]
+  {{\small Este panel organizador modular está pensado para estrenar tu garaje como se merece: con todas tus herramientas siempre a la vista y ordenadas al milímetro.
+  \textbf{{Solo el rótulo «EL TALLER DE CARLOS» va preinstalado}}: los 4 tableros llegan vírgenes y toda la tornillería viene en bolsitas con nombre (\textbf{{Bolsas A a E}}). Antes de taladrar, puedes probar tu propia distribución a escala 1:1 desde el móvil o PC en \textbf{{\color{{RojoTaller}}{web_domain}}}, y en la última página tienes tu \textbf{{Vale oficial por siluetas de vinilo a medida}}.}}
+\end{{trucoTaller}}
+
+\vspace{{2mm}}
+
+\SubHead{{GUÍA RÁPIDA DE CONTENIDO}}
+\vspace{{0.5mm}}
+{{\renewcommand{{\arraystretch}}{{1.16}}\small
+\noindent
+\begin{{tabularx}}{{\textwidth}}{{@{{}} >{{\dinfont\color{{RojoTaller}}}}p{{1.65cm}} >{{\bfseries\color{{GrisGu}}}}p{{5.2cm}} X @{{}}}}
+  PÁG. 2 & Inventario y Herramientas & Checklist de Bolsas A--E, Sobre Vinilos (+ Transfer Tape) y herramientas de casa. \\
+  PÁG. 3 & Plano General 1:1 & Vista completa del sistema ({tot_w_cm} $\times$ {ph_cm} cm) y QR a {web_domain}. \\
+  PÁG. 4 & Paso 1 · Taladrado & Diseño en {web_domain}, 16 esquinas ({inset_cm} cm), rejilla ({y_outer_range}) y corte limpio. \\
+  PÁG. 5 & Paso 2 · Soportes en Mesa & Rejilla, barras {magbar_w_cm} cm (imán {magbar_act_cm} cm), PARFCO (aviso {thick_mm} mm) y caja MoKo. \\
+  PÁG. 6 & Paso 3 · Colgado en Pared & Tacos Fischer {wall_d}$\times${wall_l}, separadores traseros (6--8 mm) y juntas de {gap_mm} mm. \\
+  PÁG. 7 & Paso 4 · Vinilos y Trucos & Transfer Tape en melamina mate, ganchos, imanes zalati y trucos de taller. \\
+  PÁG. 8 & Tarjetón Recortable ($\blacktriangleright$) & «Vale Oficial por Siluetas de Vinilo a Medida» con QR a {web_domain}. \\
+\end{{tabularx}}}}
+
+\vfill
+\noindent
+\begin{{tikzpicture}}
+  \fill[GrisFondo] (0,0) rectangle (\textwidth, 0.80cm);
+  \fill[GrisGu] (0,0) rectangle (0.18cm, 0.80cm);
+  \node[anchor=west, text=GrisMedio] at (0.45cm, 0.40cm) {{\footnotesize\textbf{{Tiempo estimado de montaje:}} 90--120 min (recomendado entre 2 personas para colgar en pared).}};
+  \node[anchor=east, text=GrisGu] at (\textwidth-0.35cm, 0.40cm) {{\dinfont\fontsize{{10}}{{11}}\selectfont {web_domain} · VER. {version_str}}};
+\end{{tikzpicture}}
+
+% ==============================================================================
+% PÁGINA 2 — INVENTARIO DEL KIT (BOLSAS A-E) + HERRAMIENTAS DE CASA
+% ==============================================================================
+\newpage
+\SectionHeader{{SECCIÓN 1}}{{QUÉ INCLUYE TU KIT (CHECKLIST POR BOLSITAS)}}
+
+{{\small Antes de empezar, comprueba que tienes todos los componentes sobre la mesa. Toda la tornillería se ha clasificado por fases para que nunca mezcles tornillos largos con la melamina de \textbf{{{thick_mm} mm}}.}}
+
+\SubHead{{A) TABLEROS Y SOPORTES PRINCIPALES}}
+{{\renewcommand{{\arraystretch}}{{1.10}}\footnotesize
+\noindent
+\begin{{tabularx}}{{\textwidth}}{{@{{}} X @{{\hspace{{4mm}}}} X @{{}}}}
+  $\square$\hspace{{4pt}}\textbf{{4 Tableros Melamina Gris Gu}} ({pw_cm} $\times$ {ph_cm} $\times$ 1,6 cm; uno con cabecera preinstalada) &
+  $\square$\hspace{{4pt}}\textbf{{1 Rejilla 4 Taladros Yeabett}} (acero negro {yw_cm} $\times$ {yh_cm} cm, fondo {yd_cm} cm) \\
+  $\square$\hspace{{4pt}}\textbf{{{magbar_cnt} Barras Magnéticas {magbar_w_cm} $\times$ {magbar_h_cm} cm}} (imán útil {magbar_act_cm} cm, {magbar_kg} kg/barra) &
+  $\square$\hspace{{4pt}}\textbf{{1 Portadestornilladores PARFCO}} (acero negro {parfco_w_cm} cm, {parfco_holes} orificios) \\
+  $\square$\hspace{{4pt}}\textbf{{1 Caja Plástica MoKo}} ({moko_w_cm} $\times$ {moko_h_cm} cm: bolsillo {moko_fr_cm} + respaldo {moko_up_cm} cm) &
+  $\square$\hspace{{4pt}}\textbf{{1 Sobre Vinilos Tricolor + Transfer Tape}} (pack inicial cortado) \\
+\end{{tabularx}}}}
+
+\vspace{{0.8mm}}
+\SubHead{{B) TORNILLERÍA Y ACCESORIOS CLASIFICADOS POR BOLSAS}}
+{{\renewcommand{{\arraystretch}}{{1.04}}\setlength{{\tabcolsep}}{{4pt}}
+\noindent
+\begin{{tabularx}}{{\textwidth}}{{@{{}} c c X p{{2.45cm}} @{{}}}}
+  \toprule
+  \footnotesize\textbf{{OK}} & \footnotesize\textbf{{BOLSA}} & \footnotesize\textbf{{CONTENIDO DETALLADO}} & \footnotesize\textbf{{CUÁNDO SE USA}} \\
+  \midrule
+  {bags_rows}
+\end{{tabularx}}}}
+
+\vspace{{2mm}}
+\SectionHeader{{SECCIÓN 2}}{{HERRAMIENTAS QUE NECESITARÁS DE CASA}}
+
+{{\small Prepara estas herramientas domésticas antes de iniciar el Paso 1 para trabajar de corrido y conseguir un acabado limpio:}}
+
+\vspace{{1mm}}
+\noindent
+\begin{{tcolorbox}}[colback=GrisFondo, colframe=GrisBorde, boxrule=0.6pt, arc=2.5pt, left=7pt, right=7pt, top=4pt, bottom=4pt]
+  {{\renewcommand{{\arraystretch}}{{1.10}}\footnotesize
+  \begin{{tabularx}}{{\textwidth}}{{@{{}} X @{{\hspace{{4mm}}}} X @{{}}}}
+    {tools_rows}
+  \end{{tabularx}}}}
+\end{{tcolorbox}}
+
+% ==============================================================================
+% PÁGINA 3 — PLANO GENERAL 1:1 (EJEMPLO ORIENTATIVO + QR)
+% ==============================================================================
+\newpage
+\SectionHeader{{SECCIÓN 3}}{{PLANO GENERAL A ESCALA ({tot_w_cm} $\times$ {ph_cm} CM)}}
+
+A continuación se muestra un alzado completo a escala de los 4 paneles montados con sus juntas de \textbf{{{gap_mm} mm}} y todos los accesorios y siluetas colocados como referencia visual:
+
+\vspace{{2mm}}
+\noindent
+\begin{{tcolorbox}}[colback=white, colframe=GrisBorde, boxrule=0.8pt, arc=2pt, left=3pt, right=3pt, top=3pt, bottom=3pt]
+  \centering
+  \includegraphics[width=\textwidth]{{../manual/figures/fig_01_plano_general.pdf}}
+\end{{tcolorbox}}
+
+\vspace{{1.5mm}}
+\begin{{trucoTaller}}[IMPORTANTE: EJEMPLO ORIENTATIVO · PRUEBA TU PROPIO DISEÑO EN {web_domain}]
+  \noindent
+  \begin{{tabularx}}{{\linewidth}}{{@{{}} X @{{\hspace{{4mm}}}} c @{{}}}}
+    \parbox[c]{{\linewidth}}{{%
+      {{\small Salvo el rótulo \textbf{{«EL TALLER DE CARLOS»}} —preinstalado en uno de los tableros, que tú decides en qué posición colocar—, \textbf{{los 4 tableros llegan vírgenes sin agujeros}}.
+      Tienes libertad total para distribuir la rejilla de taladros, las {magbar_cnt} barras magnéticas, el portadestornilladores, la caja MoKo y tus vinilos donde más cómodo te resulte.\\[3pt]
+      \textbf{{\color{{RojoTaller}}Configurador Web 1:1:}} Escanea el QR o entra en \textbf{{\color{{GrisGu}}{web_domain}}} desde el móvil o PC para \textbf{{arrastrar, rotar (0°--360°)}} soportes y siluetas, añadir tus propias herramientas y descargar tus cotas exactas antes de taladrar.}}
+    }} &
+    \fcolorbox{{GrisBorde}}{{white}}{{%
+      \begin{{minipage}}[c]{{2.35cm}}
+        \centering\vspace{{1.5pt}}
+        \qrcode[height=16mm]{{{web_url}}}\\[2.5pt]
+        {{\dinfont\fontsize{{9}}{{9.5}}\selectfont\color{{GrisGu}}{web_domain}}}
+        \vspace{{1pt}}
+      \end{{minipage}}
+    }}
+  \end{{tabularx}}
+\end{{trucoTaller}}
+
+\vspace{{2mm}}
+\SubHead{{SISTEMA VISUAL TRICOLOR DE TALLER}}
+\noindent
+\begin{{tabularx}}{{\textwidth}}{{@{{}} X @{{\hspace{{3mm}}}} X @{{\hspace{{3mm}}}} X @{{}}}}
+  \begin{{tcolorbox}}[colback=GrisFondo, colframe=AmarilloMaiz, boxrule=0.6pt, leftrule=4pt, arc=2pt, left=6pt, right=6pt, top=5pt, bottom=5pt, height=2.45cm]
+    {{\dinfont\fontsize{{11}}{{12}}\selectfont\color{{GrisGu}}AMARILLO MAÍZ MATE}}\\[2pt]
+    {{\footnotesize Siluetas universales de herramientas manuales, kit 3 vinilos caja MoKo, brocas \textbf{{MADERA}} y puntas \textbf{{PLANO / TORX}}.}}
+  \end{{tcolorbox}} &
+  \begin{{tcolorbox}}[colback=GrisFondo, colframe=GrisGu, boxrule=0.6pt, leftrule=4pt, arc=2pt, left=6pt, right=6pt, top=5pt, bottom=5pt, height=2.45cm]
+    {{\dinfont\fontsize{{11}}{{12}}\selectfont\color{{GrisGu}}BLANCO MATE}}\\[2pt]
+    {{\footnotesize Cabecera \textbf{{CARLOS}} (preinstalada), calibres (\textbf{{6-7}} a \textbf{{14-15}}, \textbf{{5M}}), rótulos \textbf{{LÁPICES / PEQ. HERR.}}, brocas \textbf{{METAL}} y \textbf{{PZ1/PZ2}}.}}
+  \end{{tcolorbox}} &
+  \begin{{tcolorbox}}[colback=GrisFondo, colframe=RojoTaller, boxrule=0.6pt, leftrule=4pt, arc=2pt, left=6pt, right=6pt, top=5pt, bottom=5pt, height=2.45cm]
+    {{\dinfont\fontsize{{11}}{{12}}\selectfont\color{{RojoTaller}}ROJO MATE}}\\[2pt]
+    {{\footnotesize Cabecera \textbf{{EL TALLER DE}} (preinstalada), brocas \textbf{{HORMIGÓN}} y puntas \textbf{{PH1 / PH2}} para identificación instantánea.}}
+  \end{{tcolorbox}}
+\end{{tabularx}}
+
+% ==============================================================================
+% PÁGINA 4 — PASO 1: DISEÑO LIBRE Y TALADRADO DE LOS PANELES
+% ==============================================================================
+\newpage
+\SectionHeader{{PASO 1}}{{DISEÑO LIBRE Y TALADRADO DE LOS PANELES (¡SIN AGUJEROS!)}}
+
+{{\small \textbf{{Paso 0 — Diseña tu distribución antes de taladrar:}} Prueba primero tu reparto ideal a escala 1:1 en \textbf{{\color{{RojoTaller}}{web_domain}}} (donde podrás sacar la \textbf{{Hoja de Cotas en cm}} de tu diseño) y/o extiende los 4 tableros en una mesa dejando \textbf{{1 cm ({gap_mm} mm)}} entre ellos con tus soportes y herramientas reales encima. \textit{{Solo cuando estés seguro, marca con lápiz y pasa al taladro.}}}}
+
+\vspace{{1.5mm}}
+\noindent
+\begin{{tcolorbox}}[colback=white, colframe=GrisBorde, boxrule=0.8pt, arc=2pt, left=2pt, right=2pt, top=2pt, bottom=2pt]
+  \centering
+  \includegraphics[width=0.92\textwidth]{{../manual/figures/fig_02_cotas_taladrado.pdf}}
+\end{{tcolorbox}}
+
+\vspace{{1mm}}
+\SubHead{{1.1 LOS 16 TALADROS DE ESQUINA (PARA COLGAR EN PARED)}}
+{{\small
+\begin{{enumerate}}[leftmargin=15pt, itemsep=1.2pt, topsep=1pt, parsep=0pt]
+  \item En cada uno de los 4 tableros ({pw_cm} $\times$ {ph_cm} cm), mide \textbf{{{inset_cm} cm ({inset_mm} mm)}} desde el borde lateral y \textbf{{{inset_cm} cm ({inset_mm} mm)}} desde el borde superior/inferior en las 4 esquinas.
+  \item Haz los 16 agujeros pasantes con \textbf{{broca de madera Ø {drill_d} mm}} (con punta centradora y \textbf{{SIN percutor}}).
+  \item \textbf{{Excepción arriba en el panel de taladros:}} Si eliges la \textit{{Opción A}} (rejilla pegada arriba en $y = {y_top_mm}$ mm), \textbf{{no taladres las 2 esquinas superiores a {inset_cm} cm}}: los colisos exteriores de la rejilla son más abiertos (\textbf{{{y_outer_range}}}, a ~1,85--2,35 cm del borde) y debes marcarlos usando la rejilla real como plantilla.
+\end{{enumerate}}}}
+
+\SubHead{{1.2 MARCADO Y TALADRADO DE LA REJILLA DE 4 TALADROS ({yw_cm} $\times$ {yh_cm} CM)}}
+{{\small
+\begin{{enumerate}}[leftmargin=15pt, itemsep=1.2pt, topsep=1pt, parsep=0pt]
+  \item \textbf{{Margen lateral ajustado ({y_margin} mm/lado):}} La rejilla mide {yw_cm} cm y el tablero {pw_cm} cm. Céntrala cuidadosamente y \textbf{{marca siempre con lápiz a través de sus 4 colisos reales}} (2 exteriores separados \textbf{{{y_outer_range}}} + 2 centrales).
+  \item \textbf{{Opción A (Recomendada — Arriba en $y = {y_top_mm}$ mm):}} Haz guía fina (\textbf{{Ø 2,5--3 mm}}) y pasante (\textbf{{Ø 5,5--6 mm}}) en los 4 colisos. En el Paso 3, los \textbf{{2 tirafondos largos de pared (Bolsa A)}} atravesarán los 2 colisos exteriores sujetando rejilla + tablero directos al muro, reforzados con \textbf{{2 pasantes centrales M5/M6 (Bolsa C)}}.
+  \item \textbf{{Opción B (A cualquier otra altura):}} Haz los 4 taladros pasantes de \textbf{{Ø 5,5--6 mm}} y fija los 4 colisos con los 4 pasantes M5/M6 + arandela ancha + tuerca de la \textbf{{Bolsa C}}.
+\end{{enumerate}}}}
+
+\vspace{{1mm}}
+\begin{{trucoTaller}}[TRUCO DE CARPINTERO: TALADRAR MELAMINA SIN DESCONCHARLA]
+  {{\small Para evitar astillas en la melamina Gris Gu, usa siempre el \textbf{{método «sándwich»}}: (1) pega \textbf{{cinta de carrocero}} por delante y por detrás, (2) apoya firme un \textbf{{retal de madera mártir}} debajo de la salida de la broca, (3) usa \textbf{{broca de madera con punta centradora}} a velocidad media y \textbf{{NUNCA actives el percutor}}.}}
+\end{{trucoTaller}}
+
+% ==============================================================================
+% PÁGINA 5 — PASO 2: MONTAJE MODULAR DE SOPORTES EN MESA
+% ==============================================================================
+\newpage
+\SectionHeader{{PASO 2}}{{MONTAJE MODULAR DE SOPORTES EN MESA (ANTES DE COLGAR)}}
+
+{{\small Monta ahora todos los accesorios con los paneles apoyados en horizontal sobre una mesa: trabajarás con total precisión antes de colgarlos.}}
+
+\vspace{{1.5mm}}
+\noindent
+\begin{{tcolorbox}}[colback=white, colframe=GrisBorde, boxrule=0.8pt, arc=2pt, left=2pt, right=2pt, top=2pt, bottom=2pt]
+  \centering
+  \includegraphics[width=0.94\textwidth]{{../manual/figures/fig_03_montaje_mesa_secciones.pdf}}
+\end{{tcolorbox}}
+
+\vspace{{1mm}}
+\begin{{alertaRoja}}[¡STOP! PELIGRO ESPESOR {thick_mm} MM — USA EXCLUSIVAMENTE LOS TORNILLOS DE LA BOLSA D]
+  {{\small Los tableros tienen \textbf{{{thick_mm} mm de espesor}}. Los tornillos incluidos en las cajas originales de las barras magnéticas y del portadestornilladores PARFCO son \textbf{{DEMASIADO LARGOS}}: si los atornillas, \textbf{{atravesarán la madera por detrás}}, astillarán el tablero y rayarán la pared.
+  \textbf{{Descártalos inmediatamente}} y usa \textbf{{EXCLUSIVAMENTE los tirafondos cortos de 3,5$\times$15 mm / 4$\times$16 mm de la BOLSA D}}.}}
+\end{{alertaRoja}}
+
+\SubHead{{2.1 REJILLA DE 4 TALADROS YEABETT (BOLSA C)}}
+{{\small
+\begin{{itemize}}[leftmargin=14pt, itemsep=1.2pt, topsep=1pt, parsep=0pt]
+  \item \textbf{{Opción A (arriba del todo):}} Pre-monta los \textbf{{2 tornillos pasantes M5$\times$25 (o M6)}} en los \textbf{{2 colisos centrales}} con \textbf{{arandela de ala ancha + tuerca trasera (Bolsa C)}}. Deja libres los 2 colisos exteriores ({y_outer_range}) para los tirafondos de pared del Paso 3.
+  \item \textbf{{Opción B (altura independiente):}} Fija los \textbf{{4 colisos}} con los 4 pasantes M5/M6 + arandela ancha + tuerca (\textbf{{Bolsa C}}). Aprieta firme con llave fija o vaso sin aplastar la melamina.
+\end{{itemize}}}}
+
+\SubHead{{2.2 BARRAS MAGNÉTICAS ({magbar_w_cm} $\times$ {magbar_h_cm} CM) Y PARFCO ({parfco_w_cm} CM)}}
+{{\small
+\begin{{itemize}}[leftmargin=14pt, itemsep=1.2pt, topsep=1pt, parsep=0pt]
+  \item \textbf{{Zona magnética real ({magbar_act_cm} cm):}} Cada barra mide {magbar_w_cm} cm en total, pero el imán activo ocupa los \textbf{{{magbar_act_cm} cm centrales}} (las orejetas de {magbar_ear_cm} cm de cada extremo llevan los agujeros de tornillo y no imantan). Tenlo en cuenta al centrar tus llaves y brocas.
+  \item \textbf{{Truco de orden:}} Si vas a pegar la silueta de las 5 llaves fijas bajo la barra magnética, \textbf{{pega el vinilo primero}} antes de atornillar la barra encima. Haz un punto guía (Ø 2 mm, máx. 10 mm fondo) y atornilla con los tirafondos cortos de la \textbf{{BOLSA D}}.
+\end{{itemize}}}}
+
+\SubHead{{2.3 CAJA PLÁSTICA MoKo ({moko_w_mm} $\times$ {moko_h_mm} MM) Y LOS {zalati_cnt} IMANES ZALATI LIBRES}}
+{{\small
+\begin{{itemize}}[leftmargin=14pt, itemsep=1.2pt, topsep=1pt, parsep=0pt]
+  \item \textbf{{Kit de 3 vinilos MoKo (1/4 Lápices + 3/4 Pequeñas Herramientas):}} Las siluetas de lápices y pequeñas herramientas van partidas en \textbf{{2 mitades que encajan al borde superior de la caja}}: pega la \textbf{{mitad superior}} en la melamina (usando las muescas laterales de enrase), fija la caja, alinea la \textbf{{mitad inferior}} sobre el respaldo plástico ({moko_up_cm} cm) y remata el bolsillo frontal ({moko_fr_cm} cm) con el marco dividido y los rótulos \textbf{{LÁPICES}} y \textbf{{PEQUEÑAS HERRAMIENTAS}}.
+  \item \textbf{{Fijación recomendada (Bolsa E):}} Limpia la melamina y pega todo el dorso plano de la caja MoKo con la \textbf{{cinta de doble cara extrafuerte (Bolsa E)}} (puedes reforzar con unos puntos del adhesivo polímero). Así los \textbf{{{zalati_cnt} imanes redondos zalati (Bolsa D)}} quedan \textbf{{100\% libres}} para topes anti-balanceo y puntos magnéticos en tus paneles.
+\end{{itemize}}}}
+
+% ==============================================================================
+% PÁGINA 6 — PASO 3: COLGADO Y NIVELACIÓN EN PARED
+% ==============================================================================
+\newpage
+\SectionHeader{{PASO 3}}{{COLGADO Y NIVELACIÓN EN LA PARED}}
+
+Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. Pide ayuda a una segunda persona para sujetar cada tablero mientras marcas y atornillas: tardaréis la mitad y quedará nivelado al milímetro.
+
+\vspace{{2mm}}
+\noindent
+\begin{{tcolorbox}}[colback=white, colframe=GrisBorde, boxrule=0.8pt, arc=2pt, left=3pt, right=3pt, top=3pt, bottom=3pt]
+  \centering
+  \includegraphics[width=\textwidth]{{../manual/figures/fig_04_colgado_pared_separadores.pdf}}
+\end{{tcolorbox}}
+
+\vspace{{2mm}}
+\SubHead{{SECUENCIA DE INSTALACIÓN EN 5 PASOS}}
+\begin{{enumerate}}[leftmargin=16pt, itemsep=3.2pt, topsep=2pt]
+  \item \textbf{{Nivela y presenta el primer tablero:}} Empieza por un extremo (o por el panel de cabecera). Coloca el \textbf{{nivel de burbuja}} sobre el canto superior, ajústalo hasta clavar la burbuja y marca en la pared los 4 puntos a través de los agujeros de las esquinas.
+  \item \textbf{{Taladra la pared e inserta los tacos (Bolsa A):}} Retira el tablero, taladra la pared con \textbf{{broca de pared/hormigón Ø {wall_d} mm}} (aquí sí puedes usar percutor si es ladrillo u hormigón) e introduce al ras los \textbf{{tacos multimaterial Fischer DuoPower {wall_d}$\times${wall_l} mm (Bolsa A)}}.
+  \item \textbf{{Coloca los 16 separadores traseros de 6--8 mm (Bolsa B):}} Antes de apretar los tirafondos largos \textbf{{5$\times$60 / 5$\times$70 mm (Bolsa A)}}, intercala un \textbf{{separador trasero de {spacer_mm} mm (Bolsa B)}} entre la espalda del tablero y la pared en cada una de las 16 esquinas. Esta cámara de aire permite que las \textbf{{tuercas traseras M5/M6}} de la rejilla de taladros queden libres sin rozar el muro y mantiene los 4 tableros en el mismo plano perfecto.
+  \item \textbf{{Clava las juntas de {gap_mm} mm (1 cm) sin medir (Bolsa B):}} Para colgar el segundo, tercer y cuarto panel, apoya dos \textbf{{separadores de junta de {gap_mm} mm (Bolsa B)}} contra el canto del panel ya colgado, acerca el siguiente tablero hasta hacer tope, enrasa el borde superior con el nivel de burbuja y marca los 4 taladros en la pared.
+  \item \textbf{{Panel de taladros y tapatornillos finales (Bolsa A):}} Si montaste la rejilla arriba del todo (\textit{{Opción A}}), haz pasar los \textbf{{2 tirafondos superiores de pared (Bolsa A)}} a través de los 2 colisos exteriores ({y_outer_range}) de la rejilla + tablero + separador trasero directo a los tacos Fischer {wall_d}$\times${wall_l}. Por último, encaja a presión los \textbf{{16 tapatornillos gris antracita (Bolsa A)}} para ocultar todas las cabezas.
+\end{{enumerate}}
+
+\vspace{{2mm}}
+\begin{{trucoTaller}}[TRUCO PARA QUE LOS SEPARADORES TRASEROS NO SE CAIGAN AL COLGAR]
+  Sujetar una tuerca/arandela separadora detrás del tablero mientras aciertas en el taco puede desesperar a cualquiera. \textbf{{Solución rápida:}} pega cada separador trasero (\textbf{{Bolsa B}}) por la cara posterior del tablero centrado sobre su agujero usando una pequeña tira de \textbf{{cinta de carrocero}}. Así podrás presentar el panel con total comodidad y pasar el tirafondo a la primera sin que se mueva ni uno.
+\end{{trucoTaller}}
+
+\vspace{{2mm}}
+\begin{{alertaRoja}}[VERIFICACIÓN ANTES DE CARGAR LOS TALADROS]
+  Una vez atornillado el panel de la rejilla de taladros, comprueba con la mano que todos los tacos Fischer DuoPower {wall_d}$\times${wall_l} han expandido con firmeza y no giran locos. Si la pared fuese de pladur o ladrillo muy hueco, el taco DuoPower se anuda automáticamente al terminar de apretar: notarás un punto claro de resistencia firme.
+\end{{alertaRoja}}
+
+% ==============================================================================
+% PÁGINA 7 — PASO 4: VINILOS TRICOLOR, TRANSFER TAPE, GANCHOS Y TRUCOS PRO
+% ==============================================================================
+\newpage
+\SectionHeader{{PASO 4}}{{VINILOS TRICOLOR, TRANSFER TAPE Y TRUCOS DE COLGADO}}
+
+{{\small Con los 4 paneles colgados y nivelados, llega el toque final: vestir tu taller con el \textbf{{SOBRE VINILOS}} y colocar los ganchos de la \textbf{{Bolsa E}} exactamente para tus herramientas.}}
+
+\SubHead{{4.1 QUÉ INCLUYE TU PACK INICIAL TRICOLOR}}
+{{\small El \textbf{{SOBRE VINILOS}} incluye \textbf{{{included_cnt} piezas iniciales}} cortadas en vinilo permanente mate:
+\begin{{itemize}}[leftmargin=14pt, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
+  \item \textbf{{Siluetas universales (Amarillo Maíz):}} Martillo, llave inglesa, alicates, tijeras, flexómetro, juego de 5 llaves fijas (ajustado a los \textbf{{{magbar_act_cm} cm}} de pista magnética útil) y \textbf{{kit de 3 vinilos para la caja MoKo}} (siluetas en 2 mitades alineables sobre madera + respaldo {moko_up_cm} cm, y marco frontal 1/4 + 3/4).
+  \item \textbf{{Calibres y rótulos (Blanco Mate):}} Números \textbf{{6-7 · 8-9 · 10-11 · 12-13 · 14-15}}, rótulo \textbf{{5M}} del flexómetro y etiquetas \textbf{{LÁPICES / PEQUEÑAS HERRAMIENTAS}} de la caja MoKo.
+  \item \textbf{{Código tricolor instantáneo:}} Brocas \textbf{{\color{{RojoTaller}}HORMIGÓN (Rojo)}} · \textbf{{\color{{AmarilloOscuro}}MADERA (Amarillo)}} · \textbf{{METAL (Blanco)}} (24,2 cm para pista magnética de {magbar_act_cm} cm); destornilladores \textbf{{\color{{AmarilloOscuro}}PLANO / TORX}} · \textbf{{\color{{RojoTaller}}PH1 / PH2}} · \textbf{{PZ1 / PZ2}}.
+  \item \textbf{{Herramientas específicas bajo demanda (Vale pág. 8):}} Sierra de arco, pistola de silicona, cúters, estuche Allen u otras herramientas tuyas se cortan a medida 1:1 cuando confirmes tus modelos.
+\end{{itemize}}}}
+
+\SubHead{{4.2 CÓMO APLICAR LOS VINILOS CON CINTA TRANSPORTADORA (TRANSFER TAPE)}}
+{{\small
+\begin{{enumerate}}[leftmargin=15pt, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
+  \item \textbf{{Limpia la superficie:}} Pasa un paño con un poco de alcohol por la melamina Gris Gu (o el plástico de la caja MoKo) para eliminar polvo y grasa. Deja secar 1 minuto.
+  \item \textbf{{Usa la Cinta Transportadora transparente (Transfer Tape):}} Algunas piezas con letras sueltas (calibres, brocas o destornilladores) \textbf{{ya pueden venir preparadas con Transfer Tape transparente encima}}, listas para despegar el papel blanco trasero y pegar de una vez. Para el resto, encontrarás \textbf{{tiras de Transfer Tape reutilizables}} en el sobre: pega una tira encima del vinilo, frota con tarjeta para que se adhiera al plástico transparente, levántalo despacio despegando el papel blanco y trasládalo al panel.
+  \item \textbf{{Frota fuerte y retira a 180°:}} Una vez colocado en el tablero, \textbf{{frota con mucha firmeza}} usando una tarjeta de plástico (para que el adhesivo muerda la textura mate) y retira el Transfer Tape \textbf{{doblándolo casi 180° rasante al panel}}. \textit{{¡Guarda la tira transparente: sirve para varios pegados seguidos!}}
+\end{{enumerate}}}}
+
+\SubHead{{4.3 ALCAYATAS Y GANCHOS (BOLSA E)}}
+{{\small Marca el punto de colgado, haz un agujero guía fino de \textbf{{Ø 2 mm}} (máx. 10 mm fondo) y enrosca las \textbf{{alcayatas cortas (12--16 mm, Bolsa E)}} sin atravesar los {thick_mm} mm. Para herramientas pesadas, usa los \textbf{{ganchos metálicos en «U» o «L»}} con tornillos cortos de la \textbf{{Bolsa D}}.}}
+
+\vspace{{1.5mm}}
+\begin{{trucoTaller}}[TRUCOS PRO DE COLGADO E IMANES ESTABILIZADORES ({zalati_cnt} IMANES BOLSA D)]
+  {{\small
+  \begin{{itemize}}[leftmargin=13pt, itemsep=1.6pt, topsep=1pt, parsep=0pt]
+    \item \textbf{{Imanes anti-balanceo para sierra y pistola de silicona:}} Atornilla un pequeño \textbf{{imán redondo zalati (Bolsa D)}} a la altura de la hoja de la sierra o de la cuna metálica de la pistola para que hagan «clic» y no bailen al colgarlas (la pistola también encaja en una ranura de la rejilla de taladros).
+    \item \textbf{{Pista magnética útil ({magbar_act_cm} cm):}} Agrupa las herramientas metálicas en los \textbf{{{magbar_act_cm} cm centrales}} de cada barra de {magbar_w_cm} cm (los extremos de {magbar_ear_cm} cm son orejetas de atornillado sin imán).
+    \item \textbf{{Cúters, tijeras y llaves Allen:}} Dos alcayatas cortas sujetan cada cúter en horizontal; las tijeras de electricista van \textbf{{cerradas boca abajo}}; un estuche plegable de llaves Allen se imanta entero junto a las 5 llaves fijas (\textbf{{6-7}} a \textbf{{14-15}}).
+  \end{{itemize}}}}
+\end{{trucoTaller}}
+
+% ==============================================================================
+% PÁGINA 8 — TARJETÓN RECORTABLE «VALE POR SILUETAS A MEDIDA»
+% ==============================================================================
+\newpage
+{vale_page}
+
+\end{{document}}
+"""
+    return tex
+
+
+def build_vale_standalone_latex(cfg: dict[str, Any]) -> str:
+    """Generate the standalone 1-page A4 Vale PDF source for heavy cardstock print-shop printing."""
+    panels = cfg["panels"]
+    tot_w_cm = _es_num(float(panels["total_width_mm"]) / 10.0, 1)
+    ph_cm = _es_num(float(panels["height_mm"]) / 10.0, 0)
+    thick_mm = _es_num(float(panels["thickness_mm"]), 0)
+    web_domain = _tex_escape(str(cfg["project"].get("web_domain", "taller.kidux.org")))
+    web_url = str(cfg["project"].get("web_url", f"https://{web_domain}"))
+
+    preamble = _common_manual_preamble(tot_w_cm, ph_cm, thick_mm)
+    vale_page = _build_vale_page_body(
+        web_domain, web_url, "TARJETÓN PARA CARLOS · IMPRIMIR EN CARTULINA 200–250 G"
+    )
+    return rf"""% ==============================================================================
+% EL TALLER DE CARLOS — Tarjetón Suelto del Vale (1 Página A4 · Cartulina)
+% ==============================================================================
+{preamble}
+\begin{{document}}
+{vale_page}
+\end{{document}}
+"""
+
+
+def _brother_half_label_tikz(
+    x0: float,
+    y0: float,
+    w: float,
+    h: float,
+    bag: dict[str, Any],
+    is_warning: bool = False,
+) -> str:
+    """Render one crisp B&W high-contrast half-quadrant label (~92.5 x 63-66 mm) in TikZ mm coords."""
+    x1 = x0 + w
+    y1 = y0 + h
+    xc = (x0 + x1) / 2.0
+    code = _tex_escape(bag["code"])
+    title = _tex_escape(bag["title"])
+    usage = _tex_escape(bag["usage_step"])
+
+    bullets = "\n".join(rf"\item {_tex_escape(it)}" for it in bag["items"])
+    hdr_h = 11.2
+
+    if is_warning:
+        warn_y0 = y0 + hdr_h + 1.4
+        warn_h = 8.4
+        body_y = warn_y0 + warn_h + 1.6
+        warn_block = rf"""
+  \draw[black, line width=1.4pt] ({x0 + 2.0:.2f}, {warn_y0:.2f}) rectangle ({x1 - 2.0:.2f}, {warn_y0 + warn_h:.2f});
+  \fill[black] ({x0 + 2.0:.2f}, {warn_y0:.2f}) rectangle ({x0 + 13.5:.2f}, {warn_y0 + warn_h:.2f});
+  \node[anchor=center, text=white] at ({x0 + 7.75:.2f}, {warn_y0 + warn_h / 2.0:.2f}) {{\dinfont\fontsize{{9}}{{9.5}}\selectfont ¡STOP!}};
+  \node[anchor=west, text=black] at ({x0 + 14.8:.2f}, {warn_y0 + warn_h / 2.0:.2f}) {{\dinfont\fontsize{{9.2}}{{9.8}}\selectfont MÁX. 16 MM · NO USAR TORNILLOS AMAZON}};"""
+    else:
+        body_y = y0 + hdr_h + 2.0
+        warn_block = ""
+
+    return rf"""  % --- {bag['code']} ({x0:.2f},{y0:.2f})..({x1:.2f},{y1:.2f}) ---
+  \draw[black, line width=1.1pt] ({x0:.2f}, {y0:.2f}) rectangle ({x1:.2f}, {y1:.2f});
+  \fill[black] ({x0:.2f}, {y0:.2f}) rectangle ({x1:.2f}, {y0 + hdr_h:.2f});
+  \node[anchor=west, text=white] at ({x0 + 2.6:.2f}, {y0 + 4.3:.2f}) {{\dinfont\fontsize{{15.5}}{{16}}\selectfont {code}}};
+  \node[anchor=west, text=white] at ({x0 + 2.6:.2f}, {y0 + 8.8:.2f}) {{\sffamily\bfseries\fontsize{{7.2}}{{7.8}}\selectfont {title}}};
+  \node[anchor=east, text=white] at ({x1 - 2.4:.2f}, {y0 + 4.5:.2f}) {{\dinfont\fontsize{{8.2}}{{8.8}}\selectfont EL TALLER DE CARLOS}};{warn_block}
+  \node[anchor=north west, inner sep=0pt] at ({x0 + 2.4:.2f}, {body_y:.2f}) {{%
+    \begin{{minipage}}{{{w - 4.8:.2f}mm}}
+      \begin{{itemize}}[leftmargin=8pt, itemsep=1.2pt, topsep=0pt, parsep=0pt]
+        \fontsize{{7.1}}{{8.4}}\selectfont
+        {bullets}
+      \end{{itemize}}
+    \end{{minipage}}
+  }};
+  \draw[black, line width=0.6pt] ({x0:.2f}, {y1 - 6.2:.2f}) -- ({x1:.2f}, {y1 - 6.2:.2f});
+  \node[anchor=west, text=black] at ({x0 + 2.4:.2f}, {y1 - 3.1:.2f}) {{\fontsize{{6.8}}{{7.2}}\selectfont\textbf{{USO:}} {usage}}};
+  \node[anchor=east, text=black] at ({x1 - 2.4:.2f}, {y1 - 3.1:.2f}) {{\fontsize{{6.8}}{{7.2}}\selectfont $\square$ OK}};"""
+
+
+def build_brother_stickers_latex(cfg: dict[str, Any]) -> str:
+    """Generate 1-page A4 high-contrast B&W sticker sheet for Brother MFC-L2710DW (`4x 105x148.5 mm`)."""
+    st = cfg["sticker_sheet_brother"]
+    sw = float(st.get("sheet_width_mm", 210.0))
+    sh = float(st.get("sheet_height_mm", 297.0))
+    qw = float(st.get("quadrant_width_mm", 105.0))
+    qh = float(st.get("quadrant_height_mm", 148.5))
+    m_out = float(st.get("safe_outer_margin_mm", 8.0))
+    m_seam = float(st.get("safe_seam_margin_mm", 4.5))
+    sub_h = float(st.get("sub_cut_height_mm", 74.25))
+
+    web_domain = _tex_escape(str(cfg["project"].get("web_domain", "taller.kidux.org")))
+    web_url = str(cfg["project"].get("web_url", f"https://{web_domain}"))
+
+    bags_by_code = {b["code"].strip().upper(): b for b in cfg["kit_bags"]}
+    bag_a = bags_by_code["BOLSA A"]
+    bag_b = bags_by_code["BOLSA B"]
+    bag_c = bags_by_code["BOLSA C"]
+    bag_d = bags_by_code["BOLSA D"]
+    bag_e = bags_by_code["BOLSA E"]
+    bag_v = bags_by_code["SOBRE VINILOS"]
+
+    # Strict safe bounding boxes inside the 4 quadrants (105 x 148.5 mm):
+    # Left col safe X:  m_out .. (qw - m_seam) = 8.0 .. 100.5 mm (w = 92.5 mm)
+    # Right col safe X: (qw + m_seam) .. (sw - m_out) = 109.5 .. 202.0 mm (w = 92.5 mm)
+    # Top row safe Y:   m_out .. (qh - m_seam) = 8.0 .. 144.0 mm
+    # Bot row safe Y:   (qh + m_seam) .. (sh - m_out) = 153.0 .. 289.0 mm
+    lx0, lx1 = m_out, qw - m_seam
+    rx0, rx1 = qw + m_seam, sw - m_out
+    col_w = lx1 - lx0  # 92.5 mm
+
+    ty_top0, ty_top1 = m_out, sub_h - 3.0            # 8.0 .. 71.25 (63.25 mm)
+    ty_bot0, ty_bot1 = sub_h + 3.0, qh - m_seam      # 77.25 .. 144.0 (66.75 mm)
+
+    by_mid = qh + sub_h                              # 222.75 mm
+    by_top0, by_top1 = qh + m_seam, by_mid - 3.0     # 153.0 .. 219.75 (66.75 mm)
+    by_bot0, by_bot1 = by_mid + 3.0, sh - m_out      # 225.75 .. 289.0 (63.25 mm)
+
+    q4_y0, q4_y1 = qh + m_seam, sh - m_out           # 153.0 .. 289.0 (136.0 mm full quadrant)
+    q4_h = q4_y1 - q4_y0
+
+    card_a = _brother_half_label_tikz(lx0, ty_top0, col_w, ty_top1 - ty_top0, bag_a)
+    card_b = _brother_half_label_tikz(lx0, ty_bot0, col_w, ty_bot1 - ty_bot0, bag_b)
+    card_c = _brother_half_label_tikz(rx0, ty_top0, col_w, ty_top1 - ty_top0, bag_c)
+    card_e = _brother_half_label_tikz(rx0, ty_bot0, col_w, ty_bot1 - ty_bot0, bag_e)
+    card_d = _brother_half_label_tikz(lx0, by_top0, col_w, by_top1 - by_top0, bag_d, is_warning=True)
+
+    # Bottom-Left Lower Half: Gift Seal Sticker "EL TALLER DE CARLOS · KIT MODULAR" + QR
+    s_y0, s_y1 = by_bot0, by_bot1
+    s_h = s_y1 - s_y0
+    seal_card = rf"""  % --- SELLO REGALO KIT MODULAR ({lx0:.2f},{s_y0:.2f})..({lx1:.2f},{s_y1:.2f}) ---
+  \draw[black, line width=1.6pt] ({lx0:.2f}, {s_y0:.2f}) rectangle ({lx1:.2f}, {s_y1:.2f});
+  \draw[black, line width=0.6pt] ({lx0 + 1.6:.2f}, {s_y0 + 1.6:.2f}) rectangle ({lx1 - 1.6:.2f}, {s_y1 - 1.6:.2f});
+  \fill[black] ({lx0 + 1.6:.2f}, {s_y0 + 1.6:.2f}) rectangle ({lx1 - 1.6:.2f}, {s_y0 + 12.2:.2f});
+  \node[anchor=center, text=white] at ({(lx0 + lx1) / 2.0:.2f}, {s_y0 + 6.9:.2f}) {{\dinfont\fontsize{{13.5}}{{14}}\selectfont SISTEMA MODULAR DE TALLER · ESCALA 1:1}};
+  \node[anchor=west, text=black] at ({lx0 + 4.5:.2f}, {s_y0 + 22.5:.2f}) {{\dinfont\fontsize{{16}}{{17}}\selectfont EL TALLER DE}};
+  \node[anchor=west, text=black] at ({lx0 + 4.2:.2f}, {s_y0 + 35.5:.2f}) {{\dinfont\fontsize{{31}}{{32}}\selectfont CARLOS}};
+  \node[anchor=west, text=black] at ({lx0 + 4.5:.2f}, {s_y0 + 46.5:.2f}) {{\sffamily\bfseries\fontsize{{7.4}}{{8.6}}\selectfont\begin{{minipage}}{{57mm}}
+    4 Tableros Melamina Gris Gu (161,8 $\times$ 80 cm)\\
+    Configurador web 1:1: \textbf{{{web_domain}}}
+  \end{{minipage}}}};
+  \draw[black, line width=0.8pt] ({lx1 - 24.5:.2f}, {s_y0 + 15.0:.2f}) rectangle ({lx1 - 3.8:.2f}, {s_y0 + 41.0:.2f});
+  \node[anchor=center] at ({lx1 - 14.15:.2f}, {s_y0 + 25.5:.2f}) {{\qrcode[height=16.5mm]{{{web_url}}}}};
+  \node[anchor=center, text=black] at ({lx1 - 14.15:.2f}, {s_y0 + 37.8:.2f}) {{\dinfont\fontsize{{7.8}}{{8.2}}\selectfont {web_domain}}};
+  \fill[black] ({lx0 + 1.6:.2f}, {s_y1 - 8.2:.2f}) rectangle ({lx1 - 1.6:.2f}, {s_y1 - 1.6:.2f});
+  \node[anchor=center, text=white] at ({(lx0 + lx1) / 2.0:.2f}, {s_y1 - 4.9:.2f}) {{\dinfont\fontsize{{9.5}}{{10}}\selectfont EDICIÓN REGALO · AMIGO INVISIBLE · CONFIGURACIÓN 100\% LIBRE}};"""
+
+    # Bottom-Right Full Quadrant: SOBRE VINILOS + TRANSFER TAPE (92.5 x 136.0 mm)
+    v_bullets = "\n".join(rf"\item {_tex_escape(it)}" for it in bag_v["items"])
+    vinyl_card = rf"""  % --- SOBRE VINILOS + TRANSFER TAPE FULL QUADRANT ({rx0:.2f},{q4_y0:.2f})..({rx1:.2f},{q4_y1:.2f}) ---
+  \draw[black, line width=1.6pt] ({rx0:.2f}, {q4_y0:.2f}) rectangle ({rx1:.2f}, {q4_y1:.2f});
+  \fill[black] ({rx0:.2f}, {q4_y0:.2f}) rectangle ({rx1:.2f}, {q4_y0 + 20.0:.2f});
+  \node[anchor=west, text=white] at ({rx0 + 3.5:.2f}, {q4_y0 + 7.2:.2f}) {{\dinfont\fontsize{{22}}{{23}}\selectfont SOBRE VINILOS}};
+  \node[anchor=west, text=white] at ({rx0 + 3.5:.2f}, {q4_y0 + 14.5:.2f}) {{\sffamily\bfseries\fontsize{{8.4}}{{9.0}}\selectfont Pack Tricolor Permanente + Transfer Tape}};
+  \draw[black, line width=1.1pt] ({rx0 + 3.0:.2f}, {q4_y0 + 23.0:.2f}) rectangle ({rx1 - 3.0:.2f}, {q4_y0 + 34.5:.2f});
+  \node[anchor=center, text=black, align=center] at ({(rx0 + rx1) / 2.0:.2f}, {q4_y0 + 28.75:.2f}) {{%
+    \begin{{minipage}}{{84mm}}
+      \centering\fontsize{{7.8}}{{9.0}}\selectfont
+      \textbf{{3 COLORES MATE:}} Amarillo Maíz (siluetas) · Blanco (calibres y \textbf{{Lápices / Peq. Herr.}}) · Rojo (acentos). \textbf{{¡Incluye Transfer Tape reutilizable!}}
+    \end{{minipage}}
+  }};
+  \node[anchor=north west, inner sep=0pt] at ({rx0 + 3.5:.2f}, {q4_y0 + 38.0:.2f}) {{%
+    \begin{{minipage}}{{{col_w - 7.0:.2f}mm}}
+      \begin{{itemize}}[leftmargin=9pt, itemsep=3.0pt, topsep=0pt, parsep=0pt]
+        \fontsize{{7.9}}{{9.6}}\selectfont
+        {v_bullets}
+      \end{{itemize}}
+    \end{{minipage}}
+  }};
+  % Footer with mini QR to taller.kidux.org + Transfer Tape tip
+  \draw[black, line width=0.9pt] ({rx0 + 3.0:.2f}, {q4_y1 - 28.5:.2f}) -- ({rx1 - 3.0:.2f}, {q4_y1 - 28.5:.2f});
+  \node[anchor=west, text=black] at ({rx0 + 3.5:.2f}, {q4_y1 - 17.5:.2f}) {{%
+    \begin{{minipage}}{{63mm}}
+      \fontsize{{7.5}}{{9.0}}\selectfont
+      \textbf{{CONSEJO DE PEGADO (PASO 4):}}\\
+      Limpia con alcohol, frota fuerte con tarjeta de plástico y retira el Transfer Tape doblado a 180°.\\
+      Prueba tu diseño 1:1 en \textbf{{{web_domain}}}.
+    \end{{minipage}}
+  }};
+  \node[anchor=center] at ({rx1 - 13.0:.2f}, {q4_y1 - 18.5:.2f}) {{\qrcode[height=15.5mm]{{{web_url}}}}};
+  \node[anchor=center, text=black] at ({rx1 - 13.0:.2f}, {q4_y1 - 8.5:.2f}) {{\dinfont\fontsize{{7.6}}{{8.0}}\selectfont {web_domain}}};
+  \fill[black] ({rx0:.2f}, {q4_y1 - 6.2:.2f}) rectangle ({rx1:.2f}, {q4_y1:.2f});
+  \node[anchor=west, text=white] at ({rx0 + 3.2:.2f}, {q4_y1 - 3.1:.2f}) {{\fontsize{{7.2}}{{7.6}}\selectfont\textbf{{USO:}} Paso 4 (Personalización libre)}};
+  \node[anchor=east, text=white] at ({rx1 - 3.2:.2f}, {q4_y1 - 3.1:.2f}) {{\dinfont\fontsize{{8.2}}{{8.6}}\selectfont EL TALLER DE CARLOS}};"""
+
+    # Sub-cut dashed lines & scissor marks strictly INSIDE each split quadrant (never touching outer 8 mm or center seams!)
+    cut_marks = rf"""  % --- Marcas de corte con tijera a 74.25 mm en los 3 cuadrantes partidos ---
+  % Cuadrante Sup-Izq (y = {sub_h:.2f} mm)
+  \draw[black, dashed, line width=0.75pt] ({lx0:.2f}, {sub_h:.2f}) -- ({lx1:.2f}, {sub_h:.2f});
+  \node[fill=white, inner sep=1.2pt, text=black] at ({lx0 + 13.0:.2f}, {sub_h:.2f}) {{\fontsize{{6.4}}{{6.8}}\selectfont $\blacktriangleright$ CORTAR POR AQUÍ}};
+  \node[fill=white, inner sep=1.2pt, text=black] at ({lx1 - 8.5:.2f}, {sub_h:.2f}) {{\fontsize{{6.4}}{{6.8}}\selectfont $\blacktriangleleft$}};
+  % Cuadrante Sup-Der (y = {sub_h:.2f} mm)
+  \draw[black, dashed, line width=0.75pt] ({rx0:.2f}, {sub_h:.2f}) -- ({rx1:.2f}, {sub_h:.2f});
+  \node[fill=white, inner sep=1.2pt, text=black] at ({rx0 + 13.0:.2f}, {sub_h:.2f}) {{\fontsize{{6.4}}{{6.8}}\selectfont $\blacktriangleright$ CORTAR POR AQUÍ}};
+  \node[fill=white, inner sep=1.2pt, text=black] at ({rx1 - 8.5:.2f}, {sub_h:.2f}) {{\fontsize{{6.4}}{{6.8}}\selectfont $\blacktriangleleft$}};
+  % Cuadrante Inf-Izq (y = {by_mid:.2f} mm)
+  \draw[black, dashed, line width=0.75pt] ({lx0:.2f}, {by_mid:.2f}) -- ({lx1:.2f}, {by_mid:.2f});
+  \node[fill=white, inner sep=1.2pt, text=black] at ({lx0 + 13.0:.2f}, {by_mid:.2f}) {{\fontsize{{6.4}}{{6.8}}\selectfont $\blacktriangleright$ CORTAR POR AQUÍ}};
+  \node[fill=white, inner sep=1.2pt, text=black] at ({lx1 - 8.5:.2f}, {by_mid:.2f}) {{\fontsize{{6.4}}{{6.8}}\selectfont $\blacktriangleleft$}};"""
+
+    return rf"""% ==============================================================================
+% PEGATINAS BOLSAS A4 (4 x 105 x 148.5 mm) — BROTHER MFC-L2710DW (Láser B/N)
+% Márgenes seguros: >= {m_out:.1f} mm exteriores A4, >= {m_seam:.1f} mm a cortes x=105 / y=148.5
+% ==============================================================================
+\documentclass[10pt,a4paper]{{article}}
+
+\usepackage[a4paper, margin=0mm]{{geometry}}
+\usepackage{{fontspec}}
+\usepackage[spanish, es-noshorthands]{{babel}}
+\usepackage{{xcolor}}
+\usepackage{{tikz}}
+\usepackage{{enumitem}}
+\usepackage{{amssymb}}
+\usepackage{{qrcode}}
+
+\setmainfont{{Helvetica Neue}}
+\setsansfont{{Helvetica Neue}}
+\newfontfamily\dinfont[
+  Path=/System/Library/Fonts/Supplemental/,
+  BoldFont=DIN Condensed Bold.ttf,
+  Ligatures=TeX,
+  LetterSpace=3.0
+]{{DIN Condensed Bold.ttf}}
+
+\pagestyle{{empty}}
+\setlength{{\parindent}}{{0pt}}
+
+\begin{{document}}
+\begin{{tikzpicture}}[remember picture, overlay, shift={{(current page.north west)}}, x=1mm, y=-1mm]
+{card_a}
+{card_b}
+{card_c}
+{card_e}
+{card_d}
+{seal_card}
+{vinyl_card}
+{cut_marks}
+\end{{tikzpicture}}
+\end{{document}}
+"""
+
+
+def _compile_xelatex_job(
+    tex_path: Path, output_dir: Path, jobname: str, passes: int = 2
+) -> tuple[Path, Path]:
+    """Compile `tex_path` into `output_dir/{jobname}.pdf` and return `(pdf_path, log_path)`."""
+    for pass_num in range(1, passes + 1):
+        proc = subprocess.run(
+            [
+                XELATEX_BIN,
+                "-interaction=nonstopmode",
+                "-halt-on-error",
+                f"-jobname={jobname}",
+                f"-output-directory={output_dir}",
+                str(tex_path),
+            ],
+            cwd=str(tex_path.parent),
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0:
+            tail = "\n".join(proc.stdout.splitlines()[-40:])
+            raise RuntimeError(
+                f"xelatex failed for {jobname} on pass {pass_num} (exit {proc.returncode}):\n{tail}"
+            )
+    return output_dir / f"{jobname}.pdf", output_dir / f"{jobname}.log"
+
+
+def _render_pdf_pages_to_png(
+    pdf_path: Path, output_dir: Path, prefix: str = "page_", dpi: int = 180
+) -> list[Path]:
+    """Render every page of `pdf_path` to `{prefix}01.png`, ... via Ghostscript."""
+    for stale in output_dir.glob(f"{prefix}*.png"):
+        stale.unlink()
+
+    pattern = str(output_dir / f"{prefix}%02d.png")
+    subprocess.run(
+        [
+            GS_BIN,
+            "-dNOPAUSE",
+            "-dBATCH",
+            "-dSAFER",
+            "-sDEVICE=png16m",
+            f"-r{dpi}",
+            f"-sOutputFile={pattern}",
+            str(pdf_path),
+        ],
+        check=True,
+        capture_output=True,
+    )
+    return sorted(output_dir.glob(f"{prefix}*.png"))
+
+
+def build_manual_pdf(
+    cfg: dict[str, Any],
+    manual_dir: Path,
+    output_manual_dir: Path,
+) -> dict[str, Any]:
+    """Build all 3 PDFs (8p Manual, 1p Vale cardstock, 1p Brother B&W Stickers) + QA PNGs."""
+    manual_dir.mkdir(parents=True, exist_ok=True)
+    output_manual_dir.mkdir(parents=True, exist_ok=True)
+
+    # Clean stale lowercase build artifacts on case-insensitive macOS
+    for ext in (".pdf", ".aux", ".log"):
+        stale = output_manual_dir / f"el_taller_de_carlos_manual{ext}"
+        if stale.exists():
+            stale.unlink()
+
+    # 1. Main 8-page Print-Shop Manual
+    tex_path = manual_dir / "el_taller_de_carlos_manual.tex"
+    tex_path.write_text(build_latex_source(cfg), encoding="utf-8")
+    manual_pdf, manual_log = _compile_xelatex_job(
+        tex_path, output_manual_dir, "EL_TALLER_DE_CARLOS_Manual", passes=2
+    )
+    manual_pngs = _render_pdf_pages_to_png(
+        manual_pdf, output_manual_dir, prefix="page_", dpi=180
+    )
+
+    # 2. Standalone 1-page Vale Cardstock PDF
+    vale_tex = manual_dir / "vale_siluetas_carlos_a4.tex"
+    vale_tex.write_text(build_vale_standalone_latex(cfg), encoding="utf-8")
+    vale_pdf, vale_log = _compile_xelatex_job(
+        vale_tex, output_manual_dir, "VALE_SILUETAS_CARLOS_A4", passes=2
+    )
+
+    # 3. Home Brother MFC-L2710DW 1-page B&W 4-quadrant Sticker Sheet PDF + PNG
+    brother_name = Path(
+        str(cfg["sticker_sheet_brother"]["output_pdf"])
+    ).stem
+    brother_tex = manual_dir / "pegatinas_bolsas_brother.tex"
+    brother_tex.write_text(build_brother_stickers_latex(cfg), encoding="utf-8")
+    brother_pdf, brother_log = _compile_xelatex_job(
+        brother_tex, output_manual_dir, brother_name, passes=2
+    )
+    brother_pngs = _render_pdf_pages_to_png(
+        brother_pdf, output_manual_dir, prefix="pegatinas_brother_page_", dpi=180
+    )
+
+    return {
+        "tex_path": tex_path,
+        "pdf_path": manual_pdf,
+        "log_path": manual_log,
+        "png_pages": manual_pngs,
+        "vale_pdf": vale_pdf,
+        "vale_log": vale_log,
+        "brother_pdf": brother_pdf,
+        "brother_log": brother_log,
+        "brother_pngs": brother_pngs,
+    }

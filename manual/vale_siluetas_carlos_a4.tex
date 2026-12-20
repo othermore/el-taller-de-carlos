@@ -1,0 +1,212 @@
+% ==============================================================================
+% EL TALLER DE CARLOS — Tarjetón Suelto del Vale (1 Página A4 · Cartulina)
+% ==============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper, left=15mm, right=15mm, top=19mm, bottom=16mm, headheight=22pt, headsep=5mm, footskip=7mm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish, es-noshorthands]{babel}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{qrcode}
+\usepackage[most]{tcolorbox}
+
+% --- Tipografías industriales del sistema (macOS verificado) ---
+\setmainfont{Helvetica Neue}
+\setsansfont{Helvetica Neue}
+\newfontfamily\dinfont[
+  Path=/System/Library/Fonts/Supplemental/,
+  BoldFont=DIN Condensed Bold.ttf,
+  Ligatures=TeX,
+  LetterSpace=3.5
+]{DIN Condensed Bold.ttf}
+
+% --- Paleta Industrial Oficial ---
+\definecolor{GrisGu}{HTML}{2B2E31}
+\definecolor{GrisOscuro}{HTML}{1F2225}
+\definecolor{GrisMedio}{HTML}{525860}
+\definecolor{GrisClaro}{HTML}{9CA3AF}
+\definecolor{GrisFondo}{HTML}{F5F6F8}
+\definecolor{GrisBorde}{HTML}{D1D5DB}
+\definecolor{RojoTaller}{HTML}{D62828}
+\definecolor{RojoFondo}{HTML}{FDF2F2}
+\definecolor{AmarilloMaiz}{HTML}{F4B41A}
+\definecolor{AmarilloFondo}{HTML}{FFFBEB}
+\definecolor{AmarilloOscuro}{HTML}{92400E}
+\definecolor{BlancoVinilo}{HTML}{F4F4F0}
+\definecolor{VerdeOk}{HTML}{15803D}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\renewcommand{\arraystretch}{1.25}
+
+% --- Encabezado y Pie Industrial ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\dinfont\fontsize{11}{12}\selectfont\color{RojoTaller}EL TALLER DE \color{GrisGu}CARLOS}
+\fancyhead[R]{\footnotesize\color{GrisMedio}MANUAL DE MONTAJE E INSTALACIÓN · SISTEMA MODULAR 161,8 $\times$ 80 CM}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{AmarilloMaiz}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\footnotesize\color{GrisMedio}Melamina Gris Gu (16 mm) · Configuración 100\% libre}
+\fancyfoot[R]{\dinfont\fontsize{10.5}{11}\selectfont\color{GrisGu}PÁGINA \thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{GrisBorde}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- Comandos de Maquetación ---
+\newcommand{\CheckBoxCell}{\color{GrisGu}$\square$}
+
+\newcommand{\SectionHeader}[2]{%
+  \noindent
+  \begin{tikzpicture}[baseline=(current bounding box.center)]
+    \fill[GrisGu] (0,0) rectangle (\textwidth, 0.92cm);
+    \fill[AmarilloMaiz] (0,0) rectangle (0.20cm, 0.92cm);
+    \fill[RojoTaller] (0.20cm, 0) rectangle (2.65cm, 0.92cm);
+    \node[anchor=center, text=white] at (1.42cm, 0.46cm) {\dinfont\fontsize{13.5}{14}\selectfont\textbf{#1}};
+    \node[anchor=west, text=BlancoVinilo] at (2.92cm, 0.46cm) {\dinfont\fontsize{15}{16}\selectfont\textbf{#2}};
+  \end{tikzpicture}
+  \vspace{4pt}
+}
+
+\newcommand{\SubHead}[1]{%
+  \vspace{3pt}\noindent
+  {\dinfont\fontsize{12.5}{13.5}\selectfont\color{GrisGu}\textbf{#1}}\\[-2pt]
+  {\color{AmarilloMaiz}\rule{2.4cm}{1.4pt}\color{GrisBorde}\rule{\dimexpr\textwidth-2.4cm}{0.5pt}}
+  \vspace{2pt}
+}
+
+% --- Cajas tcolorbox Oficiales ---
+\newtcolorbox{alertaRoja}[1][]{%
+  enhanced,
+  breakable=false,
+  colback=RojoFondo,
+  colframe=RojoTaller,
+  boxrule=0.6pt,
+  leftrule=4.2pt,
+  arc=2.5pt,
+  left=8pt, right=8pt, top=5.5pt, bottom=5.5pt,
+  before skip=5pt, after skip=5pt,
+  title={\dinfont\fontsize{12}{13}\selectfont\color{white}\textbf{#1}},
+  colbacktitle=RojoTaller,
+  attach boxed title to top left={xshift=0mm, yshift=-0.5mm},
+  boxed title style={arc=1.5pt, top=2.5pt, bottom=2.5pt, left=7pt, right=7pt, boxrule=0pt}
+}
+
+\newtcolorbox{trucoTaller}[1][]{%
+  enhanced,
+  breakable=false,
+  colback=AmarilloFondo,
+  colframe=AmarilloMaiz,
+  boxrule=0.6pt,
+  leftrule=4.2pt,
+  arc=2.5pt,
+  left=8pt, right=8pt, top=5.5pt, bottom=5.5pt,
+  before skip=5pt, after skip=5pt,
+  title={\dinfont\fontsize{11.5}{12.5}\selectfont\color{GrisGu}\textbf{#1}},
+  colbacktitle=AmarilloMaiz,
+  attach boxed title to top left={xshift=0mm, yshift=-0.5mm},
+  boxed title style={arc=1.5pt, top=2.5pt, bottom=2.5pt, left=7pt, right=7pt, boxrule=0pt}
+}
+
+\begin{document}
+\thispagestyle{empty}
+\vspace*{-7mm}
+\noindent
+\begin{tikzpicture}
+  \fill[GrisGu] (0,0) rectangle (\textwidth, 1.05cm);
+  \fill[RojoTaller] (0,0) rectangle (\textwidth, 0.12cm);
+  \node[anchor=west, text=BlancoVinilo] at (0.35cm, 0.66cm) {\dinfont\fontsize{14}{15}\selectfont TARJETÓN PARA CARLOS · IMPRIMIR EN CARTULINA 200–250 G};
+  \node[anchor=west, text=GrisClaro] at (0.35cm, 0.28cm) {\scriptsize Recortar por la línea discontinua exterior y entregar junto al sobre de vinilos (recomendado en cartulina 200--250 g).};
+\end{tikzpicture}
+
+\vspace{10mm}
+\begin{center}
+\begin{tikzpicture}
+  % Línea exterior de corte con tijera
+  \draw[dashed, line width=1.0pt, color=GrisMedio] (0,0) rectangle (17.2cm, 21.8cm);
+  \node[fill=white, inner sep=3pt, font=\footnotesize\color{GrisMedio}] at (2.4cm, 21.8cm) {$\blacktriangleright$ RECORTAR POR LA LÍNEA DISCONTINUA};
+  \node[fill=white, inner sep=3pt, font=\footnotesize\color{GrisMedio}] at (14.8cm, 0.0cm) {$\blacktriangleright$ RECORTAR};
+
+  % Placa industrial principal Gris Gu
+  \fill[GrisGu] (0.35cm, 0.35cm) rectangle (16.85cm, 21.45cm);
+  \draw[AmarilloMaiz, line width=2.2pt] (0.62cm, 0.62cm) rectangle (16.58cm, 21.18cm);
+  \draw[white, opacity=0.22, line width=0.6pt] (0.82cm, 0.82cm) rectangle (16.38cm, 20.98cm);
+
+  % 4 remaches metálicos de esquina
+  \foreach \rx/\ry in {1.15/20.65, 16.05/20.65, 1.15/1.15, 16.05/1.15} {
+    \fill[GrisClaro] (\rx, \ry) circle (0.19cm);
+    \draw[GrisOscuro, line width=0.8pt] (\rx, \ry) circle (0.19cm);
+    \draw[GrisOscuro, line width=0.6pt] (\rx-0.11, \ry-0.11) -- (\rx+0.11, \ry+0.11);
+  }
+
+  % Sello superior rojo
+  \fill[RojoTaller] (2.2cm, 19.35cm) rectangle (15.0cm, 20.30cm);
+  \node[text=white] at (8.6cm, 19.82cm) {\dinfont\fontsize{15}{16}\selectfont\textbf{VALE OFICIAL · AMPLIACIÓN «EL TALLER DE CARLOS»}};
+
+  % Titular protagonista
+  \node[text=AmarilloMaiz, align=center] at (8.6cm, 17.55cm) {\dinfont\fontsize{40}{42}\selectfont\textbf{VALE POR SILUETAS}};
+  \node[text=BlancoVinilo, align=center] at (8.6cm, 15.95cm) {\dinfont\fontsize{40}{42}\selectfont\textbf{DE VINILO A MEDIDA}};
+
+  % Subtítulo en pastilla
+  \fill[GrisOscuro] (2.4cm, 14.35cm) rectangle (14.8cm, 15.10cm);
+  \draw[AmarilloMaiz, line width=0.9pt] (2.4cm, 14.35cm) rectangle (14.8cm, 15.10cm);
+  \node[text=AmarilloMaiz] at (8.6cm, 14.72cm) {\dinfont\fontsize{12.5}{13}\selectfont EDICIÓN ILIMITADA AMIGO INVISIBLE · ESCALA REAL 1:1};
+
+  % Texto cercano de bienvenida
+  \node[anchor=north, text=BlancoVinilo, align=center] at (8.6cm, 13.75cm) {%
+    \begin{minipage}{13.8cm}
+      \centering\normalsize
+      ¿Tienes \textbf{sierra de arco, pistola de silicona, cúters, llaves Allen, sargentos, llave de fuerza} o cualquier herramienta nueva que quieras integrar en tu panel?\\[4pt]
+      Canjea este vale las veces que quieras y te entregaré su \textbf{\color{AmarilloMaiz}silueta exacta en vinilo permanente mate} cortada, pelada y lista para pegar sobre tu melamina Gris Gu.
+    \end{minipage}
+  };
+
+  % 3 Tarjetas de pasos (1, 2, 3) equilibradas con pie técnico
+  \foreach \num/\xcard/\titulo/\desc/\foot in {
+    1/1.25/COLOCA Y MIDE/{Pon tu herramienta plana sobre una mesa o folio junto a un flexómetro o regla.}/{Referencia real 1:1},
+    2/6.25/FOTO CENITAL/{Haz una foto recta desde arriba (sin ángulo) y apunta su largo $\times$ ancho en cm.}/{Sin perspectiva},
+    3/11.25/ENVÍA Y PEGA/{Mándamela por WhatsApp (o tu enlace web) y te doy tu vinilo cortado a escala 1:1.}/{Gratis e ilimitado}
+  } {
+    \fill[white] (\xcard cm, 5.75cm) rectangle (\xcard cm + 4.70cm, 10.65cm);
+    \fill[AmarilloMaiz] (\xcard cm, 9.72cm) rectangle (\xcard cm + 4.70cm, 10.65cm);
+    \fill[GrisGu] (\xcard cm + 0.18cm, 9.88cm) rectangle (\xcard cm + 0.88cm, 10.48cm);
+    \node[text=AmarilloMaiz] at (\xcard cm + 0.53cm, 10.18cm) {\dinfont\fontsize{15}{16}\selectfont \num};
+    \node[anchor=west, text=GrisGu] at (\xcard cm + 1.05cm, 10.18cm) {\dinfont\fontsize{13.5}{14}\selectfont \titulo};
+    \node[anchor=north, text=GrisGu, align=center] at (\xcard cm + 2.35cm, 9.20cm) {%
+      \begin{minipage}{4.1cm}
+        \centering\small\sffamily \desc
+      \end{minipage}
+    };
+    \draw[AmarilloMaiz, line width=1.2pt] (\xcard cm + 0.65cm, 6.52cm) -- (\xcard cm + 4.05cm, 6.52cm);
+    \node[text=GrisMedio] at (\xcard cm + 2.35cm, 6.12cm) {\dinfont\fontsize{10}{11}\selectfont \foot};
+  }
+
+  % Nota inferior con QR compacto + taller.kidux.org
+  \fill[GrisOscuro] (1.25cm, 2.75cm) rectangle (15.95cm, 5.20cm);
+  \draw[RojoTaller, line width=1.0pt] (1.25cm, 2.75cm) rectangle (15.95cm, 5.20cm);
+  \node[anchor=west, text=BlancoVinilo, align=left] at (1.55cm, 3.98cm) {%
+    \begin{minipage}{11.4cm}
+      \small
+      \textbf{\color{AmarilloMaiz}PLANIFICADOR WEB 1:1 — taller.kidux.org}\\[3pt]
+      Todas las siluetas nuevas que diseñemos para ti aparecerán automáticamente en \textbf{\color{AmarilloMaiz}taller.kidux.org} para que las muevas, rotes y pruebes en tu panel antes de pegarlas. También puedes enviarme el enlace de tu diseño por WhatsApp.\\[2.5pt]
+      {\footnotesize\color{GrisClaro}\textbf{Colores:} Amarillo Maíz Mate (siluetas) · Blanco Mate (calibres) · Rojo Mate (acentos).}
+    \end{minipage}
+  };
+  \fill[white] (13.45cm, 2.95cm) rectangle (15.72cm, 5.02cm);
+  \node[anchor=center] at (14.585cm, 4.14cm) {\qrcode[height=15mm]{https://taller.kidux.org}};
+  \node[anchor=center, text=GrisGu] at (14.585cm, 3.16cm) {\dinfont\fontsize{8.2}{8.5}\selectfont taller.kidux.org};
+
+  % Banda inferior de firma y validez
+  \draw[GrisClaro, opacity=0.45, line width=0.6pt] (1.25cm, 2.25cm) -- (15.95cm, 2.25cm);
+  \node[anchor=west, text=BlancoVinilo] at (1.35cm, 1.55cm) {\dinfont\fontsize{12}{13}\selectfont TITULAR: \color{AmarilloMaiz}CARLOS};
+  \node[anchor=center, text=BlancoVinilo] at (8.6cm, 1.55cm) {\dinfont\fontsize{12}{13}\selectfont WEB: \color{AmarilloMaiz}taller.kidux.org};
+  \node[anchor=east, text=BlancoVinilo] at (15.85cm, 1.55cm) {\dinfont\fontsize{12}{13}\selectfont CADUCIDAD: \color{RojoTaller}NUNCA};
+\end{tikzpicture}
+\end{center}
+\end{document}
