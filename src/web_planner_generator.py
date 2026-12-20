@@ -578,7 +578,7 @@ def _build_index_html(cfg: dict[str, Any]) -> str:
     </div>
 
     <div class="toolbar">
-      <label class="ctrl-group" title="Elige en qué tablero va el rótulo preinstalado">
+      <label class="ctrl-group" title="Elige en qué tablero colocar el rótulo «EL TALLER DE CARLOS»">
         <span class="ctrl-label">Cabecera</span>
         <select id="headerPanelSelect">
           <option value="panel_1">Panel 1</option>
@@ -623,7 +623,7 @@ def _build_index_html(cfg: dict[str, Any]) -> str:
 
       <div class="btn-group actions-right">
         <button id="btnExample" class="btn" title="Cargar la propuesta orientativa del manual">Ejemplo</button>
-        <button id="btnClear" class="btn" title="Dejar solo los 4 paneles y el título preinstalado">Vaciar</button>
+        <button id="btnClear" class="btn" title="Dejar solo los 4 paneles y el rótulo superior">Vaciar</button>
         <button id="btnDimensions" class="btn btn-accent" title="Ver tabla de cotas en cm para taladrar y pegar">Cotas de Montaje</button>
         <button id="btnExportPng" class="btn" title="Descargar imagen PNG de alta resolución">PNG</button>
         <button id="btnShare" class="btn btn-primary" title="Copiar enlace de tu diseño para mandar por WhatsApp">Compartir</button>
@@ -2223,7 +2223,7 @@ def _build_app_js() -> str:
     if (!it) return;
     const def = getDefinition(it);
     if (it.kind === "vinyl" && def && def.preinstalled) {
-      showToast("El rótulo «EL TALLER DE CARLOS» va preinstalado; cámbialo de tablero con el selector Cabecera");
+      showToast("Cambia el rótulo «EL TALLER DE CARLOS» de tablero con el selector Cabecera");
       return;
     }
     pushUndo();
@@ -3037,7 +3037,7 @@ def _build_app_js() -> str:
     ui.selectedUid = null;
     saveLocal();
     renderAll();
-    showToast("Paneles vaciados (solo queda el rótulo preinstalado)");
+    showToast("Paneles vaciados (solo queda el rótulo superior)");
   });
 
   document.getElementById("btnDimensions").addEventListener("click", openDimensionsModal);

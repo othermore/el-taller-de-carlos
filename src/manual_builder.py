@@ -473,7 +473,7 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
 
 \begin{{trucoTaller}}[¡BIENVENIDO A TU NUEVO TALLER, CARLOS!]
   {{\small Este panel organizador modular está pensado para estrenar tu garaje como se merece: con todas tus herramientas siempre a la vista y ordenadas al milímetro.
-  \textbf{{El rótulo «EL TALLER DE CARLOS» y los vinilos de la caja MoKo ya vienen instalados}}; los 4 paneles llegan sin perforar y toda la tornillería está clasificada en bolsitas (\textbf{{Bolsas A a F}}). Antes de taladrar, puedes probar tu propia distribución a escala 1:1 desde el móvil o PC en \textbf{{\color{{RojoTaller}}{web_domain}}}, y junto al sobre de vinilos tienes tu tarjetón \textbf{{«Vale por siluetas a medida»}} para encargar tus herramientas indicando su tipo y tamaño exactos.}}
+  \textbf{{Los vinilos sobre la caja MoKo ya vienen colocados}}; los 4 paneles llegan limpios y sin perforar, el rótulo «EL TALLER DE CARLOS» y las siluetas van en el \textbf{{SOBRE VINILOS}} (con un trozo grande de Transfer Tape), y la tornillería está clasificada en bolsitas (\textbf{{Bolsas A a F}}). Antes de taladrar, puedes probar tu propia distribución a escala 1:1 desde el móvil o PC en \textbf{{\color{{RojoTaller}}{web_domain}}}, y junto al sobre tienes tu tarjetón \textbf{{«Vale por siluetas a medida»}} para encargar tus herramientas indicando su tipo y tamaño exactos.}}
 \end{{trucoTaller}}
 
 \SubHead{{GUÍA RÁPIDA DE CONTENIDO}}
@@ -507,13 +507,13 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
 \SubHead{{A) TABLEROS Y SOPORTES PRINCIPALES}}
 \noindent{{\setlength{{\parskip}}{{0pt}}\renewcommand{{\arraystretch}}{{1.12}}\footnotesize
 \begin{{tabularx}}{{\textwidth}}{{@{{}} >{{\leavevmode\raggedright\arraybackslash}}X @{{\hspace{{4mm}}}} >{{\leavevmode\raggedright\arraybackslash}}X @{{}}}}
-  $\square$\hspace{{4pt}}\textbf{{4 Tableros Melamina Gris Gu}} ({pw_cm} $\times$ {ph_cm} $\times$ 1,6 cm; uno con cabecera instalada) &
+  $\square$\hspace{{4pt}}\textbf{{4 Tableros Melamina Gris Gu}} ({pw_cm} $\times$ {ph_cm} $\times$ 1,6 cm; limpios y sin perforar) &
   $\square$\hspace{{4pt}}\textbf{{1 Rejilla 4 Taladros Yeabett}} (acero negro {yw_cm} $\times$ {yh_cm} cm, fondo {yd_cm} cm) \\
   $\square$\hspace{{4pt}}\textbf{{{magbar_cnt} Barras Magnéticas {magbar_w_cm} $\times$ {magbar_h_cm} cm}} (imán útil {magbar_act_cm} cm, {magbar_kg} kg/barra) &
   $\square$\hspace{{4pt}}\textbf{{1 Portadestornilladores PARFCO}} (acero negro {parfco_w_cm} cm, {parfco_holes} orificios) \\
   $\square$\hspace{{4pt}}\textbf{{1 Caja Organizadora MoKo}} ({moko_w_cm} $\times$ {moko_h_cm} cm; vinilos frontales instalados) &
   $\square$\hspace{{4pt}}\textbf{{1 Juego 4 Espátulas Plásticas}} (8 a 15 $\times$ 18 cm; aplicar vinilos y colgar) \\
-  \multicolumn{{2}}{{@{{}}l@{{}}}}{{$\square$\hspace{{4pt}}\textbf{{1 Sobre Vinilos Tricolor + Transfer Tape}} (1 muestra preparada + siluetas y tiras reutilizables para el resto) + \textbf{{Tarjetón Vale}}}} \\
+  \multicolumn{{2}}{{@{{}}l@{{}}}}{{$\square$\hspace{{4pt}}\textbf{{1 Sobre Vinilos Tricolor + Transfer Tape}} (rótulo, siluetas, muestra MoKo y lámina grande nueva) + \textbf{{Tarjetón Vale}}}} \\
 \end{{tabularx}}}}
 
 \SubHead{{B) TORNILLERÍA Y ACCESORIOS CLASIFICADOS POR BOLSAS}}
@@ -559,7 +559,7 @@ A continuación se muestra un alzado completo a escala de los 4 paneles montados
   \noindent
   \begin{{tabularx}}{{\linewidth}}{{@{{}} X @{{\hspace{{4mm}}}} c @{{}}}}
     \parbox[c]{{\linewidth}}{{%
-      {{\small Salvo el rótulo \textbf{{«EL TALLER DE CARLOS»}} —ya instalado en uno de los paneles, que puedes ubicar en la posición que prefieras—, \textbf{{los 4 tableros vienen sin perforar}}.
+      {{\small \textbf{{Los 4 tableros llegan completamente limpios y sin perforar}} (el rótulo \textbf{{«EL TALLER DE CARLOS»}} y todas las siluetas van en el sobre para que los coloques donde prefieras).
       Tienes libertad total para distribuir la rejilla de taladros, las {magbar_cnt} barras magnéticas, el portadestornilladores, la caja MoKo y tus vinilos donde más cómodo te resulte.\\[3pt]
       \textbf{{\color{{RojoTaller}}Configurador Web 1:1:}} Escanea el QR o entra en \textbf{{\color{{GrisGu}}{web_domain}}} desde el móvil o PC para \textbf{{arrastrar, rotar (0°--360°)}} soportes y siluetas, añadir tus propias herramientas y descargar tus cotas exactas antes de taladrar.}}
     }} &
@@ -583,11 +583,11 @@ A continuación se muestra un alzado completo a escala de los 4 paneles montados
   \end{{tcolorbox}} &
   \begin{{tcolorbox}}[colback=GrisFondo, colframe=GrisGu, boxrule=0.6pt, leftrule=4pt, arc=2pt, left=6pt, right=6pt, top=5pt, bottom=5pt, height=2.45cm]
     {{\dinfont\fontsize{{11}}{{12}}\selectfont\color{{GrisGu}}BLANCO MATE}}\\[2pt]
-    {{\footnotesize Cabecera \textbf{{CARLOS}} (instalada), calibres (\textbf{{6-7}} a \textbf{{14-15}}, \textbf{{5M}}), rótulos \textbf{{LÁPICES / PEQ. HERR.}}, brocas \textbf{{METAL}} y \textbf{{PZ1/PZ2}}.}}
+    {{\footnotesize Cabecera \textbf{{CARLOS}}, calibres (\textbf{{6-7}} a \textbf{{14-15}}, \textbf{{5M}}), rótulos \textbf{{LÁPICES / PEQ. HERR.}}, brocas \textbf{{METAL}} y \textbf{{PZ1/PZ2}}.}}
   \end{{tcolorbox}} &
   \begin{{tcolorbox}}[colback=GrisFondo, colframe=RojoTaller, boxrule=0.6pt, leftrule=4pt, arc=2pt, left=6pt, right=6pt, top=5pt, bottom=5pt, height=2.45cm]
     {{\dinfont\fontsize{{11}}{{12}}\selectfont\color{{RojoTaller}}ROJO MATE}}\\[2pt]
-    {{\footnotesize Cabecera \textbf{{EL TALLER DE}} (instalada), brocas \textbf{{HORMIGÓN}} y puntas \textbf{{PH1 / PH2}} para identificación instantánea.}}
+    {{\footnotesize Cabecera \textbf{{EL TALLER DE}}, brocas \textbf{{HORMIGÓN}} y puntas \textbf{{PH1 / PH2}} para identificación instantánea.}}
   \end{{tcolorbox}}
 \end{{tabularx}}}}
 
@@ -687,7 +687,7 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
 
 \SubHead{{SECUENCIA DE INSTALACIÓN EN 5 PASOS}}
 \begin{{enumerate}}[leftmargin=16pt, itemsep=3.0pt, topsep=1.5pt, partopsep=0pt]
-  \item \textbf{{Nivela y presenta el primer tablero:}} Empieza por un extremo (o por el panel de cabecera). Coloca el \textbf{{nivel de burbuja}} sobre el canto superior, ajústalo hasta clavar la burbuja y marca en la pared los 4 puntos a través de los agujeros de las esquinas.
+  \item \textbf{{Nivela y presenta el primer tablero:}} Empieza por el extremo izquierdo o derecho. Coloca el \textbf{{nivel de burbuja}} sobre el canto superior, ajústalo hasta clavar la burbuja y marca en la pared los 4 puntos a través de los agujeros de las esquinas.
   \item \textbf{{Taladra la pared e inserta los tacos (Bolsa A):}} Retira el tablero, taladra la pared con \textbf{{broca de pared/hormigón Ø {wall_d} mm}} (aquí sí puedes usar percutor si es ladrillo u hormigón) e introduce al ras los \textbf{{tacos multimaterial Fischer DuoPower {wall_d}$\times${wall_l} mm (Bolsa A)}}.
   \item \textbf{{Coloca las 16 tuercas espaciadoras traseras de {spacer_mm} mm (1 cm, Bolsa B):}} Antes de apretar los tirafondos largos \textbf{{5$\times$60 / 5$\times$70 mm (Bolsa A)}}, intercala una \textbf{{tuerca espaciadora de {spacer_mm} mm (Bolsa B)}} entre la espalda del tablero y la pared en cada una de las 16 esquinas. Esta cámara trasera de 1 cm deja holgura de sobra para las \textbf{{tuercas traseras M5}} de la rejilla de taladros sin rozar el muro y mantiene los 4 tableros en el mismo plano.
   \item \textbf{{Clava las juntas de {gap_mm} mm (1 cm) sin medir (Bolsa B):}} Para colgar el segundo, tercer y cuarto panel, apoya dos \textbf{{separadores de junta de {gap_mm} mm (Bolsa B)}} contra el canto del panel ya colgado, acerca el siguiente tablero hasta hacer tope, enrasa el borde superior con el nivel de burbuja y marca los 4 taladros en la pared.
@@ -713,9 +713,9 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
 {{\small Con los 4 paneles colgados y nivelados, llega el toque final: vestir tu taller con el \textbf{{SOBRE VINILOS}} y colocar los ganchos de la \textbf{{Bolsa F}} a la medida de tus herramientas.}}
 
 \SubHead{{4.1 QUÉ INCLUYE TU SOBRE DE VINILOS TRICOLOR}}
-{{\small El \textbf{{SOBRE VINILOS}} incluye las piezas cortadas en vinilo permanente mate listas para colocar (además de la cabecera del tablero y del frontal de la caja MoKo, que ya vienen instalados):
+{{\small El \textbf{{SOBRE VINILOS}} incluye todas las piezas ya cortadas y peladas en vinilo permanente mate listas para colocar (solo los vinilos sobre la propia caja MoKo vienen ya colocados):
 \begin{{itemize}}
-  \item \textbf{{Coronación de la caja MoKo (muestra ya preparada):}} Viene con su \textbf{{cinta transportadora transparente (Transfer Tape) ya pegada encima}} para que veas cómo queda preparada y solo tengas que retirar el papel blanco trasero y alinearla sobre la caja.
+  \item \textbf{{Rótulo «EL TALLER DE CARLOS» y coronación MoKo (muestra preparada):}} El título (\textbf{{\color{{RojoTaller}}EL TALLER DE}} + \textbf{{CARLOS}}) viene listo para pegarlo en el panel que elijas (céntralo arriba a 1,4 cm del borde superior, dejando 6 mm entre líneas). La \textbf{{coronación superior de la caja MoKo}} ya trae un trozo de \textbf{{Transfer Tape puesto encima}} como muestra lista para despegar y pegar.
   \item \textbf{{Siluetas y calibres (Amarillo Maíz y Blanco Mate):}} Martillo, \textbf{{juego de 4 espátulas}} (15 $\times$ 18 cm), llave inglesa, alicates, tijeras de electricista, flexómetro (\textbf{{5M}}) y juego de 5 llaves fijas con sus medidas (\textbf{{6-7 · 8-9 · 10-11 · 12-13 · 14-15}}).
   \item \textbf{{Código tricolor de identificación rápida:}} Etiquetas de brocas \textbf{{\color{{RojoTaller}}HORMIGÓN (Rojo)}} · \textbf{{\color{{AmarilloOscuro}}MADERA (Amarillo)}} · \textbf{{METAL (Blanco)}}, y guía de destornilladores \textbf{{\color{{AmarilloOscuro}}PLANO / TORX}} · \textbf{{\color{{RojoTaller}}PH1 / PH2}} · \textbf{{PZ1 / PZ2}}.
   \item \textbf{{Tus herramientas a medida (Tarjetón Vale):}} El tarjetón del Vale incluido en tu kit es para \textbf{{encargar las siluetas de las herramientas que tú tengas}}, indicando el \textbf{{tipo y su tamaño exacto}} para diseñarlas a escala 1:1 (\textit{{ejemplos: cúters, pistola de silicona, sierra de arco, llaves Allen, sargentos o cualquier otra}}).
@@ -725,7 +725,7 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
 {{\small
 \begin{{enumerate}}
   \item \textbf{{Limpia la superficie:}} Pasa un paño con un poco de alcohol por la melamina Gris Gu para eliminar polvo y grasa. Deja secar 1 minuto.
-  \item \textbf{{Siluetas de una pieza vs. rótulos con letras sueltas:}} Las siluetas enteras (martillo, espátulas, llave inglesa, alicates, tijeras...) se despegan del papel blanco y se pegan directamente como una pegatina normal. Para piezas con \textbf{{letras o números sueltos}} (brocas, destornilladores o calibres), usa las \textbf{{tiras de Transfer Tape transparente}} del sobre —o reutiliza la misma que retiraste de la coronación MoKo—: pégala sobre el rótulo como viste en la pieza de muestra, pasa la \textbf{{espátula amarilla pequeña (8 cm)}} de tu kit para que las letras se adhieran al plástico transparente, levántala dejando atrás el papel blanco y llévala al panel.
+  \item \textbf{{Siluetas de una pieza vs. rótulos con letras sueltas:}} Las siluetas enteras (martillo, espátulas, llave inglesa, alicates, tijeras...) se despegan y pegan como una pegatina normal. Para \textbf{{«EL TALLER DE CARLOS»}} y piezas con \textbf{{letras o números sueltos}} (brocas, destornilladores, calibres), corta a medida del \textbf{{trozo grande de Transfer Tape nuevo}} del sobre —o reutiliza el de la coronación MoKo—: pégalo sobre el vinilo como viste en la muestra, pasa la \textbf{{espátula amarilla pequeña (8 cm)}} para transferirlo, retira el papel blanco y llévalo al panel.
   \item \textbf{{Frota con la espátula y retira a 180° (¡reutilizable!):}} Presenta el vinilo en el tablero y \textbf{{pasa con firmeza la espátula amarilla del centro hacia los bordes}} para sacar el aire y fijar el adhesivo a la textura mate (\textit{{si frotas directo sobre un vinilo sin Transfer Tape, pon un paño fino o cinta de carrocero en el filo para no marcarlo}}). Retira el Transfer Tape \textbf{{doblándolo casi 180° rasante a la madera}} y guarda la tira transparente para el siguiente rótulo.
 \end{{enumerate}}}}
 
@@ -889,7 +889,7 @@ def build_brother_stickers_latex(cfg: dict[str, Any]) -> str:
   \node[anchor=center, text=black, align=center] at ({(rx0 + rx1) / 2.0:.2f}, {q4_y0 + 28.75:.2f}) {{%
     \begin{{minipage}}{{84mm}}
       \centering\fontsize{{7.8}}{{9.0}}\selectfont
-      \textbf{{3 COLORES MATE:}} Amarillo Maíz (siluetas) · Blanco (calibres y \textbf{{Lápices / Peq. Herr.}}) · Rojo (acentos). \textbf{{¡Incluye Transfer Tape reutilizable!}}
+      \textbf{{3 COLORES MATE:}} Rótulo \textbf{{EL TALLER DE CARLOS}}, siluetas (Amarillo), calibres (Blanco) y acentos (Rojo). \textbf{{¡Incluye Transfer Tape!}}
     \end{{minipage}}
   }};
   \node[anchor=north west, inner sep=0pt] at ({rx0 + 3.5:.2f}, {q4_y0 + 38.0:.2f}) {{%

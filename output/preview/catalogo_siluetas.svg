@@ -27,7 +27,7 @@
   <text x="46" y="350" font-family="Menlo, monospace" font-size="10" fill="#374151">01_cabecera_el_taller_de.svg</text>
   <text x="382" y="350" font-family="Helvetica Neue" font-weight="bold" font-size="10.5" fill="#111827" text-anchor="end">288.0 × 26.0 mm</text>
   <circle cx="50" cy="364" r="4" fill="#D62828" stroke="#9CA3AF" stroke-width="0.6"/>
-  <text x="62.5" y="367.5" font-family="Helvetica Neue" font-size="9.5" fill="#6B7280">Rojo · Preinstalado</text>
+  <text x="62.5" y="367.5" font-family="Helvetica Neue" font-size="9.5" fill="#6B7280">Rojo · Cabecera (en sobre)</text>
   <text x="382" y="367.5" font-family="Helvetica Neue" font-size="9.5" fill="#6B7280" text-anchor="end">(28.8 × 2.6 cm)</text>
   <rect x="416" y="104" width="360" height="270" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
   <rect x="416" y="104" width="360" height="36" rx="8" fill="#1F2225"/>
@@ -50,7 +50,7 @@
   <text x="428" y="350" font-family="Menlo, monospace" font-size="10" fill="#374151">02_cabecera_carlos.svg</text>
   <text x="764" y="350" font-family="Helvetica Neue" font-weight="bold" font-size="10.5" fill="#111827" text-anchor="end">288.0 × 74.0 mm</text>
   <circle cx="432" cy="364" r="4" fill="#F4F4F0" stroke="#9CA3AF" stroke-width="0.6"/>
-  <text x="444.5" y="367.5" font-family="Helvetica Neue" font-size="9.5" fill="#6B7280">Blanco · Preinstalado</text>
+  <text x="444.5" y="367.5" font-family="Helvetica Neue" font-size="9.5" fill="#6B7280">Blanco · Cabecera (en sobre)</text>
   <text x="764" y="367.5" font-family="Helvetica Neue" font-size="9.5" fill="#6B7280" text-anchor="end">(28.8 × 7.4 cm)</text>
   <rect x="798" y="104" width="360" height="270" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
   <rect x="798" y="104" width="360" height="36" rx="8" fill="#1F2225"/>

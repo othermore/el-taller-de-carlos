@@ -604,7 +604,7 @@ def generate_catalog_preview(
         if not item.get("include_in_cricut_sheet", True):
             tag = "Bajo demanda (Vale)"
         elif item.get("preinstalled"):
-            tag = "Preinstalado"
+            tag = "Cabecera (en sobre)"
         elif item.get("parameterized_from"):
             tag = "Paramétrico MoKo"
         elif item.get("layered_multicolor"):
@@ -1068,7 +1068,7 @@ def generate_html_preview(
   <main>
     <div class="notice">
       <strong>Nota importante sobre la distribución:</strong> El alzado general de los 4 paneles es una
-      <strong>propuesta orientativa a modo de ejemplo</strong>. Solo el rótulo «EL TALLER DE CARLOS» va preinstalado;
+      <strong>propuesta orientativa a modo de ejemplo</strong>. Los 4 tableros llegan limpios y sin perforar (el rótulo «EL TALLER DE CARLOS» y todas las siluetas van en el sobre);
       Carlos recibirá los 4 tableros sin taladrar y todos los soportes y vinilos sueltos para organizar su taller libremente.
     </div>
 

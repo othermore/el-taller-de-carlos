@@ -528,7 +528,7 @@
     if (!it) return;
     const def = getDefinition(it);
     if (it.kind === "vinyl" && def && def.preinstalled) {
-      showToast("El rótulo «EL TALLER DE CARLOS» va preinstalado; cámbialo de tablero con el selector Cabecera");
+      showToast("Cambia el rótulo «EL TALLER DE CARLOS» de tablero con el selector Cabecera");
       return;
     }
     pushUndo();
@@ -1342,7 +1342,7 @@
     ui.selectedUid = null;
     saveLocal();
     renderAll();
-    showToast("Paneles vaciados (solo queda el rótulo preinstalado)");
+    showToast("Paneles vaciados (solo queda el rótulo superior)");
   });
 
   document.getElementById("btnDimensions").addEventListener("click", openDimensionsModal);
