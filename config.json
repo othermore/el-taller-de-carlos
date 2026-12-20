@@ -610,15 +610,23 @@
     },
     {
       "code": "BOLSA E",
-      "title": "Ganchos y Adhesivos",
-      "subtitle": "Fijación de la caja MoKo, colgado de herramientas y refuerzo",
+      "title": "Cinta Adhesiva Extrafuerte",
+      "subtitle": "Fijación de la caja organizadora MoKo (y apoyo opcional en barras)",
       "items": [
-        "Cinta de doble cara extrafuerte (para fijar la caja organizadora MoKo) + 1x Tubo adhesivo polímero (refuerzo)",
+        "Cinta de doble cara extrafuerte (para pegar firme la caja organizadora MoKo a la melamina y, opcionalmente, apoyar el dorso de las barras magnéticas)"
+      ],
+      "usage_step": "Paso 2 (Montaje en mesa)"
+    },
+    {
+      "code": "BOLSA F",
+      "title": "Alcayatas y Ganchos",
+      "subtitle": "Colgado modular de espátulas y herramientas",
+      "items": [
         "14x Alcayatas (escarpias): 10 uds. de 3,5 x 40 mm + 4 uds. largas de 4,5 x 60 mm",
         "10x Ganchos (hembrillas abiertas): 6 uds. de 4 x 30 mm + 4 uds. de 5 x 40 mm",
         "3x Ganchos de aluminio (adhesivos + orificio para tirafondo 4 x 16 mm de Bolsa D, hasta 1 kg)"
       ],
-      "usage_step": "Paso 2 y Paso 4"
+      "usage_step": "Paso 4 (Colgado libre)"
     },
     {
       "code": "SOBRE VINILOS",

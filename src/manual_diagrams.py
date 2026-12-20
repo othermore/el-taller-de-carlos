@@ -425,8 +425,8 @@ def generate_fig_03_bench_sections(cfg: dict[str, Any], figures_dir: Path) -> Pa
         '  <text x="716" y="160" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#166534">3. Frontal 1/4+3/4 (7,5 cm)</text>',
         '  <text x="716" y="172" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">Ya pegado en la caja.</text>',
         f'  <text x="716" y="194" font-family="Helvetica Neue" font-weight="bold" font-size="8.6" fill="{rojo}">Cinta doble cara (Bolsa E)</text>',
-        '  <text x="716" y="206" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">En todo el dorso plano</text>',
-        '  <text x="716" y="217" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">(+ polímero opcional).</text>',
+        '  <text x="716" y="206" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">En todo el dorso plano;</text>',
+        '  <text x="716" y="217" font-family="Helvetica Neue" font-size="8.1" fill="#4B5563">presionar firme 30 s.</text>',
         # Bottom practical assembly sequence for MoKo box (zero historical commentary)
         '  <rect x="616" y="252" width="264" height="74" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>',
         '  <text x="626" y="270" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#166534">ORDEN DE MONTAJE EN CAJA MoKo:</text>',

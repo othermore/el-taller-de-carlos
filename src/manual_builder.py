@@ -473,13 +473,13 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
 
 \begin{{trucoTaller}}[¡BIENVENIDO A TU NUEVO TALLER, CARLOS!]
   {{\small Este panel organizador modular está pensado para estrenar tu garaje como se merece: con todas tus herramientas siempre a la vista y ordenadas al milímetro.
-  \textbf{{El rótulo «EL TALLER DE CARLOS» y los vinilos de la caja MoKo ya vienen instalados}}; los 4 paneles llegan sin perforar y toda la tornillería está clasificada en bolsitas (\textbf{{Bolsas A a E}}). Antes de taladrar, puedes probar tu propia distribución a escala 1:1 desde el móvil o PC en \textbf{{\color{{RojoTaller}}{web_domain}}}, y junto al sobre de vinilos tienes tu tarjetón \textbf{{«Vale por siluetas a medida»}} para encargar tus herramientas indicando su tipo y tamaño exactos.}}
+  \textbf{{El rótulo «EL TALLER DE CARLOS» y los vinilos de la caja MoKo ya vienen instalados}}; los 4 paneles llegan sin perforar y toda la tornillería está clasificada en bolsitas (\textbf{{Bolsas A a F}}). Antes de taladrar, puedes probar tu propia distribución a escala 1:1 desde el móvil o PC en \textbf{{\color{{RojoTaller}}{web_domain}}}, y junto al sobre de vinilos tienes tu tarjetón \textbf{{«Vale por siluetas a medida»}} para encargar tus herramientas indicando su tipo y tamaño exactos.}}
 \end{{trucoTaller}}
 
 \SubHead{{GUÍA RÁPIDA DE CONTENIDO}}
 \noindent{{\setlength{{\parskip}}{{0pt}}\renewcommand{{\arraystretch}}{{1.28}}\small
 \begin{{tabularx}}{{\textwidth}}{{@{{}} >{{\leavevmode\dinfont\fontsize{{10.5}}{{12}}\selectfont\color{{RojoTaller}}}}p{{1.55cm}} >{{\leavevmode\bfseries\color{{GrisGu}}}}p{{4.95cm}} >{{\leavevmode\raggedright\arraybackslash}}X @{{}}}}
-  \strut PÁG. 2 & \strut Inventario y Herramientas & \strut Checklist de Bolsas A--E, Sobre Vinilos (+ Transfer Tape) y herramientas de casa. \\
+  \strut PÁG. 2 & \strut Inventario y Herramientas & \strut Checklist de Bolsas A--F, Sobre Vinilos (+ Transfer Tape) y herramientas de casa. \\
   \strut PÁG. 3 & \strut Plano General 1:1 & \strut Vista completa del sistema ({tot_w_cm} $\times$ {ph_cm} cm) y QR a {web_domain}. \\
   \strut PÁG. 4 & \strut Paso 1 · Taladrado & \strut Diseño en {web_domain}, 16 esquinas ({inset_cm} cm), rejilla ({y_outer_range}) y corte limpio. \\
   \strut PÁG. 5 & \strut Paso 2 · Soportes en Mesa & \strut Rejilla, barras {magbar_w_cm} cm (imán {magbar_act_cm} cm), PARFCO (espesor {thick_mm} mm) y caja MoKo. \\
@@ -497,7 +497,7 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
 \end{{tikzpicture}}
 
 % ==============================================================================
-% PÁGINA 2 — INVENTARIO DEL KIT (BOLSAS A-E) + HERRAMIENTAS DE CASA
+% PÁGINA 2 — INVENTARIO DEL KIT (BOLSAS A-F) + HERRAMIENTAS DE CASA
 % ==============================================================================
 \newpage
 \SectionHeader{{SECCIÓN 1}}{{QUÉ INCLUYE TU KIT (CHECKLIST POR BOLSITAS)}}
@@ -659,13 +659,13 @@ A continuación se muestra un alzado completo a escala de los 4 paneles montados
 {{\small
 \begin{{itemize}}
   \item \textbf{{Zona magnética útil ({magbar_act_cm} cm):}} Cada barra mide {magbar_w_cm} cm en total y el imán activo ocupa los \textbf{{{magbar_act_cm} cm centrales}} (las orejetas laterales de {magbar_ear_cm} cm alojan los agujeros de fijación y no imantan). Centra las herramientas dentro de esa franja.
-  \item \textbf{{Fijación extrafuerte con tirafondos 4$\times$16 mm (Bolsa D):}} Si vas a colocar la silueta de las 5 llaves fijas bajo una barra, \textbf{{pega el vinilo primero}}. Marca solo un picotazo guía superficial, opcionalmente añade \textbf{{dos gotas de adhesivo polímero (Bolsa E)}} tras las orejetas de cada barra para absorber tirones secos, y atornilla con los \textbf{{4$\times$16 mm (Bolsa D)}} dando el \textbf{{último apriete a mano}} (para no pasar de rosca el aglomerado).
+  \item \textbf{{Fijación firme con tirafondos 4$\times$16 mm (Bolsa D):}} Si vas a colocar la silueta de las 5 llaves fijas bajo una barra, \textbf{{pega el vinilo primero}}. Marca solo un picotazo guía superficial, opcionalmente pega una tira de \textbf{{cinta de doble cara extrafuerte (Bolsa E)}} en el dorso plano de cada barra para absorber tirones secos, y atornilla con los \textbf{{4$\times$16 mm (Bolsa D)}} dando el \textbf{{último apriete a mano}} (para no pasar de rosca el aglomerado).
 \end{{itemize}}}}
 
 \SubHead{{2.3 CAJA ORGANIZADORA MoKo ({moko_w_mm} $\times$ {moko_h_mm} MM) E IMANES ATORNILLABLES}}
 {{\small
 \begin{{itemize}}
-  \item \textbf{{Fijación a la melamina (Bolsa E):}} La caja MoKo \textbf{{ya trae instalados sus vinilos sobre el plástico}} (\textbf{{LÁPICES / PEQUEÑAS HERRAMIENTAS}} en el bolsillo de {moko_fr_cm} cm y la mitad inferior de los útiles en el respaldo de {moko_up_cm} cm). Limpia con alcohol la trasera plana y la melamina, cubre el dorso con varias tiras verticales de \textbf{{cinta de doble cara extrafuerte (Bolsa E)}} y presiona 30 segundos (refuerza con unos puntos de polímero si vas a cargarla con mucho peso).
+  \item \textbf{{Fijación a la melamina (Bolsa E):}} La caja MoKo \textbf{{ya trae instalados sus vinilos sobre el plástico}} (\textbf{{LÁPICES / PEQUEÑAS HERRAMIENTAS}} en el bolsillo de {moko_fr_cm} cm y la mitad inferior de los útiles en el respaldo de {moko_up_cm} cm). Limpia con alcohol la trasera plana y la melamina, cubre el dorso con varias tiras verticales de \textbf{{cinta de doble cara extrafuerte (Bolsa E)}} y presiona firme durante 30 segundos.
   \item \textbf{{Coronación superior en madera (ya preparada con Transfer Tape):}} Una vez fijada la caja, toma del sobre la \textbf{{mitad superior de las siluetas MoKo}} (que ya trae la lámina transparente pegada encima), retira su papel blanco trasero, alinéala a ras sobre el canto superior de la caja para completar los dibujos, frota fuerte y retira el plástico transparente (guárdalo: es reutilizable).
   \item \textbf{{Puntos magnéticos sueltos ({zalati_cnt} imanes, Bolsa D):}} Atornilla cualquiera de los \textbf{{{zalati_cnt} imanes avellanados}} con un tirafondo corto (\textbf{{Bolsa D}}, apretando suave a mano) para crear soportes de puntas/llaves o topes anti-balanceo bajo herramientas largas.
 \end{{itemize}}}}
@@ -710,7 +710,7 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
 \newpage
 \SectionHeader{{PASO 4}}{{VINILOS TRICOLOR, TRANSFER TAPE Y TRUCOS DE COLGADO}}
 
-{{\small Con los 4 paneles colgados y nivelados, llega el toque final: vestir tu taller con el \textbf{{SOBRE VINILOS}} y colocar los ganchos de la \textbf{{Bolsa E}} a la medida de tus herramientas.}}
+{{\small Con los 4 paneles colgados y nivelados, llega el toque final: vestir tu taller con el \textbf{{SOBRE VINILOS}} y colocar los ganchos de la \textbf{{Bolsa F}} a la medida de tus herramientas.}}
 
 \SubHead{{4.1 QUÉ INCLUYE TU SOBRE DE VINILOS TRICOLOR}}
 {{\small El \textbf{{SOBRE VINILOS}} incluye las piezas cortadas en vinilo permanente mate listas para colocar (además de la cabecera del tablero y del frontal de la caja MoKo, que ya vienen instalados):
@@ -729,8 +729,8 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
   \item \textbf{{Frota con la espátula y retira a 180° (¡reutilizable!):}} Presenta el vinilo en el tablero y \textbf{{pasa con firmeza la espátula amarilla del centro hacia los bordes}} para sacar el aire y fijar el adhesivo a la textura mate (\textit{{si frotas directo sobre un vinilo sin Transfer Tape, pon un paño fino o cinta de carrocero en el filo para no marcarlo}}). Retira el Transfer Tape \textbf{{doblándolo casi 180° rasante a la madera}} y guarda la tira transparente para el siguiente rótulo.
 \end{{enumerate}}}}
 
-\SubHead{{4.3 COLGADO DE LAS 4 ESPÁTULAS, ALCAYATAS Y GANCHOS (BOLSA E)}}
-{{\small En la \textbf{{Bolsa E}} tienes \textbf{{14 alcayatas}} (\textbf{{10 de 3,5$\times$40 mm}} y \textbf{{4 largas de 4,5$\times$60 mm}}), \textbf{{10 hembrillas abiertas}} (\textbf{{6 de 4$\times$30 mm}} y \textbf{{4 de 5$\times$40 mm}}) y \textbf{{3 ganchos de aluminio}} (hasta 1 kg):
+\SubHead{{4.3 COLGADO DE LAS 4 ESPÁTULAS, ALCAYATAS Y GANCHOS (BOLSA F)}}
+{{\small En la \textbf{{Bolsa F}} tienes \textbf{{14 alcayatas}} (\textbf{{10 de 3,5$\times$40 mm}} y \textbf{{4 largas de 4,5$\times$60 mm}}), \textbf{{10 hembrillas abiertas}} (\textbf{{6 de 4$\times$30 mm}} y \textbf{{4 de 5$\times$40 mm}}) y \textbf{{3 ganchos de aluminio}} (hasta 1 kg):
 \begin{{itemize}}
   \item \textbf{{Alcayatas y hembrillas:}} Haz guía previa (\textbf{{Ø 2--2,5 mm}}, máx. 12 mm de fondo, \textbf{{sin atravesar}}) y enróscalas a mano controlando que penetren solo \textbf{{13--15 mm}} en el tablero (especialmente en las de 4,5$\times$60 mm y 5$\times$40 mm, para no asomar por detrás).
   \item \textbf{{3 ganchos de aluminio y juego de 4 espátulas:}} Pega los ganchos de aluminio y asegúralos con un \textbf{{tirafondo 4$\times$16 mm (Bolsa D)}}. Para colgar las \textbf{{4 espátulas (8 a 15 $\times$ 18 cm)}} tras pegar tus vinilos, coloca su silueta amarilla y cuélgalas \textbf{{las 4 juntas de mayor a menor}} en una alcayata de 4,5$\times$60 mm (o hembrilla) centrada en el agujero del mango.
@@ -845,6 +845,7 @@ def build_brother_stickers_latex(cfg: dict[str, Any]) -> str:
     bag_c = bags_by_code["BOLSA C"]
     bag_d = bags_by_code["BOLSA D"]
     bag_e = bags_by_code["BOLSA E"]
+    bag_f = bags_by_code["BOLSA F"]
     bag_v = bags_by_code["SOBRE VINILOS"]
 
     # Strict safe bounding boxes inside the 4 quadrants (105 x 148.5 mm):
@@ -864,33 +865,18 @@ def build_brother_stickers_latex(cfg: dict[str, Any]) -> str:
     by_bot0, by_bot1 = by_mid + 3.0, sh - m_out      # 225.75 .. 289.0 (63.25 mm)
 
     q4_y0, q4_y1 = qh + m_seam, sh - m_out           # 153.0 .. 289.0 (136.0 mm full quadrant)
-    q4_h = q4_y1 - q4_y0
 
+    # Alphabetical order across the 3 split quadrants (all 6 bags + Sobre Vinilos on 1 sheet):
+    # Top-Left:     BOLSA A (top) + BOLSA B (bottom)
+    # Top-Right:    BOLSA C (top) + BOLSA D (bottom, with warning bar)
+    # Bottom-Left:  BOLSA E (top) + BOLSA F (bottom)
+    # Bottom-Right: SOBRE VINILOS (full quadrant)
     card_a = _brother_half_label_tikz(lx0, ty_top0, col_w, ty_top1 - ty_top0, bag_a)
     card_b = _brother_half_label_tikz(lx0, ty_bot0, col_w, ty_bot1 - ty_bot0, bag_b)
     card_c = _brother_half_label_tikz(rx0, ty_top0, col_w, ty_top1 - ty_top0, bag_c)
-    card_e = _brother_half_label_tikz(rx0, ty_bot0, col_w, ty_bot1 - ty_bot0, bag_e)
-    card_d = _brother_half_label_tikz(lx0, by_top0, col_w, by_top1 - by_top0, bag_d, is_warning=True)
-
-    # Bottom-Left Lower Half: Gift Seal Sticker "EL TALLER DE CARLOS · KIT MODULAR" + QR
-    s_y0, s_y1 = by_bot0, by_bot1
-    s_h = s_y1 - s_y0
-    seal_card = rf"""  % --- SELLO REGALO KIT MODULAR ({lx0:.2f},{s_y0:.2f})..({lx1:.2f},{s_y1:.2f}) ---
-  \draw[black, line width=1.6pt] ({lx0:.2f}, {s_y0:.2f}) rectangle ({lx1:.2f}, {s_y1:.2f});
-  \draw[black, line width=0.6pt] ({lx0 + 1.6:.2f}, {s_y0 + 1.6:.2f}) rectangle ({lx1 - 1.6:.2f}, {s_y1 - 1.6:.2f});
-  \fill[black] ({lx0 + 1.6:.2f}, {s_y0 + 1.6:.2f}) rectangle ({lx1 - 1.6:.2f}, {s_y0 + 12.2:.2f});
-  \node[anchor=center, text=white] at ({(lx0 + lx1) / 2.0:.2f}, {s_y0 + 6.9:.2f}) {{\dinfont\fontsize{{13.5}}{{14}}\selectfont SISTEMA MODULAR DE TALLER · ESCALA 1:1}};
-  \node[anchor=west, text=black] at ({lx0 + 4.5:.2f}, {s_y0 + 22.5:.2f}) {{\dinfont\fontsize{{16}}{{17}}\selectfont EL TALLER DE}};
-  \node[anchor=west, text=black] at ({lx0 + 4.2:.2f}, {s_y0 + 35.5:.2f}) {{\dinfont\fontsize{{31}}{{32}}\selectfont CARLOS}};
-  \node[anchor=west, text=black] at ({lx0 + 4.5:.2f}, {s_y0 + 46.5:.2f}) {{\sffamily\bfseries\fontsize{{7.4}}{{8.6}}\selectfont\begin{{minipage}}{{57mm}}
-    4 Tableros Melamina Gris Gu (161,8 $\times$ 80 cm)\\
-    Configurador web 1:1: \textbf{{{web_domain}}}
-  \end{{minipage}}}};
-  \draw[black, line width=0.8pt] ({lx1 - 24.5:.2f}, {s_y0 + 15.0:.2f}) rectangle ({lx1 - 3.8:.2f}, {s_y0 + 41.0:.2f});
-  \node[anchor=center] at ({lx1 - 14.15:.2f}, {s_y0 + 25.5:.2f}) {{\qrcode[height=16.5mm]{{{web_url}}}}};
-  \node[anchor=center, text=black] at ({lx1 - 14.15:.2f}, {s_y0 + 37.8:.2f}) {{\dinfont\fontsize{{7.8}}{{8.2}}\selectfont {web_domain}}};
-  \fill[black] ({lx0 + 1.6:.2f}, {s_y1 - 8.2:.2f}) rectangle ({lx1 - 1.6:.2f}, {s_y1 - 1.6:.2f});
-  \node[anchor=center, text=white] at ({(lx0 + lx1) / 2.0:.2f}, {s_y1 - 4.9:.2f}) {{\dinfont\fontsize{{9.5}}{{10}}\selectfont EDICIÓN REGALO · AMIGO INVISIBLE · CONFIGURACIÓN MODULAR}};"""
+    card_d = _brother_half_label_tikz(rx0, ty_bot0, col_w, ty_bot1 - ty_bot0, bag_d, is_warning=True)
+    card_e = _brother_half_label_tikz(lx0, by_top0, col_w, by_top1 - by_top0, bag_e)
+    card_f = _brother_half_label_tikz(lx0, by_bot0, col_w, by_bot1 - by_bot0, bag_f)
 
     # Bottom-Right Full Quadrant: SOBRE VINILOS + TRANSFER TAPE (92.5 x 136.0 mm)
     v_bullets = "\n".join(rf"\item {_tex_escape(it)}" for it in bag_v["items"])
@@ -977,9 +963,9 @@ def build_brother_stickers_latex(cfg: dict[str, Any]) -> str:
 {card_a}
 {card_b}
 {card_c}
-{card_e}
 {card_d}
-{seal_card}
+{card_e}
+{card_f}
 {vinyl_card}
 {cut_marks}
 \end{{tikzpicture}}
