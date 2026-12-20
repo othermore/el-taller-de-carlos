@@ -69,7 +69,7 @@
       "wall_plug_diameter_mm": 8.0,
       "wall_plug_length_mm": 40.0,
       "wall_screw_spec": "5 x 60 mm / 5 x 70 mm",
-      "back_spacer_thickness_mm": 7.0,
+      "back_spacer_thickness_mm": 10.0,
       "screw_cap_diameter_mm": 14.0,
       "corner_exclusion_zone_mm": 52.0
     },
@@ -151,7 +151,7 @@
       "mounts_over_top_wall_screws": true,
       "top_wall_screws_note": "Opción recomendada (pegada arriba en y=14 mm): presentar la rejilla real como plantilla (sus 2 colisos exteriores están separados entre 35 y 36 cm, a ~1,85–2,35 cm de cada canto lateral, más abiertos que los 3 cm estándar). Los 2 propios tirafondos largos de pared (Bolsa A, tacos Fischer 8x40) atraviesan esos 2 colisos exteriores sujetando rejilla + tablero directos a la pared, y se añaden 2 tornillos pasantes M5/M6 (Bolsa C) en los 2 colisos centrales. Alternativa: montarla a otra altura usando los 4 pasantes M5/M6 (Bolsa C).",
       "side_margin_mm": 3.5,
-      "through_bolt_spec": "4x M5 x 25 mm (o M6) + arandela ala ancha + tuerca",
+      "through_bolt_spec": "4x M5 x 25 mm + arandela ala ancha + tuerca M5",
       "through_bolt_drill_mm": 5.5,
       "pilot_drill_mm": 2.5,
       "mounting_holes_rel_mm": [
@@ -169,7 +169,7 @@
       "depth_mm": 55.0,
       "holes_count": 25,
       "mounting_holes_rel_x_mm": [18.0, 175.0, 332.0],
-      "short_screw_spec": "3,5 x 15 mm o 4 x 16 mm (Bolsa D - NO usar tornillos largos originales)",
+      "short_screw_spec": "4 x 16 mm (Bolsa D - NO usar tornillos largos originales)",
       "handles_clearance_above_mm": 98.0,
       "shafts_clearance_below_mm": 148.0
     },
@@ -579,9 +579,9 @@
     {
       "code": "BOLSA B",
       "title": "Separadores Traseros y de Junta",
-      "subtitle": "Holgura trasera (6–8 mm) y separación exacta de 10 mm entre paneles",
+      "subtitle": "Cámara trasera de 10 mm (1 cm) y separación exacta de 10 mm entre paneles",
       "items": [
-        "16x Separadores traseros (tuercas M8/M10 o arandelas gruesas de 6–8 mm)",
+        "16x Tuercas espaciadoras traseras de 10 mm (1 cm) de alto",
         "Separadores de junta de 10 mm (1 cm) para alinear los 4 tableros sin medir"
       ],
       "usage_step": "Paso 3 (Detrás de cada esquina y entre paneles)"
@@ -591,9 +591,9 @@
       "title": "Fijación Soporte de Taladros",
       "subtitle": "Anclaje pasante reforzado para el soporte metálico Yeabett de 39 cm",
       "items": [
-        "4x Tornillos métricos pasantes M5 x 25 mm (o M6) — se usan 2 en los colisos centrales si los 2 exteriores van con los tirafondos a pared, o los 4 si se monta a otra altura",
-        "4x Arandelas de ala ancha (reparto de carga por detrás del tablero)",
-        "4x Tuercas métricas M5 (o M6)"
+        "4x Tornillos métricos pasantes M5 x 25 mm — se usan 2 en los colisos centrales si los 2 exteriores van con los tirafondos a pared, o los 4 si se monta a otra altura",
+        "4x Arandelas de ala ancha M5 (reparto de carga por detrás del tablero)",
+        "4x Tuercas métricas M5"
       ],
       "usage_step": "Paso 1 y Paso 2 (Rejilla de taladros)"
     },
@@ -602,7 +602,7 @@
       "title": "Tornillería Corta e Imanes",
       "subtitle": "Fijación sobre melamina de 16 mm SIN atravesar el tablero",
       "items": [
-        "Tirafondos cortos 3,5 x 15 mm / 4 x 16 mm (para 3 barras magnéticas, portadestornilladores, imanes y ganchos)",
+        "34x Tirafondos cortos 4 x 16 mm (para 3 barras magnéticas, portadestornilladores, imanes y ganchos)",
         "12x Imanes redondos de neodimio avellanados (topes anti-balanceo para herramientas colgadas y puntos magnéticos atornillables para llaves, puntas o tornillos)"
       ],
       "warning": "USAR EXCLUSIVAMENTE ESTOS TIRAFONDOS CORTOS. Descartar los tornillos largos incluidos en las cajas originales de los soportes.",
@@ -613,10 +613,10 @@
       "title": "Ganchos y Adhesivos",
       "subtitle": "Fijación de la caja MoKo, colgado de herramientas y refuerzo",
       "items": [
-        "Cinta de doble cara extrafuerte (para fijar la caja organizadora MoKo a la melamina)",
-        "Surtido de alcayatas / ganchos roscados de rosca corta (~12–16 mm)",
-        "2–4x Ganchos metálicos atornillables en «U» o «L» (sierra, pistola de silicona, herramientas pesadas)",
-        "1x Tubo pequeño de adhesivo de montaje polímero (refuerzo opcional)"
+        "Cinta de doble cara extrafuerte (para fijar la caja organizadora MoKo) + 1x Tubo adhesivo polímero (refuerzo)",
+        "14x Alcayatas (escarpias): 10 uds. de 3,5 x 40 mm + 4 uds. largas de 4,5 x 60 mm",
+        "10x Ganchos (hembrillas abiertas): 6 uds. de 4 x 30 mm + 4 uds. de 5 x 40 mm",
+        "3x Ganchos de aluminio (adhesivos + orificio para tirafondo 4 x 16 mm de Bolsa D, hasta 1 kg)"
       ],
       "usage_step": "Paso 2 y Paso 4"
     },
@@ -640,7 +640,7 @@
     "Nivel de burbuja (imprescindible para el primer panel)",
     "Flexómetro (cinta métrica) y lápiz",
     "Destornillador / puntas PZ2 y PH2",
-    "Llave fija o vaso para tuercas M5 / M6 (8 mm o 10 mm)",
+    "Llave fija o vaso para tuercas M5 (8 mm)",
     "Cinta de carrocero y un retal de madera o cartón grueso (para taladrar la melamina sin astillar)"
   ]
 }

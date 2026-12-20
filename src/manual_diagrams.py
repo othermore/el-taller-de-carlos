@@ -308,6 +308,7 @@ def generate_fig_03_bench_sections(cfg: dict[str, Any], figures_dir: Path) -> Pa
     """Generate `fig_03_montaje_mesa_secciones.pdf` (16 mm screw safety, M5/M6, MoKo)."""
     moko = cfg["parameterized_accessories"]["moko_magnetic_box"]
     thick = float(cfg["panels"]["thickness_mm"])
+    spacer = float(cfg["panels"]["wall_holes"]["back_spacer_thickness_mm"])
     moko_w = float(moko["width_mm"])
     moko_h = float(moko["height_mm"])
     moko_top_h = float(moko["topper_protrusion_above_mm"])
@@ -337,7 +338,7 @@ def generate_fig_03_bench_sections(cfg: dict[str, Any], figures_dir: Path) -> Pa
         '  <rect x="96" y="96" width="22" height="58" rx="2" fill="#16181A" stroke="#6B7280" stroke-width="1.0"/>',
         # Short screw 15 mm (x=96..158 -> stays inside 166!)
         '  <polygon points="90,118 96,121 155,121 160,125 155,129 96,129 90,132" fill="#E5E7EB" stroke="#111827" stroke-width="1.0"/>',
-        '  <text x="176" y="114" font-family="Helvetica Neue" font-weight="bold" font-size="9.5" fill="#166534">3,5×15 / 4×16 mm</text>',
+        '  <text x="176" y="114" font-family="Helvetica Neue" font-weight="bold" font-size="9.5" fill="#166534">Tirafondo 4 × 16 mm</text>',
         '  <text x="176" y="128" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">Se queda dentro</text>',
         '  <text x="176" y="140" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">de los 16 mm sin</text>',
         '  <text x="176" y="152" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">asomar por detrás.</text>',
@@ -386,13 +387,13 @@ def generate_fig_03_bench_sections(cfg: dict[str, Any], figures_dir: Path) -> Pa
         '  <text x="374" y="126" font-family="Helvetica Neue" font-size="8.4" fill="#4B5563" text-anchor="middle">+ rejilla 19 cm</text>',
         '  <text x="536" y="124" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#92400E" text-anchor="middle">Arandela</text>',
         '  <text x="536" y="135" font-family="Helvetica Neue" font-size="8.4" fill="#92400E" text-anchor="middle">ala ancha</text>',
-        '  <text x="536" y="152" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#1F2937" text-anchor="middle">+ Tuerca M5/M6</text>',
+        '  <text x="536" y="152" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#1F2937" text-anchor="middle">+ Tuerca M5</text>',
         # Bottom explanation card
         '  <rect x="330" y="242" width="248" height="82" rx="5" fill="#FFFBEB" stroke="#F4B41A" stroke-width="1.2"/>',
         '  <text x="340" y="260" font-family="Helvetica Neue" font-weight="bold" font-size="9.2" fill="#92400E">POR QUÉ USAMOS SEPARADORES TRASEROS:</text>',
         '  <text x="340" y="276" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">La arandela ancha reparte la carga por detrás</text>',
         '  <text x="340" y="289" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">y la tuerca sobresale ~5 mm. Los separadores</text>',
-        '  <text x="340" y="302" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">de 6–8 mm (Bolsa B) en el Paso 3 dejan esa</text>',
+        f'  <text x="340" y="302" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">de {spacer:.0f} mm (Bolsa B) en el Paso 3 dejan esa</text>',
         '  <text x="340" y="315" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">cámara libre para que no roce la pared.</text>',
         # ---- SECTION C: Stepped MoKo Box (45 + 75 mm) + Double-Sided Tape + 3 Vinyl Zones (x=604..892) ----
         '  <rect x="604" y="8" width="288" height="329" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>',
@@ -461,7 +462,7 @@ def generate_fig_04_wall_hanging(cfg: dict[str, Any], figures_dir: Path) -> Path
         '  <rect x="8" y="8" width="508" height="309" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>',
         '  <rect x="8" y="8" width="508" height="30" rx="6" fill="#2B2E31"/>',
         '  <rect x="8" y="28" width="508" height="10" fill="#2B2E31"/>',
-        '  <text x="262" y="28" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="15.5" letter-spacing="0.8" fill="#F4F4F0" text-anchor="middle">1. ANCLAJE A PARED CON SEPARADOR TRASERO (6–8 mm)</text>',
+        f'  <text x="262" y="28" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="15.5" letter-spacing="0.8" fill="#F4F4F0" text-anchor="middle">1. ANCLAJE A PARED CON TUERCA ESPACIADORA ({spacer:.0f} mm)</text>',
         # Concrete/brick wall block on left (x=28..198)
         '  <rect x="28" y="66" width="170" height="202" fill="#E5E7EB" stroke="#4B5563" stroke-width="1.5"/>',
     ]
@@ -504,7 +505,7 @@ def generate_fig_04_wall_hanging(cfg: dict[str, Any], figures_dir: Path) -> Path
             '  <text x="150" y="245" font-family="Helvetica Neue" font-weight="bold" font-size="8.2" fill="#15803D" text-anchor="end">¡NO toca la pared!</text>',
             '  <line x1="154" y1="232" x2="210" y2="232" stroke="#15803D" stroke-width="1.0" stroke-dasharray="3 2"/>',
             # Dimension arrows
-            _arrow_h(198, 232, 286, f"{spacer:.0f} mm", "#B45309", 9.5),
+            _arrow_h(198, 232, 286, f"{spacer:.0f} mm", "#B45309", 8.0),
             _arrow_h(232, 294, 286, f"{thick:.0f} mm", "#111827", 9.5),
             # Right side legend inside Left card (x=334..506)
             '  <rect x="334" y="68" width="170" height="226" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>',
@@ -513,8 +514,8 @@ def generate_fig_04_wall_hanging(cfg: dict[str, Any], figures_dir: Path) -> Path
             '  <text x="358" y="111" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#1F2937">Taco 8×40 (Bolsa A)</text>',
             '  <text x="358" y="122" font-family="Helvetica Neue" font-size="8.2" fill="#6B7280">Multimaterial para muro.</text>',
             f'  <circle cx="349" cy="142" r="4" fill="{amarillo}"/>',
-            '  <text x="358" y="145" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#92400E">Separador 6–8 mm (Bolsa B)</text>',
-            '  <text x="358" y="156" font-family="Helvetica Neue" font-size="8.2" fill="#6B7280">16 tuercas/arandelas detrás</text>',
+            f'  <text x="358" y="145" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#92400E">Tuerca {spacer:.0f} mm (Bolsa B)</text>',
+            '  <text x="358" y="156" font-family="Helvetica Neue" font-size="8.2" fill="#6B7280">16 espaciadores detrás</text>',
             '  <text x="358" y="166" font-family="Helvetica Neue" font-size="8.2" fill="#6B7280">de las 16 esquinas.</text>',
             '  <circle cx="349" cy="186" r="4" fill="#9CA3AF"/>',
             '  <text x="358" y="189" font-family="Helvetica Neue" font-weight="bold" font-size="8.8" fill="#1F2937">Tirafondo 5×60/70 (Bolsa A)</text>',

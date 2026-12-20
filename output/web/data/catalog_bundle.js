@@ -32,7 +32,7 @@ window.TALLER_CATALOG = {
       "wall_plug_diameter_mm": 8.0,
       "wall_plug_length_mm": 40.0,
       "wall_screw_spec": "5 x 60 mm / 5 x 70 mm",
-      "back_spacer_thickness_mm": 7.0,
+      "back_spacer_thickness_mm": 10.0,
       "screw_cap_diameter_mm": 14.0,
       "corner_exclusion_zone_mm": 52.0
     },

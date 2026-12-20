@@ -455,7 +455,7 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
   \begin{{tcolorbox}}[colback=GrisFondo, colframe=AmarilloMaiz, boxrule=0.6pt, toprule=2.5pt, arc=2pt, left=5.5pt, right=5.5pt, top=5pt, bottom=5pt, height=2.25cm]
     {{\dinfont\fontsize{{9}}{{9.5}}\selectfont\color{{GrisMedio}}SUPERFICIE TOTAL}}\\[2pt]
     {{\dinfont\fontsize{{15.5}}{{16.5}}\selectfont\color{{GrisGu}}{tot_w_cm} $\times$ {ph_cm} CM}}\\[2pt]
-    {{\scriptsize 3 juntas exactas de {gap_mm} mm\\Separación pared 6--8 mm}}
+    {{\scriptsize 3 juntas exactas de {gap_mm} mm\\Separación pared {spacer_mm} mm}}
   \end{{tcolorbox}} &
   \begin{{tcolorbox}}[colback=GrisFondo, colframe=RojoTaller, boxrule=0.6pt, toprule=2.5pt, arc=2pt, left=5.5pt, right=5.5pt, top=5pt, bottom=5pt, height=2.25cm]
     {{\dinfont\fontsize{{9}}{{9.5}}\selectfont\color{{GrisMedio}}DISTRIBUCIÓN}}\\[2pt]
@@ -483,7 +483,7 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
   \strut PÁG. 3 & \strut Plano General 1:1 & \strut Vista completa del sistema ({tot_w_cm} $\times$ {ph_cm} cm) y QR a {web_domain}. \\
   \strut PÁG. 4 & \strut Paso 1 · Taladrado & \strut Diseño en {web_domain}, 16 esquinas ({inset_cm} cm), rejilla ({y_outer_range}) y corte limpio. \\
   \strut PÁG. 5 & \strut Paso 2 · Soportes en Mesa & \strut Rejilla, barras {magbar_w_cm} cm (imán {magbar_act_cm} cm), PARFCO (espesor {thick_mm} mm) y caja MoKo. \\
-  \strut PÁG. 6 & \strut Paso 3 · Colgado en Pared & \strut Tacos Fischer {wall_d}$\times${wall_l}, separadores traseros (6--8 mm) y juntas de {gap_mm} mm. \\
+  \strut PÁG. 6 & \strut Paso 3 · Colgado en Pared & \strut Tacos Fischer {wall_d}$\times${wall_l}, tuercas espaciadoras ({spacer_mm} mm) y juntas de {gap_mm} mm. \\
   \strut PÁG. 7 & \strut Paso 4 · Vinilos y Trucos & \strut Aplicación con Transfer Tape, ganchos, imanes de neodimio y trucos de colgado. \\
 \end{{tabularx}}}}
 
@@ -618,8 +618,8 @@ A continuación se muestra un alzado completo a escala de los 4 paneles montados
 {{\small
 \begin{{enumerate}}
   \item \textbf{{Margen lateral ({y_margin} mm/lado):}} La rejilla mide {yw_cm} cm y el tablero {pw_cm} cm. Céntrala cuidadosamente y \textbf{{marca siempre con lápiz a través de sus 4 colisos reales}} (2 exteriores separados \textbf{{{y_outer_range}}} + 2 centrales).
-  \item \textbf{{Opción A (Enrasada arriba en $y = {y_top_mm}$ mm):}} Haz guía fina (\textbf{{Ø 2,5--3 mm}}) y pasante (\textbf{{Ø 5,5--6 mm}}) en los 4 colisos. En el Paso 3, los \textbf{{2 tirafondos largos de pared (Bolsa A)}} atravesarán los 2 colisos exteriores sujetando rejilla + tablero directos al muro, reforzados con \textbf{{2 pasantes centrales M5/M6 (Bolsa C)}}.
-  \item \textbf{{Opción B (A cualquier otra altura):}} Haz los 4 taladros pasantes de \textbf{{Ø 5,5--6 mm}} y fija los 4 colisos con los 4 pasantes M5/M6 + arandela ancha + tuerca de la \textbf{{Bolsa C}}.
+  \item \textbf{{Opción A (Enrasada arriba en $y = {y_top_mm}$ mm):}} Haz guía fina (\textbf{{Ø 2,5--3 mm}}) y pasante (\textbf{{Ø 5,5 mm}}) en los 4 colisos. En el Paso 3, los \textbf{{2 tirafondos largos de pared (Bolsa A)}} atravesarán los 2 colisos exteriores sujetando rejilla + tablero directos al muro, reforzados con \textbf{{2 pasantes centrales M5$\times$25 (Bolsa C)}}.
+  \item \textbf{{Opción B (A cualquier otra altura):}} Haz los 4 taladros pasantes de \textbf{{Ø 5,5 mm}} y fija los 4 colisos con los 4 pasantes \textbf{{M5$\times$25}} + arandela ancha + tuerca M5 de la \textbf{{Bolsa C}}.
 \end{{enumerate}}}}
 
 \vspace{{1.5mm}}
@@ -645,21 +645,21 @@ A continuación se muestra un alzado completo a escala de los 4 paneles montados
 \vspace{{0.8mm}}
 \begin{{alertaRoja}}[¡STOP! PELIGRO ESPESOR {thick_mm} MM — USA EXCLUSIVAMENTE LOS TORNILLOS DE LA BOLSA D]
   {{\small Los tableros tienen \textbf{{{thick_mm} mm de espesor}}. Los tornillos incluidos en las cajas originales de las barras magnéticas y del portadestornilladores PARFCO son \textbf{{DEMASIADO LARGOS}}: si los atornillas, \textbf{{atravesarán la madera por detrás}}, astillarán el tablero y rayarán la pared.
-  \textbf{{Descártalos inmediatamente}} y usa \textbf{{EXCLUSIVAMENTE los tirafondos cortos de 3,5$\times$15 mm / 4$\times$16 mm de la BOLSA D}}.}}
+  \textbf{{Descártalos inmediatamente}} y usa \textbf{{EXCLUSIVAMENTE los 34 tirafondos cortos de 4$\times$16 mm de la BOLSA D}}.}}
 \end{{alertaRoja}}
 
 \SubHead{{2.1 REJILLA DE 4 TALADROS YEABETT (BOLSA C)}}
 {{\small
 \begin{{itemize}}
-  \item \textbf{{Opción A (enrasada arriba):}} Pre-monta los \textbf{{2 tornillos pasantes M5$\times$25 (o M6)}} en los \textbf{{2 colisos centrales}} con \textbf{{arandela de ala ancha + tuerca trasera (Bolsa C)}}. Deja sin tornillo los 2 colisos exteriores ({y_outer_range}) para pasar los tirafondos de pared en el Paso 3.
-  \item \textbf{{Opción B (altura independiente):}} Fija los \textbf{{4 colisos}} con los 4 pasantes M5/M6 + arandela ancha + tuerca (\textbf{{Bolsa C}}). Aprieta firme con llave fija o vaso sin aplastar la melamina.
+  \item \textbf{{Opción A (enrasada arriba):}} Pre-monta \textbf{{2 tornillos pasantes M5$\times$25 mm}} en los \textbf{{2 colisos centrales}} con \textbf{{arandela de ala ancha + tuerca M5 trasera (Bolsa C)}}. Deja sin tornillo los 2 colisos exteriores ({y_outer_range}) para pasar los tirafondos de pared en el Paso 3.
+  \item \textbf{{Opción B (altura independiente):}} Fija los \textbf{{4 colisos}} con los 4 pasantes \textbf{{M5$\times$25 mm}} + arandela ancha + tuerca M5 (\textbf{{Bolsa C}}). Aprieta firme con llave de 8 mm sin aplastar la melamina.
 \end{{itemize}}}}
 
 \SubHead{{2.2 BARRAS MAGNÉTICAS ({magbar_w_cm} $\times$ {magbar_h_cm} CM) Y PARFCO ({parfco_w_cm} CM)}}
 {{\small
 \begin{{itemize}}
   \item \textbf{{Zona magnética útil ({magbar_act_cm} cm):}} Cada barra mide {magbar_w_cm} cm en total y el imán activo ocupa los \textbf{{{magbar_act_cm} cm centrales}} (las orejetas laterales de {magbar_ear_cm} cm alojan los agujeros de fijación y no imantan). Centra las herramientas dentro de esa franja.
-  \item \textbf{{Orden de montaje:}} Si vas a colocar la silueta de las 5 llaves fijas en una barra magnética, \textbf{{pega el vinilo primero}} sobre la madera antes de atornillar la barra encima con los tirafondos cortos de la \textbf{{BOLSA D}} (guía previa Ø 2 mm, máx. 10 mm fondo).
+  \item \textbf{{Fijación extrafuerte con tirafondos 4$\times$16 mm (Bolsa D):}} Si vas a colocar la silueta de las 5 llaves fijas bajo una barra, \textbf{{pega el vinilo primero}}. Marca solo un picotazo guía superficial, opcionalmente añade \textbf{{dos gotas de adhesivo polímero (Bolsa E)}} tras las orejetas de cada barra para absorber tirones secos, y atornilla con los \textbf{{4$\times$16 mm (Bolsa D)}} dando el \textbf{{último apriete a mano}} (para no pasar de rosca el aglomerado).
 \end{{itemize}}}}
 
 \SubHead{{2.3 CAJA ORGANIZADORA MoKo ({moko_w_mm} $\times$ {moko_h_mm} MM) E IMANES ATORNILLABLES}}
@@ -689,7 +689,7 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
 \begin{{enumerate}}[leftmargin=16pt, itemsep=3.0pt, topsep=1.5pt, partopsep=0pt]
   \item \textbf{{Nivela y presenta el primer tablero:}} Empieza por un extremo (o por el panel de cabecera). Coloca el \textbf{{nivel de burbuja}} sobre el canto superior, ajústalo hasta clavar la burbuja y marca en la pared los 4 puntos a través de los agujeros de las esquinas.
   \item \textbf{{Taladra la pared e inserta los tacos (Bolsa A):}} Retira el tablero, taladra la pared con \textbf{{broca de pared/hormigón Ø {wall_d} mm}} (aquí sí puedes usar percutor si es ladrillo u hormigón) e introduce al ras los \textbf{{tacos multimaterial Fischer DuoPower {wall_d}$\times${wall_l} mm (Bolsa A)}}.
-  \item \textbf{{Coloca los 16 separadores traseros de 6--8 mm (Bolsa B):}} Antes de apretar los tirafondos largos \textbf{{5$\times$60 / 5$\times$70 mm (Bolsa A)}}, intercala un \textbf{{separador trasero de {spacer_mm} mm (Bolsa B)}} entre la espalda del tablero y la pared en cada una de las 16 esquinas. Esta cámara de aire deja espacio para las \textbf{{tuercas traseras M5/M6}} de la rejilla de taladros sin rozar el muro y mantiene los 4 tableros en el mismo plano.
+  \item \textbf{{Coloca las 16 tuercas espaciadoras traseras de {spacer_mm} mm (1 cm, Bolsa B):}} Antes de apretar los tirafondos largos \textbf{{5$\times$60 / 5$\times$70 mm (Bolsa A)}}, intercala una \textbf{{tuerca espaciadora de {spacer_mm} mm (Bolsa B)}} entre la espalda del tablero y la pared en cada una de las 16 esquinas. Esta cámara trasera de 1 cm deja holgura de sobra para las \textbf{{tuercas traseras M5}} de la rejilla de taladros sin rozar el muro y mantiene los 4 tableros en el mismo plano.
   \item \textbf{{Clava las juntas de {gap_mm} mm (1 cm) sin medir (Bolsa B):}} Para colgar el segundo, tercer y cuarto panel, apoya dos \textbf{{separadores de junta de {gap_mm} mm (Bolsa B)}} contra el canto del panel ya colgado, acerca el siguiente tablero hasta hacer tope, enrasa el borde superior con el nivel de burbuja y marca los 4 taladros en la pared.
   \item \textbf{{Panel de taladros y tapatornillos finales (Bolsa A):}} Si montaste la rejilla arriba del todo (\textit{{Opción A}}), haz pasar los \textbf{{2 tirafondos superiores de pared (Bolsa A)}} a través de los 2 colisos exteriores ({y_outer_range}) de la rejilla + tablero + separador trasero directo a los tacos Fischer {wall_d}$\times${wall_l}. Por último, encaja a presión los \textbf{{16 tapatornillos gris antracita (Bolsa A)}} para ocultar todas las cabezas.
 \end{{enumerate}}
@@ -730,7 +730,11 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
 \end{{enumerate}}}}
 
 \SubHead{{4.3 COLGADO DE LAS 4 ESPÁTULAS, ALCAYATAS Y GANCHOS (BOLSA E)}}
-{{\small Marca cada punto de colgado, haz guía fina (\textbf{{Ø 2 mm}}, máx. 10 mm fondo) y enrosca las \textbf{{alcayatas cortas (12--16 mm, Bolsa E)}} sin atravesar los {thick_mm} mm (o ganchos en «U»/«L» con tornillos cortos de la \textbf{{Bolsa D}} para piezas pesadas). \textbf{{Para el juego de 4 espátulas (8 a 15 $\times$ 18 cm):}} una vez pegados tus vinilos, pega su silueta amarilla, enrosca \textbf{{una sola alcayata corta}} centrada en el agujero del mango y \textbf{{cuélgalas las 4 juntas apiladas de mayor a menor}} (15 cm detrás hasta 8 cm delante).}}
+{{\small En la \textbf{{Bolsa E}} tienes \textbf{{14 alcayatas}} (\textbf{{10 de 3,5$\times$40 mm}} y \textbf{{4 largas de 4,5$\times$60 mm}}), \textbf{{10 hembrillas abiertas}} (\textbf{{6 de 4$\times$30 mm}} y \textbf{{4 de 5$\times$40 mm}}) y \textbf{{3 ganchos de aluminio}} (hasta 1 kg):
+\begin{{itemize}}
+  \item \textbf{{Alcayatas y hembrillas:}} Haz guía previa (\textbf{{Ø 2--2,5 mm}}, máx. 12 mm de fondo, \textbf{{sin atravesar}}) y enróscalas a mano controlando que penetren solo \textbf{{13--15 mm}} en el tablero (especialmente en las de 4,5$\times$60 mm y 5$\times$40 mm, para no asomar por detrás).
+  \item \textbf{{3 ganchos de aluminio y juego de 4 espátulas:}} Pega los ganchos de aluminio y asegúralos con un \textbf{{tirafondo 4$\times$16 mm (Bolsa D)}}. Para colgar las \textbf{{4 espátulas (8 a 15 $\times$ 18 cm)}} tras pegar tus vinilos, coloca su silueta amarilla y cuélgalas \textbf{{las 4 juntas de mayor a menor}} en una alcayata de 4,5$\times$60 mm (o hembrilla) centrada en el agujero del mango.
+\end{{itemize}}}}
 
 \vspace{{2.5mm}}
 \begin{{trucoTaller}}[TRUCOS DE TALLER Y TOPES MAGNÉTICOS (BOLSA D)]
@@ -916,7 +920,7 @@ def build_brother_stickers_latex(cfg: dict[str, Any]) -> str:
     \begin{{minipage}}{{63mm}}
       \fontsize{{7.5}}{{9.0}}\selectfont
       \textbf{{CONSEJO DE PEGADO (PASO 4):}}\\
-      Limpia con alcohol, frota fuerte con tarjeta de plástico y retira el Transfer Tape doblado a 180°.\\
+      Limpia con alcohol, frota fuerte con la espátula amarilla del kit y retira el Transfer Tape doblado a 180°.\\
       Prueba tu diseño 1:1 en \textbf{{{web_domain}}}.
     \end{{minipage}}
   }};

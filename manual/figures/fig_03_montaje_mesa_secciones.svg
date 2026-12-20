@@ -13,7 +13,7 @@
   <rect x="161" y="86" width="5" height="78" fill="#2B2E31"/>
   <rect x="96" y="96" width="22" height="58" rx="2" fill="#16181A" stroke="#6B7280" stroke-width="1.0"/>
   <polygon points="90,118 96,121 155,121 160,125 155,129 96,129 90,132" fill="#E5E7EB" stroke="#111827" stroke-width="1.0"/>
-  <text x="176" y="114" font-family="Helvetica Neue" font-weight="bold" font-size="9.5" fill="#166534">3,5×15 / 4×16 mm</text>
+  <text x="176" y="114" font-family="Helvetica Neue" font-weight="bold" font-size="9.5" fill="#166534">Tirafondo 4 × 16 mm</text>
   <text x="176" y="128" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">Se queda dentro</text>
   <text x="176" y="140" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">de los 16 mm sin</text>
   <text x="176" y="152" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">asomar por detrás.</text>
@@ -63,12 +63,12 @@
   <text x="374" y="126" font-family="Helvetica Neue" font-size="8.4" fill="#4B5563" text-anchor="middle">+ rejilla 19 cm</text>
   <text x="536" y="124" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#92400E" text-anchor="middle">Arandela</text>
   <text x="536" y="135" font-family="Helvetica Neue" font-size="8.4" fill="#92400E" text-anchor="middle">ala ancha</text>
-  <text x="536" y="152" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#1F2937" text-anchor="middle">+ Tuerca M5/M6</text>
+  <text x="536" y="152" font-family="Helvetica Neue" font-weight="bold" font-size="9.0" fill="#1F2937" text-anchor="middle">+ Tuerca M5</text>
   <rect x="330" y="242" width="248" height="82" rx="5" fill="#FFFBEB" stroke="#F4B41A" stroke-width="1.2"/>
   <text x="340" y="260" font-family="Helvetica Neue" font-weight="bold" font-size="9.2" fill="#92400E">POR QUÉ USAMOS SEPARADORES TRASEROS:</text>
   <text x="340" y="276" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">La arandela ancha reparte la carga por detrás</text>
   <text x="340" y="289" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">y la tuerca sobresale ~5 mm. Los separadores</text>
-  <text x="340" y="302" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">de 6–8 mm (Bolsa B) en el Paso 3 dejan esa</text>
+  <text x="340" y="302" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">de 10 mm (Bolsa B) en el Paso 3 dejan esa</text>
   <text x="340" y="315" font-family="Helvetica Neue" font-size="8.8" fill="#1F2937">cámara libre para que no roce la pared.</text>
   <rect x="604" y="8" width="288" height="329" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
   <rect x="604" y="8" width="288" height="30" rx="6" fill="#2B2E31"/>
