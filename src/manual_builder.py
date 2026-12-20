@@ -733,7 +733,7 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
 {{\small En la \textbf{{Bolsa F}} tienes \textbf{{14 alcayatas}} (\textbf{{10 de 3,5$\times$40 mm}} y \textbf{{4 largas de 4,5$\times$60 mm}}), \textbf{{10 hembrillas abiertas}} (\textbf{{6 de 4$\times$30 mm}} y \textbf{{4 de 5$\times$40 mm}}) y \textbf{{3 ganchos de aluminio}} (hasta 1 kg):
 \begin{{itemize}}
   \item \textbf{{Alcayatas y hembrillas:}} Haz guía previa (\textbf{{Ø 2--2,5 mm}}, máx. 12 mm de fondo, \textbf{{sin atravesar}}) y enróscalas a mano controlando que penetren solo \textbf{{13--15 mm}} en el tablero (especialmente en las de 4,5$\times$60 mm y 5$\times$40 mm, para no asomar por detrás).
-  \item \textbf{{3 ganchos de aluminio y juego de 4 espátulas:}} Pega los ganchos de aluminio y asegúralos con un \textbf{{tirafondo 4$\times$16 mm (Bolsa D)}}. Para colgar las \textbf{{4 espátulas (8 a 15 $\times$ 18 cm)}} tras pegar tus vinilos, coloca su silueta amarilla y cuélgalas \textbf{{las 4 juntas de mayor a menor}} en una alcayata de 4,5$\times$60 mm (o hembrilla) centrada en el agujero del mango.
+  \item \textbf{{3 ganchos de aluminio y juego de 4 espátulas:}} Pega los ganchos de aluminio y asegúralos con sus \textbf{{3 tirafondos finos de 3$\times$15 mm (incluidos en la propia Bolsa F)}}. Para colgar las \textbf{{4 espátulas (8 a 15 $\times$ 18 cm)}} tras pegar tus vinilos, coloca su silueta amarilla y cuélgalas \textbf{{las 4 juntas de mayor a menor}} en una alcayata de 4,5$\times$60 mm (o hembrilla) centrada en el agujero del mango.
 \end{{itemize}}}}
 
 \vspace{{2.5mm}}
