@@ -14,7 +14,8 @@
   }
 
   const SVG_NS = "http://www.w3.org/2000/svg";
-  const STORAGE_KEY = "taller_carlos_design_v1";
+  const STORAGE_KEY = "taller_carlos_state_v2";
+  const LEGACY_STORAGE_KEY = "taller_carlos_design_v1";
   const PANELS = CATALOG.panels;
   const PANEL_W = PANELS.width_mm;
   const PANEL_H = PANELS.height_mm;
@@ -50,9 +51,9 @@
 
   let ui = {
     selectedUid: null,
-    activeTab: "hardware",
+    activeTab: "tools",
     gridMm: 10,
-    snapMm: 5,
+    snapMm: 0,
     showClearance: true,
     xrayMode: false,
     zoom: 1.0,
@@ -60,7 +61,8 @@
     redoStack: [],
   };
 
-  let interaction = null; // active drag or rotate session
+  let interaction = null; // active canvas drag or rotate session
+  let catalogDrag = null; // active sidebar-to-canvas drag-and-drop session
 
   // DOM references
   const svgEl = document.getElementById("plannerSvg");
@@ -69,13 +71,15 @@
   const floatingBar = document.getElementById("floatingBar");
   const fbSplitBtn = document.getElementById("fbSplitBtn");
   const catalogList = document.getElementById("catalogList");
+  const catalogDragHint = document.getElementById("catalogDragHint");
+  const dragGhost = document.getElementById("dragGhost");
   const customForm = document.getElementById("customToolForm");
   const customSavedList = document.getElementById("customSavedList");
   const placedCounter = document.getElementById("placedCounter");
   const globalAlertsBadge = document.getElementById("globalAlertsBadge");
+  const saveStatusBadge = document.getElementById("saveStatusBadge");
   const headerPanelSelect = document.getElementById("headerPanelSelect");
   const gridSelect = document.getElementById("gridSelect");
-  const snapSelect = document.getElementById("snapSelect");
   const btnClearance = document.getElementById("btnClearance");
   const btnXray = document.getElementById("btnXray");
   const btnUndo = document.getElementById("btnUndo");
@@ -289,9 +293,28 @@
     btnRedo.disabled = ui.redoStack.length === 0;
   }
 
+  let saveBadgeTimer = null;
   function saveLocal() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const bundle = {
+        headerPanelId: state.headerPanelId,
+        items: state.items,
+        customDefs: state.customDefs,
+        uiPrefs: {
+          gridMm: ui.gridMm,
+          showClearance: ui.showClearance,
+          xrayMode: ui.xrayMode,
+          activeTab: ui.activeTab,
+        },
+        savedAt: Date.now(),
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bundle));
+      if (saveStatusBadge) {
+        saveStatusBadge.textContent = "✓ Guardado en navegador";
+        saveStatusBadge.classList.add("just-saved");
+        clearTimeout(saveBadgeTimer);
+        saveBadgeTimer = setTimeout(() => saveStatusBadge.classList.remove("just-saved"), 1100);
+      }
     } catch (_e) {
       // Ignore private-mode storage restrictions
     }
@@ -364,16 +387,46 @@
       const fromHash = decodeDesignHash(window.location.hash);
       if (fromHash && fromHash.items.length) {
         state = fromHash;
-        showToast("Diseño cargado desde el enlace compartido");
+        saveLocal();
+        try {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch (_e) {
+          // ignore on file://
+        }
+        showToast("Diseño cargado y guardado en tu navegador");
         return;
       }
     }
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.items)) {
-          state = parsed;
+          state = {
+            headerPanelId: parsed.headerPanelId || CATALOG.header_default_panel_id || "panel_2",
+            items: parsed.items,
+            customDefs: Array.isArray(parsed.customDefs) ? parsed.customDefs : [],
+          };
+          if (parsed.uiPrefs && typeof parsed.uiPrefs === "object") {
+            if (typeof parsed.uiPrefs.gridMm === "number") {
+              ui.gridMm = parsed.uiPrefs.gridMm;
+              gridSelect.value = String(ui.gridMm);
+            }
+            if (typeof parsed.uiPrefs.showClearance === "boolean") {
+              ui.showClearance = parsed.uiPrefs.showClearance;
+              btnClearance.classList.toggle("active", ui.showClearance);
+            }
+            if (typeof parsed.uiPrefs.xrayMode === "boolean") {
+              ui.xrayMode = parsed.uiPrefs.xrayMode;
+              btnXray.classList.toggle("active", ui.xrayMode);
+            }
+            if (["tools", "hardware", "custom"].includes(parsed.uiPrefs.activeTab)) {
+              ui.activeTab = parsed.uiPrefs.activeTab;
+              document.querySelectorAll(".tab").forEach((t) => {
+                t.classList.toggle("active", t.getAttribute("data-tab") === ui.activeTab);
+              });
+            }
+          }
           return;
         }
       }
@@ -381,6 +434,7 @@
       // ignore
     }
     state = cloneState(CATALOG.default_layout);
+    saveLocal();
   }
 
   // ---------- Header Board Relocation ----------
@@ -413,13 +467,13 @@
     return state.items.filter((it) => it.def_id === defId).length;
   }
 
-  function addItemToCanvas(kind, defId) {
+  function placeItemAtSvgCoords(kind, defId, svgX, svgY) {
     let def = null;
     if (kind === "vinyl") def = vinylMap.get(defId);
     else if (kind === "sublabel") def = sublabelMap.get(defId);
     else if (kind === "hardware") def = hardwareMap.get(defId);
     else if (kind === "custom") def = getCustomDef(defId);
-    if (!def) return;
+    if (!def) return false;
 
     if (kind === "hardware") {
       const maxQty = def.max_qty || 1;
@@ -430,20 +484,20 @@
           renderAll();
         }
         showToast("Ya están colocadas todas las unidades de este soporte");
-        return;
+        return false;
       }
     }
 
     pushUndo();
-    // Place in Panel 4 (free expansion zone) or Panel 2 center so it is immediately visible
-    const targetPanel = PANELS.definitions[3] || PANELS.definitions[0];
     const uid = `${kind[0]}_${defId}_${Date.now().toString(36).slice(-4)}`;
+    const clampedX = round1(Math.max(-20, Math.min(TOTAL_W + 20, svgX)));
+    const clampedY = round1(Math.max(-20, Math.min(PANEL_H + 20, svgY)));
     const newItem = {
       uid,
       def_id: defId,
       kind,
-      cx: round1(targetPanel.offset_x_mm + PANEL_W / 2),
-      cy: round1(PANEL_H / 2),
+      cx: clampedX,
+      cy: clampedY,
       angle: 0,
       flipX: false,
     };
@@ -451,6 +505,21 @@
     ui.selectedUid = uid;
     saveLocal();
     renderAll();
+    return true;
+  }
+
+  function deleteCustomDef(cid) {
+    const def = getCustomDef(cid);
+    if (!def) return;
+    pushUndo();
+    state.customDefs = state.customDefs.filter((c) => c.id !== cid);
+    state.items = state.items.filter((it) => !(it.kind === "custom" && it.def_id === cid));
+    if (ui.selectedUid && !state.items.some((it) => it.uid === ui.selectedUid)) {
+      ui.selectedUid = null;
+    }
+    saveLocal();
+    renderAll();
+    showToast(`Herramienta «${def.name}» eliminada`);
   }
 
   function removeSelected() {
@@ -811,14 +880,14 @@
 
     inspBadge.textContent =
       sel.kind === "hardware"
-        ? "Soporte Kit"
+        ? "Soporte"
         : sel.kind === "custom"
-        ? "Boceto Propio"
+        ? "Herramienta Propia"
         : isPre
-        ? "Preinstalado"
-        : def.include_in_initial_cut
-        ? "Sobre Inicial"
-        : "Vale Gratis";
+        ? "Cabecera Instalada"
+        : sel.kind === "sublabel"
+        ? "Etiqueta Suelta"
+        : "Herramienta";
     inspName.textContent = def.name;
     inspPanelInfo.textContent = `${panel.name} · ${fmtCm(def.width_mm)} × ${fmtCm(def.height_mm)} cm`;
 
@@ -869,6 +938,9 @@
   function renderCatalog() {
     const isCustomTab = ui.activeTab === "custom";
     catalogList.classList.toggle("hidden", isCustomTab);
+    if (catalogDragHint) {
+      catalogDragHint.classList.toggle("hidden", isCustomTab && state.customDefs.length === 0);
+    }
     customForm.classList.toggle("hidden", !isCustomTab);
 
     if (isCustomTab) {
@@ -879,39 +951,43 @@
     let entries = [];
     if (ui.activeTab === "hardware") {
       entries = CATALOG.hardware_items.map((hw) => ({ kind: "hardware", def: hw }));
-    } else if (ui.activeTab === "initial") {
+    } else {
+      // Unified "Herramientas" section: all vinyl silhouettes + any custom tools saved in browser
       entries = CATALOG.vinyl_items
-        .filter((v) => !v.preinstalled && v.include_in_initial_cut)
-        .map((v) => ({ kind: "vinyl", def: v }));
-    } else if (ui.activeTab === "vale") {
-      entries = CATALOG.vinyl_items
-        .filter((v) => !v.preinstalled && (!v.include_in_initial_cut || v.is_new))
-        .map((v) => ({ kind: "vinyl", def: v }));
+        .filter((v) => !v.preinstalled)
+        .map((v) => ({ kind: "vinyl", def: v }))
+        .concat(state.customDefs.map((cd) => ({ kind: "custom", def: cd })));
     }
 
     catalogList.innerHTML = entries
       .map(({ kind, def }) => {
         const cnt = countPlacedByDef(def.id);
         const maxQty = kind === "hardware" ? def.max_qty || 1 : null;
+        const isMaxed = maxQty !== null && cnt >= maxQty;
         const badges = [];
         if (kind === "hardware") {
           badges.push(`<span class="badge badge-hw">${cnt}/${maxQty} en panel</span>`);
         } else {
           if (def.is_new) badges.push('<span class="badge badge-new">¡NUEVA!</span>');
-          if (def.include_in_initial_cut) badges.push('<span class="badge badge-kit">Sobre Inicial</span>');
-          else badges.push('<span class="badge badge-vale">Vale Gratis</span>');
+          if (kind === "custom") badges.push('<span class="badge badge-vale">Propia</span>');
           if (cnt > 0) badges.push(`<span class="badge badge-placed">En panel (${cnt})</span>`);
         }
 
-        const thumbSvg = `<svg viewBox="0 0 ${def.width_mm} ${def.height_mm}" xmlns="http://www.w3.org/2000/svg">${def.svg_inner}</svg>`;
+        const innerMarkup = kind === "custom" ? buildCustomSvgInner(def) : def.svg_inner;
+        const thumbSvg = `<svg viewBox="0 0 ${def.width_mm} ${def.height_mm}" xmlns="http://www.w3.org/2000/svg">${innerMarkup}</svg>`;
+        const tipText = isMaxed
+          ? "Ya está colocado en el panel (muévelo directamente allí)"
+          : "Arrastra al panel para colocar";
         return (
-          `<div class="cat-card ${cnt > 0 ? "is-placed" : ""}" data-add-kind="${kind}" data-add-id="${escapeXml(def.id)}">` +
+          `<div class="cat-card ${cnt > 0 ? "is-placed" : ""} ${isMaxed ? "is-maxed" : ""}" data-drag-kind="${kind}" data-drag-id="${escapeXml(def.id)}" title="${tipText}">` +
           `<div class="cat-thumb">${thumbSvg}</div>` +
           `<div class="cat-info">` +
           `<div class="cat-name" title="${escapeXml(def.name)}">${escapeXml(def.name)}</div>` +
           `<div class="cat-dims">${fmtCm(def.width_mm)} × ${fmtCm(def.height_mm)} cm</div>` +
           `<div class="cat-badges">${badges.join("")}</div>` +
-          `</div></div>`
+          `</div>` +
+          `<div class="cat-grip" aria-hidden="true">⠿</div>` +
+          `</div>`
         );
       })
       .join("");
@@ -923,16 +999,22 @@
       return;
     }
     customSavedList.innerHTML =
-      `<div class="insp-section-title" style="margin-top:6px;">Tus bocetos creados</div>` +
+      `<div class="insp-section-title" style="margin-top:6px;">Tus herramientas guardadas (arrastra al panel)</div>` +
       state.customDefs
-        .map(
-          (cd) =>
-            `<div class="cat-card" data-add-kind="custom" data-add-id="${escapeXml(cd.id)}">` +
+        .map((cd) => {
+          const cnt = countPlacedByDef(cd.id);
+          return (
+            `<div class="cat-card ${cnt > 0 ? "is-placed" : ""}" data-drag-kind="custom" data-drag-id="${escapeXml(cd.id)}" title="Arrastra al panel para colocar">` +
             `<div class="cat-thumb"><svg viewBox="0 0 ${cd.width_mm} ${cd.height_mm}">${buildCustomSvgInner(cd)}</svg></div>` +
             `<div class="cat-info"><div class="cat-name">${escapeXml(cd.name)}</div>` +
             `<div class="cat-dims">${fmtCm(cd.width_mm)} × ${fmtCm(cd.height_mm)} cm</div>` +
-            `<div class="cat-badges"><span class="badge badge-vale">+ Añadir copia</span></div></div></div>`
-        )
+            `<div class="cat-badges">` +
+            (cnt > 0 ? `<span class="badge badge-placed">En panel (${cnt})</span>` : "") +
+            `</div></div>` +
+            `<button type="button" class="cat-del-btn" data-del-custom="${escapeXml(cd.id)}" title="Eliminar esta herramienta guardada">✕</button>` +
+            `</div>`
+          );
+        })
         .join("");
   }
 
@@ -1009,12 +1091,11 @@
     const pt = clientToSvgPoint(e.clientX, e.clientY);
 
     if (interaction.mode === "rotate") {
-      // Angle where 0° is straight up (-90° in standard atan2)
+      // Angle where 0° is straight up (-90° in standard atan2); free continuous rotation (Shift snaps 15°)
       let deg = (Math.atan2(pt.y - interaction.cy, pt.x - interaction.cx) * 180) / Math.PI + 90;
       deg = normalizeAngle(deg);
-      if (!e.shiftKey && ui.snapMm > 0) {
-        const nearest15 = Math.round(deg / 15) * 15;
-        if (Math.abs(deg - nearest15) <= 6) deg = normalizeAngle(nearest15);
+      if (e.shiftKey) {
+        deg = normalizeAngle(Math.round(deg / 15) * 15);
       }
       item.angle = deg;
       renderCanvasAndInspector();
@@ -1026,18 +1107,8 @@
         pushUndo();
         interaction.moved = true;
       }
-      let ncx = pt.x + interaction.offsetX;
-      let ncy = pt.y + interaction.offsetY;
-
-      if (ui.snapMm > 0 && !e.shiftKey) {
-        const m = getRotatedMetrics(ncx, ncy, def.width_mm, def.height_mm, item.angle);
-        const p = getPanelForX(ncx);
-        const relLeft = m.left - p.offset_x_mm;
-        const snappedLeft = Math.round(relLeft / ui.snapMm) * ui.snapMm;
-        const snappedTop = Math.round(m.top / ui.snapMm) * ui.snapMm;
-        ncx = p.offset_x_mm + snappedLeft + m.rotW / 2;
-        ncy = snappedTop + m.rotH / 2;
-      }
+      const ncx = pt.x + interaction.offsetX;
+      const ncy = pt.y + interaction.offsetY;
 
       item.cx = round1(Math.max(-30, Math.min(TOTAL_W + 30, ncx)));
       item.cy = round1(Math.max(-30, Math.min(PANEL_H + 30, ncy)));
@@ -1083,14 +1154,12 @@
         flip: it.flipX ? "Espejo" : "—",
         origin:
           it.kind === "hardware"
-            ? "Soporte Kit"
+            ? "Soporte"
             : it.kind === "custom"
-            ? "Boceto Propio"
+            ? "Herramienta propia"
             : def.preinstalled
-            ? "Preinstalado"
-            : def.include_in_initial_cut
-            ? "Sobre Inicial"
-            : "Vale Gratis",
+            ? "Cabecera instalada"
+            : "Herramienta",
       };
       if (it.kind === "hardware") grouped[p.id].hardware.push(row);
       else grouped[p.id].vinyls.push(row);
@@ -1140,33 +1209,28 @@
       : window.location.origin + window.location.pathname;
     const shareUrl = baseUrl + hash;
 
-    try {
-      window.history.replaceState(null, "", hash);
-    } catch (_e) {
-      // ignore on file://
-    }
-
     const input = document.getElementById("shareUrlInput");
     input.value = shareUrl;
 
-    const valeUsed = [];
+    let hwCount = 0;
+    let toolCount = 0;
     const customUsed = [];
     state.items.forEach((it) => {
       const def = getDefinition(it);
       if (!def) return;
-      if (it.kind === "vinyl" && !def.preinstalled && !def.include_in_initial_cut) {
-        valeUsed.push(def.name);
+      if (it.kind === "hardware") {
+        hwCount++;
       } else if (it.kind === "custom") {
+        toolCount++;
         customUsed.push(`${def.name} (${fmtCm(def.width_mm)} × ${fmtCm(def.height_mm)} cm)`);
+      } else if (!def.preinstalled) {
+        toolCount++;
       }
     });
 
     const summaryLines = [
-      `<strong>Resumen de tu diseño:</strong> ${state.items.length} elementos colocados · Cabecera en <strong>Panel ${state.headerPanelId.slice(-1)}</strong>.`,
+      `<strong>Resumen de tu diseño:</strong> ${hwCount} soporte(s) y ${toolCount} herramienta(s) colocadas · Cabecera en <strong>Panel ${state.headerPanelId.slice(-1)}</strong>.`,
     ];
-    if (valeUsed.length) {
-      summaryLines.push(`<strong>Siluetas del Vale usadas (${valeUsed.length}):</strong> ${escapeXml(valeUsed.join(", "))}.`);
-    }
     if (customUsed.length) {
       summaryLines.push(`<strong>Herramientas propias añadidas (${customUsed.length}):</strong> ${escapeXml(customUsed.join(", "))}.`);
     }
@@ -1223,21 +1287,21 @@
   headerPanelSelect.addEventListener("change", () => moveHeaderToPanel(headerPanelSelect.value));
   gridSelect.addEventListener("change", () => {
     ui.gridMm = Number(gridSelect.value);
+    saveLocal();
     renderCanvasAndInspector();
-  });
-  snapSelect.addEventListener("change", () => {
-    ui.snapMm = Number(snapSelect.value);
   });
 
   btnClearance.addEventListener("click", () => {
     ui.showClearance = !ui.showClearance;
     btnClearance.classList.toggle("active", ui.showClearance);
+    saveLocal();
     renderCanvasAndInspector();
   });
 
   btnXray.addEventListener("click", () => {
     ui.xrayMode = !ui.xrayMode;
     btnXray.classList.toggle("active", ui.xrayMode);
+    saveLocal();
     renderCanvasAndInspector();
   });
 
@@ -1303,25 +1367,159 @@
     });
   });
 
-  // Tabs & catalog click delegation
+  // Tabs & Sidebar Drag-and-Drop to Canvas (no click-to-add)
   document.querySelectorAll(".tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
       tab.classList.add("active");
       ui.activeTab = tab.getAttribute("data-tab");
+      saveLocal();
       renderCatalog();
     });
   });
 
-  function handleCatalogAddClick(e) {
-    const card = e.target.closest("[data-add-id]");
-    if (!card) return;
-    addItemToCanvas(card.getAttribute("data-add-kind"), card.getAttribute("data-add-id"));
+  function pulseDragHint() {
+    if (!catalogDragHint) return;
+    catalogDragHint.classList.remove("pulse");
+    void catalogDragHint.offsetWidth;
+    catalogDragHint.classList.add("pulse");
   }
-  catalogList.addEventListener("click", handleCatalogAddClick);
-  customSavedList.addEventListener("click", handleCatalogAddClick);
 
-  // Custom tool form submit
+  function isClientOverStage(clientX, clientY) {
+    const vpRect = canvasViewport.getBoundingClientRect();
+    if (
+      clientX < vpRect.left ||
+      clientX > vpRect.right ||
+      clientY < vpRect.top ||
+      clientY > vpRect.bottom
+    ) {
+      return false;
+    }
+    const pt = clientToSvgPoint(clientX, clientY);
+    return pt.x >= -35 && pt.x <= TOTAL_W + 35 && pt.y >= -35 && pt.y <= PANEL_H + 35;
+  }
+
+  function updateCatalogDragGhost(clientX, clientY) {
+    if (!catalogDrag || !dragGhost) return;
+    const def = catalogDrag.def;
+    const svgRect = svgEl.getBoundingClientRect();
+    const pxPerMm = svgRect.width > 0 ? svgRect.width / 1718 : 0.5;
+    const gw = Math.max(24, Math.round(def.width_mm * pxPerMm));
+    const gh = Math.max(24, Math.round(def.height_mm * pxPerMm));
+    dragGhost.style.width = `${gw}px`;
+    dragGhost.style.height = `${gh}px`;
+    dragGhost.style.left = `${clientX}px`;
+    dragGhost.style.top = `${clientY}px`;
+    const over = isClientOverStage(clientX, clientY);
+    dragGhost.classList.toggle("outside-stage", !over);
+    canvasViewport.classList.toggle("drop-ready", over);
+  }
+
+  function startCatalogPointerDown(e) {
+    const delBtn = e.target.closest("[data-del-custom]");
+    if (delBtn) {
+      e.stopPropagation();
+      deleteCustomDef(delBtn.getAttribute("data-del-custom"));
+      return;
+    }
+    const card = e.target.closest("[data-drag-id]");
+    if (!card) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+
+    const kind = card.getAttribute("data-drag-kind");
+    const defId = card.getAttribute("data-drag-id");
+    let def = null;
+    if (kind === "vinyl") def = vinylMap.get(defId);
+    else if (kind === "hardware") def = hardwareMap.get(defId);
+    else if (kind === "custom") def = getCustomDef(defId);
+    if (!def) return;
+
+    if (kind === "hardware" && countPlacedByDef(defId) >= (def.max_qty || 1)) {
+      const existing = state.items.find((it) => it.def_id === defId);
+      if (existing) {
+        ui.selectedUid = existing.uid;
+        renderCanvasAndInspector();
+      }
+      showToast("Ya está colocado en el panel (arrástralo directamente allí)");
+      return;
+    }
+
+    if (e.pointerType === "mouse") {
+      e.preventDefault();
+    }
+
+    catalogDrag = {
+      pointerId: e.pointerId,
+      pointerType: e.pointerType,
+      kind,
+      defId,
+      def,
+      startX: e.clientX,
+      startY: e.clientY,
+      started: false,
+    };
+  }
+
+  catalogList.addEventListener("pointerdown", startCatalogPointerDown);
+  customSavedList.addEventListener("pointerdown", startCatalogPointerDown);
+
+  window.addEventListener("pointermove", (e) => {
+    if (!catalogDrag || e.pointerId !== catalogDrag.pointerId) return;
+    const dx = e.clientX - catalogDrag.startX;
+    const dy = e.clientY - catalogDrag.startY;
+
+    if (!catalogDrag.started) {
+      // On touch, allow normal vertical list scrolling if user swipes vertically first
+      if (catalogDrag.pointerType !== "mouse" && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+        catalogDrag = null;
+        return;
+      }
+      if (Math.hypot(dx, dy) < 6) return;
+
+      catalogDrag.started = true;
+      document.body.classList.add("is-dragging-catalog");
+      const innerMarkup =
+        catalogDrag.kind === "custom"
+          ? buildCustomSvgInner(catalogDrag.def)
+          : catalogDrag.def.svg_inner;
+      dragGhost.innerHTML = `<svg viewBox="0 0 ${catalogDrag.def.width_mm} ${catalogDrag.def.height_mm}" xmlns="http://www.w3.org/2000/svg">${innerMarkup}</svg>`;
+      dragGhost.classList.remove("hidden");
+    }
+
+    e.preventDefault();
+    updateCatalogDragGhost(e.clientX, e.clientY);
+  }, { passive: false });
+
+  function finishCatalogDrag(e, cancelled) {
+    if (!catalogDrag || e.pointerId !== catalogDrag.pointerId) return;
+    const session = catalogDrag;
+    catalogDrag = null;
+
+    document.body.classList.remove("is-dragging-catalog");
+    if (dragGhost) {
+      dragGhost.classList.add("hidden");
+      dragGhost.innerHTML = "";
+    }
+    canvasViewport.classList.remove("drop-ready");
+
+    if (cancelled) return;
+
+    if (!session.started) {
+      // Pure click on sidebar card: do NOT add, gently highlight drag hint
+      pulseDragHint();
+      return;
+    }
+
+    if (isClientOverStage(e.clientX, e.clientY)) {
+      const pt = clientToSvgPoint(e.clientX, e.clientY);
+      placeItemAtSvgCoords(session.kind, session.defId, pt.x, pt.y);
+    }
+  }
+
+  window.addEventListener("pointerup", (e) => finishCatalogDrag(e, false));
+  window.addEventListener("pointercancel", (e) => finishCatalogDrag(e, true));
+
+  // Custom tool form submit: save definition in browser storage so user can drag it onto any panel
   customForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("customName").value.trim();
@@ -1334,22 +1532,11 @@
     const cid = "custom_" + Date.now().toString(36);
     pushUndo();
     state.customDefs.push({ id: cid, name, width_mm: wMm, height_mm: hMm, shape, color });
-    const p4 = PANELS.definitions[3] || PANELS.definitions[0];
-    const uid = `c_${cid}`;
-    state.items.push({
-      uid,
-      def_id: cid,
-      kind: "custom",
-      cx: round1(p4.offset_x_mm + PANEL_W / 2),
-      cy: round1(PANEL_H / 2),
-      angle: 0,
-      flipX: false,
-    });
-    ui.selectedUid = uid;
     document.getElementById("customName").value = "";
     saveLocal();
     renderAll();
-    showToast(`Boceto «${name}» añadido a escala 1:1`);
+    pulseDragHint();
+    showToast(`«${name}» guardada · Arrástrala al panel para colocarla`);
   });
 
   // Floating bar actions
@@ -1464,6 +1651,8 @@
     applyZoom();
     updateFloatingBar();
   });
+
+  window.addEventListener("beforeunload", saveLocal);
 
   // Boot
   loadInitialState();

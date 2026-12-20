@@ -577,10 +577,10 @@ def verify_phase_2(cfg: dict[str, Any]) -> list[str]:
             if not fpath.read_bytes()[:5] == b"%PDF-":
                 errors.append(f"Invalid PDF header in diagram: {fpath}")
 
-    # 2. All 3 separated PDFs (8p Manual, 1p Vale cardstock, 1p Brother B&W Stickers)
+    # 2. All 3 separated PDFs (7p Manual, 1p Vale cardstock, 1p Brother B&W Stickers)
     brother_pdf_name = str(cfg["sticker_sheet_brother"]["output_pdf"])
     pdf_jobs = [
-        ("EL_TALLER_DE_CARLOS_Manual.pdf", "EL_TALLER_DE_CARLOS_Manual.log", 8),
+        ("EL_TALLER_DE_CARLOS_Manual.pdf", "EL_TALLER_DE_CARLOS_Manual.log", 7),
         ("VALE_SILUETAS_CARLOS_A4.pdf", "VALE_SILUETAS_CARLOS_A4.log", 1),
         (brother_pdf_name, f"{Path(brother_pdf_name).stem}.log", 1),
     ]
@@ -696,8 +696,9 @@ def verify_phase_3(cfg: dict[str, Any]) -> list[str]:
         if not svg_copy.is_file() or svg_copy.stat().st_size == 0:
             errors.append(f"Missing web asset SVG: {svg_copy}")
 
-    # 2. Manual LaTeX integration of taller.kidux.org + QR + exact 9 pages
+    # 2. Manual LaTeX integration of taller.kidux.org + QR + exact 7 pages (Vale is standalone PDF)
     tex_path = PROJECT_ROOT / "manual" / "el_taller_de_carlos_manual.tex"
+    vale_tex_path = PROJECT_ROOT / "manual" / "vale_siluetas_carlos_a4.tex"
     log_path = PROJECT_ROOT / "output" / "manual" / "EL_TALLER_DE_CARLOS_Manual.log"
     if not tex_path.is_file():
         errors.append(f"Missing LaTeX source for Phase 3 QR check: {tex_path}")
@@ -707,15 +708,19 @@ def verify_phase_3(cfg: dict[str, Any]) -> list[str]:
             errors.append("LaTeX manual missing \\usepackage{qrcode}")
         if expected_domain not in tex_txt or expected_url not in tex_txt:
             errors.append(f"LaTeX manual missing dynamic domain/url ({expected_domain} / {expected_url})")
-        if tex_txt.count(r"\qrcode[") < 2:
-            errors.append("LaTeX manual expected at least 2 vector QR codes (Page 3 & Page 9)")
+        if tex_txt.count(r"\qrcode[") < 1:
+            errors.append("LaTeX manual expected vector QR code on Page 3")
+    if vale_tex_path.is_file():
+        vale_txt = vale_tex_path.read_text(encoding="utf-8")
+        if vale_txt.count(r"\qrcode[") < 1:
+            errors.append("Standalone Vale LaTeX expected vector QR code")
 
     if log_path.is_file():
         log_txt = log_path.read_text(encoding="utf-8", errors="replace")
         m_pages = re.search(r"Output written on .*?\((\d+)\s+pages?", log_txt, re.DOTALL)
-        if not m_pages or int(m_pages.group(1)) != 8:
+        if not m_pages or int(m_pages.group(1)) != 7:
             got_p = m_pages.group(1) if m_pages else "unknown"
-            errors.append(f"Manual PDF expected exactly 8 pages (Págs 1–7 + Pág 8 Vale), got {got_p}")
+            errors.append(f"Manual PDF expected exactly 7 pages (Págs 1–7, without Vale annex), got {got_p}")
 
     # 3. 100% relative paths (no /Users/ or root-relative href="/ src="/)
     for fpath in (
@@ -851,7 +856,7 @@ def main() -> int:
             for err in p2_errors:
                 print(f"  - {err}")
         else:
-            print("[FASE 2] OK — 0 errores (4 figuras PDF + Manual 8p + Vale 1p + Brother 1p + PNGs + test MoKo)")
+            print("[FASE 2] OK — 0 errores (4 figuras PDF + Manual 7p + Vale 1p + Brother 1p + PNGs + test MoKo)")
         all_errors.extend(p2_errors)
 
     if args.all or args.phase == 3:
@@ -864,7 +869,7 @@ def main() -> int:
             domain = cfg["project"].get("web_domain", "taller.kidux.org")
             print(
                 f"[FASE 3] OK — 0 errores (web estática {domain} + CNAME + rutas relativas "
-                "+ QR en manual 8 págs + MoKo 3-zonas + test herramienta futura + node --check)"
+                "+ QR en manual 7 págs y Vale + MoKo 3-zonas + test herramienta futura + node --check)"
             )
         all_errors.extend(p3_errors)
 

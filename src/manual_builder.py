@@ -1,13 +1,13 @@
 """Parametric LaTeX (XeLaTeX) manual, standalone voucher, and Brother B&W sticker sheet builder.
 
 Generates 3 production-ready PDFs dynamically from `config.json` into `output/manual/`:
-1. `EL_TALLER_DE_CARLOS_Manual.pdf` (8 A4 pages — Print shop color 100g: Págs 1–7 Manual + Pág 8 Vale).
-2. `VALE_SILUETAS_CARLOS_A4.pdf` (1 A4 page — Print shop heavy cardstock 200–250g).
+1. `EL_TALLER_DE_CARLOS_Manual.pdf` (7 A4 pages — Print shop color 100g: Págs 1–7 Manual, without Vale annex).
+2. `VALE_SILUETAS_CARLOS_A4.pdf` (1 A4 page — Separate print-shop heavy cardstock 200–250g).
 3. `PEGATINAS_BOLSAS_A4_4x105x148_Brother.pdf` (1 A4 page — Home Brother MFC-L2710DW B&W
    monochrome laser on pre-cut 4x 105x148.5 mm adhesive sheets with >= 8 mm outer margin
    and >= 4.5 mm seam clearance).
 
-Renders every page of the manual (`page_01.png`..`page_08.png`) and the Brother sticker
+Renders every page of the manual (`page_01.png`..`page_07.png`) and the Brother sticker
 sheet (`pegatinas_brother_page_01.png`) at 180 DPI via `/opt/homebrew/bin/gs` for QA.
 """
 
@@ -326,7 +326,7 @@ def _build_vale_page_body(web_domain: str, web_url: str, banner_title: str) -> s
 
 
 def build_latex_source(cfg: dict[str, Any]) -> str:
-    """Generate the clean 8-page A4 print-shop manual dynamically from `config.json`."""
+    """Generate the clean 7-page A4 print-shop manual dynamically from `config.json`."""
     panels = cfg["panels"]
     wh = panels["wall_holes"]
     acc = cfg["parameterized_accessories"]
@@ -386,12 +386,9 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
     version_str = _tex_escape(str(cfg["project"].get("version", "1.3.0")))
 
     preamble = _common_manual_preamble(tot_w_cm, ph_cm, thick_mm)
-    vale_page = _build_vale_page_body(
-        web_domain, web_url, "ANEXO RECORTABLE · TARJETÓN PARA CARLOS"
-    )
 
     tex = rf"""% ==============================================================================
-% EL TALLER DE CARLOS — Manual de Montaje e Instalación (8 Páginas A4 · Imprenta)
+% EL TALLER DE CARLOS — Manual de Montaje e Instalación (7 Páginas A4 · Imprenta)
 % Generado paramétricamente desde config.json por src/manual_builder.py
 % ==============================================================================
 {preamble}
@@ -467,7 +464,7 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
   \begin{{tcolorbox}}[colback=GrisFondo, colframe=GrisGu, boxrule=0.6pt, toprule=2.5pt, arc=2pt, left=5.5pt, right=5.5pt, top=5pt, bottom=5pt, height=2.25cm]
     {{\dinfont\fontsize{{9}}{{9.5}}\selectfont\color{{GrisMedio}}ACABADO GRÁFICO}}\\[2pt]
     {{\dinfont\fontsize{{15.5}}{{16.5}}\selectfont\color{{GrisGu}}TRICOLOR + VALE}}\\[2pt]
-    {{\scriptsize Pack inicial + Vale final\\para siluetas a medida 1:1}}
+    {{\scriptsize Pack inicial + Tarjetón Vale\\para siluetas a medida 1:1}}
   \end{{tcolorbox}}
 \end{{tabularx}}}}
 
@@ -475,11 +472,11 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
 
 \begin{{trucoTaller}}[¡BIENVENIDO A TU NUEVO TALLER, CARLOS!]
   {{\small Este panel organizador modular está pensado para estrenar tu garaje como se merece: con todas tus herramientas siempre a la vista y ordenadas al milímetro.
-  \textbf{{El rótulo «EL TALLER DE CARLOS» ya viene instalado}} en uno de los tableros; los 4 paneles llegan sin perforar y toda la tornillería está clasificada en bolsitas (\textbf{{Bolsas A a E}}). Antes de taladrar, puedes probar tu propia distribución a escala 1:1 desde el móvil o PC en \textbf{{\color{{RojoTaller}}{web_domain}}}, y en la última página tienes tu \textbf{{Vale oficial por siluetas de vinilo a medida}}.}}
+  \textbf{{El rótulo «EL TALLER DE CARLOS» ya viene instalado}} en uno de los tableros; los 4 paneles llegan sin perforar y toda la tornillería está clasificada en bolsitas (\textbf{{Bolsas A a E}}). Antes de taladrar, puedes probar tu propia distribución a escala 1:1 desde el móvil o PC en \textbf{{\color{{RojoTaller}}{web_domain}}}, y junto al sobre de vinilos tienes tu tarjetón \textbf{{«Vale oficial por siluetas de vinilo a medida»}}.}}
 \end{{trucoTaller}}
 
 \SubHead{{GUÍA RÁPIDA DE CONTENIDO}}
-\noindent{{\setlength{{\parskip}}{{0pt}}\renewcommand{{\arraystretch}}{{1.24}}\small
+\noindent{{\setlength{{\parskip}}{{0pt}}\renewcommand{{\arraystretch}}{{1.28}}\small
 \begin{{tabularx}}{{\textwidth}}{{@{{}} >{{\leavevmode\dinfont\fontsize{{10.5}}{{12}}\selectfont\color{{RojoTaller}}}}p{{1.55cm}} >{{\leavevmode\bfseries\color{{GrisGu}}}}p{{4.95cm}} >{{\leavevmode\raggedright\arraybackslash}}X @{{}}}}
   \strut PÁG. 2 & \strut Inventario y Herramientas & \strut Checklist de Bolsas A--E, Sobre Vinilos (+ Transfer Tape) y herramientas de casa. \\
   \strut PÁG. 3 & \strut Plano General 1:1 & \strut Vista completa del sistema ({tot_w_cm} $\times$ {ph_cm} cm) y QR a {web_domain}. \\
@@ -487,7 +484,6 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
   \strut PÁG. 5 & \strut Paso 2 · Soportes en Mesa & \strut Rejilla, barras {magbar_w_cm} cm (imán {magbar_act_cm} cm), PARFCO (espesor {thick_mm} mm) y caja MoKo. \\
   \strut PÁG. 6 & \strut Paso 3 · Colgado en Pared & \strut Tacos Fischer {wall_d}$\times${wall_l}, separadores traseros (6--8 mm) y juntas de {gap_mm} mm. \\
   \strut PÁG. 7 & \strut Paso 4 · Vinilos y Trucos & \strut Aplicación con Transfer Tape, ganchos, imanes de neodimio y trucos de colgado. \\
-  \strut PÁG. 8 & \strut Tarjetón Recortable ($\blacktriangleright$) & \strut «Vale Oficial por Siluetas de Vinilo a Medida» con QR a {web_domain}. \\
 \end{{tabularx}}}}
 
 \vfill
@@ -720,7 +716,7 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
   \item \textbf{{Siluetas en Amarillo Maíz:}} Martillo, llave inglesa, alicates, tijeras de electricista, flexómetro, juego de 5 llaves fijas y \textbf{{kit de 3 vinilos para la caja MoKo}} (coronación superior en madera, continuación en el respaldo de {moko_up_cm} cm y marco frontal dividido).
   \item \textbf{{Calibres y rótulos en Blanco Mate:}} Medidas \textbf{{6-7 · 8-9 · 10-11 · 12-13 · 14-15}}, rótulo \textbf{{5M}} del flexómetro y etiquetas \textbf{{LÁPICES / PEQUEÑAS HERRAMIENTAS}} de la caja MoKo.
   \item \textbf{{Código tricolor de identificación rápida:}} Etiquetas de brocas \textbf{{\color{{RojoTaller}}HORMIGÓN (Rojo)}} · \textbf{{\color{{AmarilloOscuro}}MADERA (Amarillo)}} · \textbf{{METAL (Blanco)}}, y guía de destornilladores \textbf{{\color{{AmarilloOscuro}}PLANO / TORX}} · \textbf{{\color{{RojoTaller}}PH1 / PH2}} · \textbf{{PZ1 / PZ2}}.
-  \item \textbf{{Ampliación a medida (Vale pág. 8):}} Para herramientas cuyo tamaño varía según tu modelo (sierra de arco, pistola de silicona, cúters, llaves Allen o cualquier herramienta adicional), usa el \textbf{{Vale de la página 8}} para pedir sus siluetas exactas a escala 1:1.
+  \item \textbf{{Ampliación a medida (Tarjetón Vale):}} Para herramientas cuyo tamaño varía según tu modelo (sierra de arco, pistola de silicona, cúters, llaves Allen o cualquier herramienta adicional), usa el \textbf{{tarjetón del Vale}} incluido en tu kit para pedir sus siluetas exactas a escala 1:1.
 \end{{itemize}}}}
 
 \SubHead{{4.2 CÓMO APLICAR LOS VINILOS CON CINTA TRANSPORTADORA (TRANSFER TAPE)}}
@@ -743,12 +739,6 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
     \item \textbf{{Cúters, tijeras y llaves Allen:}} Dos alcayatas cortas sujetan cada cúter en horizontal; las tijeras de electricista cuelgan \textbf{{cerradas boca abajo}}; un estuche plegable de llaves Allen se imanta entero junto a las 5 llaves fijas (\textbf{{6-7}} a \textbf{{14-15}}).
   \end{{itemize}}}}
 \end{{trucoTaller}}
-
-% ==============================================================================
-% PÁGINA 8 — TARJETÓN RECORTABLE «VALE POR SILUETAS A MEDIDA»
-% ==============================================================================
-\newpage
-{vale_page}
 
 \end{{document}}
 """

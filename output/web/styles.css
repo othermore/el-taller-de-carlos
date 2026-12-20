@@ -175,6 +175,63 @@ select, input[type="text"], input[type="number"] {
   background: currentColor;
 }
 
+/* Hover Tooltip for X-Ray & Controls */
+.tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.hover-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  width: 280px;
+  background: #14161A;
+  color: var(--texto);
+  border: 1px solid var(--amarillo);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 11.5px;
+  line-height: 1.42;
+  font-weight: 500;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s;
+  z-index: 60;
+}
+
+.hover-tooltip strong {
+  display: block;
+  color: var(--amarillo);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 3px;
+}
+
+.hover-tooltip::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: #14161A;
+  border-left: 1px solid var(--amarillo);
+  border-top: 1px solid var(--amarillo);
+}
+
+.tooltip-wrap:hover .hover-tooltip,
+.tooltip-wrap:focus-within .hover-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
 .btn-group {
   display: inline-flex;
   gap: 3px;
@@ -243,11 +300,42 @@ select, input[type="text"], input[type="number"] {
 
 .tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 3px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
   padding: 7px 8px;
   background: #141619;
   border-bottom: 1px solid var(--gris-border);
+}
+
+.catalog-drag-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  background: rgba(244, 180, 26, 0.12);
+  border-bottom: 1px solid rgba(244, 180, 26, 0.35);
+  color: var(--amarillo);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  user-select: none;
+  transition: background 0.18s, transform 0.18s;
+}
+
+.catalog-drag-hint.pulse {
+  animation: hintPulse 0.55s ease;
+}
+
+@keyframes hintPulse {
+  0% { background: rgba(244, 180, 26, 0.12); transform: scale(1); }
+  40% { background: rgba(244, 180, 26, 0.34); transform: scale(1.02); }
+  100% { background: rgba(244, 180, 26, 0.12); transform: scale(1); }
+}
+
+.drag-hint-icon {
+  font-size: 13px;
+  line-height: 1;
 }
 
 .tab {
@@ -282,16 +370,94 @@ select, input[type="text"], input[type="number"] {
   border-radius: 7px;
   padding: 8px;
   display: grid;
-  grid-template-columns: 54px 1fr;
+  grid-template-columns: 54px 1fr auto;
   gap: 9px;
   align-items: center;
-  cursor: pointer;
-  transition: border-color 0.15s, transform 0.12s;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  transition: border-color 0.15s, transform 0.12s, opacity 0.15s;
+}
+
+.cat-card:active {
+  cursor: grabbing;
 }
 
 .cat-card:hover {
   border-color: var(--amarillo);
   transform: translateY(-1px);
+}
+
+.cat-card.is-maxed {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.cat-grip {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+  opacity: 0.65;
+  padding-left: 2px;
+}
+
+.cat-card:hover .cat-grip {
+  color: var(--amarillo);
+  opacity: 1;
+}
+
+.cat-del-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.cat-del-btn:hover {
+  color: #FCA5A5;
+  border-color: var(--rojo);
+  background: rgba(214, 40, 40, 0.16);
+}
+
+body.is-dragging-catalog,
+body.is-dragging-catalog * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+.drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 120;
+  opacity: 0.88;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72));
+  border: 1.5px dashed var(--amarillo);
+  border-radius: 4px;
+  background: rgba(244, 180, 26, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drag-ghost.outside-stage {
+  opacity: 0.48;
+  border-color: var(--muted);
+  background: rgba(156, 163, 175, 0.08);
+}
+
+.drag-ghost svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.canvas-viewport.drop-ready {
+  box-shadow: inset 0 0 0 2px rgba(244, 180, 26, 0.45);
 }
 
 .cat-card.is-placed {
@@ -384,6 +550,20 @@ select, input[type="text"], input[type="number"] {
   font-size: 11.5px;
 }
 .status-info { color: var(--muted); }
+.status-right-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.save-badge {
+  color: #9CA3AF;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 0.25s;
+}
+.save-badge.just-saved {
+  color: #4ADE80;
+}
 .status-alerts { font-weight: 700; }
 .status-alerts.has-warn { color: #FBBF24; }
 .status-alerts.all-ok { color: #4ADE80; }

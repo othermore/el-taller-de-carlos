@@ -597,21 +597,18 @@ def _build_index_html(cfg: dict[str, Any]) -> str:
         </select>
       </label>
 
-      <label class="ctrl-group" title="Ajuste magnético al mover o rotar">
-        <span class="ctrl-label">Imán</span>
-        <select id="snapSelect">
-          <option value="5" selected>5 mm</option>
-          <option value="1">1 mm</option>
-          <option value="0">Libre</option>
-        </select>
-      </label>
-
       <button id="btnClearance" class="btn btn-toggle active" title="Mostrar espacio de taladros y destornilladores reales">
         <span class="dot"></span> Espacio herramientas
       </button>
-      <button id="btnXray" class="btn btn-toggle" title="Atenuar soportes metálicos para ver y mover vinilos debajo">
-        Rayos X
-      </button>
+      <div class="tooltip-wrap">
+        <button id="btnXray" class="btn btn-toggle" type="button" aria-describedby="xrayTooltip">
+          Rayos X
+        </button>
+        <div id="xrayTooltip" class="hover-tooltip" role="tooltip">
+          <strong>Modo Rayos X</strong>
+          Vuelve semitransparentes los soportes físicos (barras magnéticas, rejilla de taladros, portadestornilladores y caja MoKo) y permite hacer clic a través de ellos para ver, seleccionar y ajustar con precisión los vinilos que quedan debajo.
+        </div>
+      </div>
 
       <div class="btn-group">
         <button id="btnUndo" class="btn" title="Deshacer (Ctrl/Cmd+Z)">↶</button>
@@ -643,17 +640,21 @@ def _build_index_html(cfg: dict[str, Any]) -> str:
       </div>
 
       <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="hardware">Soportes</button>
-        <button class="tab" data-tab="initial">Sobre Inicial</button>
-        <button class="tab" data-tab="vale">Vale Gratis</button>
+        <button class="tab active" data-tab="tools">Herramientas</button>
+        <button class="tab" data-tab="hardware">Soportes</button>
         <button class="tab" data-tab="custom">+ Propia</button>
+      </div>
+
+      <div id="catalogDragHint" class="catalog-drag-hint">
+        <span class="drag-hint-icon" aria-hidden="true">✋</span>
+        <span>Arrastra para colocar en el panel</span>
       </div>
 
       <div id="catalogList" class="catalog-list"></div>
 
       <form id="customToolForm" class="custom-form hidden">
-        <h3>Añadir herramienta propia (1:1)</h3>
-        <p class="form-hint">Crea una caja o silueta a escala real de cualquier herramienta tuya (sargento, nivel, dinamométrica...) para comprobar dónde cabe y pedir su vinilo.</p>
+        <h3>Crear herramienta propia (1:1)</h3>
+        <p class="form-hint">Crea una silueta a escala real de cualquier herramienta tuya (sargento, nivel, dinamométrica...). Se guardará en tu navegador lista para arrastrar al panel.</p>
         <label>
           <span>Nombre de la herramienta</span>
           <input type="text" id="customName" placeholder="Ej: Sargento 45 cm" maxlength="40" required />
@@ -686,7 +687,7 @@ def _build_index_html(cfg: dict[str, Any]) -> str:
             </select>
           </label>
         </div>
-        <button type="submit" class="btn btn-primary full-width">+ Añadir al Panel</button>
+        <button type="submit" class="btn btn-primary full-width">+ Guardar herramienta</button>
         <div id="customSavedList" class="custom-saved-list"></div>
       </form>
     </aside>
@@ -694,8 +695,11 @@ def _build_index_html(cfg: dict[str, Any]) -> str:
     <!-- Center Interactive 1:1 Canvas -->
     <main class="stage-wrap">
       <div class="status-ribbon" id="statusRibbon">
-        <span class="status-info" id="statusSummary">Arrastra o gira cualquier soporte y silueta · Escala real 1:1 (4 paneles de 39,7 × 80 cm + juntas de 1 cm)</span>
-        <span class="status-alerts" id="globalAlertsBadge"></span>
+        <span class="status-info" id="statusSummary">Arrastra o gira libremente cualquier soporte y herramienta · Escala real 1:1 (4 paneles de 39,7 × 80 cm + juntas de 1 cm)</span>
+        <div class="status-right-meta">
+          <span class="save-badge" id="saveStatusBadge" title="Todas las posiciones y herramientas creadas se guardan automáticamente en este navegador">✓ Guardado en navegador</span>
+          <span class="status-alerts" id="globalAlertsBadge"></span>
+        </div>
       </div>
 
       <div class="canvas-viewport" id="canvasViewport">
@@ -809,7 +813,7 @@ def _build_index_html(cfg: dict[str, Any]) -> str:
       <div class="modal-head">
         <div>
           <h2>Compartir Tu Diseño</h2>
-          <p>Envía este enlace por WhatsApp para guardar tu distribución o pedir tus siluetas a medida del Vale.</p>
+          <p>Envía este enlace por WhatsApp para compartir tu distribución exacta o abrirla desde otro dispositivo.</p>
         </div>
         <button class="btn modal-close" data-close="shareModal">Cerrar</button>
       </div>
@@ -826,6 +830,7 @@ def _build_index_html(cfg: dict[str, Any]) -> str:
     </div>
   </div>
 
+  <div id="dragGhost" class="drag-ghost hidden" aria-hidden="true"></div>
   <div id="toast" class="toast hidden"></div>
 
   <script src="./data/catalog_bundle.js"></script>
@@ -1013,6 +1018,63 @@ select, input[type="text"], input[type="number"] {
   background: currentColor;
 }
 
+/* Hover Tooltip for X-Ray & Controls */
+.tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.hover-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  width: 280px;
+  background: #14161A;
+  color: var(--texto);
+  border: 1px solid var(--amarillo);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 11.5px;
+  line-height: 1.42;
+  font-weight: 500;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s;
+  z-index: 60;
+}
+
+.hover-tooltip strong {
+  display: block;
+  color: var(--amarillo);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 3px;
+}
+
+.hover-tooltip::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: #14161A;
+  border-left: 1px solid var(--amarillo);
+  border-top: 1px solid var(--amarillo);
+}
+
+.tooltip-wrap:hover .hover-tooltip,
+.tooltip-wrap:focus-within .hover-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
 .btn-group {
   display: inline-flex;
   gap: 3px;
@@ -1081,11 +1143,42 @@ select, input[type="text"], input[type="number"] {
 
 .tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 3px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
   padding: 7px 8px;
   background: #141619;
   border-bottom: 1px solid var(--gris-border);
+}
+
+.catalog-drag-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  background: rgba(244, 180, 26, 0.12);
+  border-bottom: 1px solid rgba(244, 180, 26, 0.35);
+  color: var(--amarillo);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  user-select: none;
+  transition: background 0.18s, transform 0.18s;
+}
+
+.catalog-drag-hint.pulse {
+  animation: hintPulse 0.55s ease;
+}
+
+@keyframes hintPulse {
+  0% { background: rgba(244, 180, 26, 0.12); transform: scale(1); }
+  40% { background: rgba(244, 180, 26, 0.34); transform: scale(1.02); }
+  100% { background: rgba(244, 180, 26, 0.12); transform: scale(1); }
+}
+
+.drag-hint-icon {
+  font-size: 13px;
+  line-height: 1;
 }
 
 .tab {
@@ -1120,16 +1213,94 @@ select, input[type="text"], input[type="number"] {
   border-radius: 7px;
   padding: 8px;
   display: grid;
-  grid-template-columns: 54px 1fr;
+  grid-template-columns: 54px 1fr auto;
   gap: 9px;
   align-items: center;
-  cursor: pointer;
-  transition: border-color 0.15s, transform 0.12s;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  transition: border-color 0.15s, transform 0.12s, opacity 0.15s;
+}
+
+.cat-card:active {
+  cursor: grabbing;
 }
 
 .cat-card:hover {
   border-color: var(--amarillo);
   transform: translateY(-1px);
+}
+
+.cat-card.is-maxed {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.cat-grip {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+  opacity: 0.65;
+  padding-left: 2px;
+}
+
+.cat-card:hover .cat-grip {
+  color: var(--amarillo);
+  opacity: 1;
+}
+
+.cat-del-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.cat-del-btn:hover {
+  color: #FCA5A5;
+  border-color: var(--rojo);
+  background: rgba(214, 40, 40, 0.16);
+}
+
+body.is-dragging-catalog,
+body.is-dragging-catalog * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+.drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 120;
+  opacity: 0.88;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72));
+  border: 1.5px dashed var(--amarillo);
+  border-radius: 4px;
+  background: rgba(244, 180, 26, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drag-ghost.outside-stage {
+  opacity: 0.48;
+  border-color: var(--muted);
+  background: rgba(156, 163, 175, 0.08);
+}
+
+.drag-ghost svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.canvas-viewport.drop-ready {
+  box-shadow: inset 0 0 0 2px rgba(244, 180, 26, 0.45);
 }
 
 .cat-card.is-placed {
@@ -1222,6 +1393,20 @@ select, input[type="text"], input[type="number"] {
   font-size: 11.5px;
 }
 .status-info { color: var(--muted); }
+.status-right-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.save-badge {
+  color: #9CA3AF;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 0.25s;
+}
+.save-badge.just-saved {
+  color: #4ADE80;
+}
 .status-alerts { font-weight: 700; }
 .status-alerts.has-warn { color: #FBBF24; }
 .status-alerts.all-ok { color: #4ADE80; }
@@ -1524,7 +1709,8 @@ def _build_app_js() -> str:
   }
 
   const SVG_NS = "http://www.w3.org/2000/svg";
-  const STORAGE_KEY = "taller_carlos_design_v1";
+  const STORAGE_KEY = "taller_carlos_state_v2";
+  const LEGACY_STORAGE_KEY = "taller_carlos_design_v1";
   const PANELS = CATALOG.panels;
   const PANEL_W = PANELS.width_mm;
   const PANEL_H = PANELS.height_mm;
@@ -1560,9 +1746,9 @@ def _build_app_js() -> str:
 
   let ui = {
     selectedUid: null,
-    activeTab: "hardware",
+    activeTab: "tools",
     gridMm: 10,
-    snapMm: 5,
+    snapMm: 0,
     showClearance: true,
     xrayMode: false,
     zoom: 1.0,
@@ -1570,7 +1756,8 @@ def _build_app_js() -> str:
     redoStack: [],
   };
 
-  let interaction = null; // active drag or rotate session
+  let interaction = null; // active canvas drag or rotate session
+  let catalogDrag = null; // active sidebar-to-canvas drag-and-drop session
 
   // DOM references
   const svgEl = document.getElementById("plannerSvg");
@@ -1579,13 +1766,15 @@ def _build_app_js() -> str:
   const floatingBar = document.getElementById("floatingBar");
   const fbSplitBtn = document.getElementById("fbSplitBtn");
   const catalogList = document.getElementById("catalogList");
+  const catalogDragHint = document.getElementById("catalogDragHint");
+  const dragGhost = document.getElementById("dragGhost");
   const customForm = document.getElementById("customToolForm");
   const customSavedList = document.getElementById("customSavedList");
   const placedCounter = document.getElementById("placedCounter");
   const globalAlertsBadge = document.getElementById("globalAlertsBadge");
+  const saveStatusBadge = document.getElementById("saveStatusBadge");
   const headerPanelSelect = document.getElementById("headerPanelSelect");
   const gridSelect = document.getElementById("gridSelect");
-  const snapSelect = document.getElementById("snapSelect");
   const btnClearance = document.getElementById("btnClearance");
   const btnXray = document.getElementById("btnXray");
   const btnUndo = document.getElementById("btnUndo");
@@ -1799,9 +1988,28 @@ def _build_app_js() -> str:
     btnRedo.disabled = ui.redoStack.length === 0;
   }
 
+  let saveBadgeTimer = null;
   function saveLocal() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const bundle = {
+        headerPanelId: state.headerPanelId,
+        items: state.items,
+        customDefs: state.customDefs,
+        uiPrefs: {
+          gridMm: ui.gridMm,
+          showClearance: ui.showClearance,
+          xrayMode: ui.xrayMode,
+          activeTab: ui.activeTab,
+        },
+        savedAt: Date.now(),
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bundle));
+      if (saveStatusBadge) {
+        saveStatusBadge.textContent = "✓ Guardado en navegador";
+        saveStatusBadge.classList.add("just-saved");
+        clearTimeout(saveBadgeTimer);
+        saveBadgeTimer = setTimeout(() => saveStatusBadge.classList.remove("just-saved"), 1100);
+      }
     } catch (_e) {
       // Ignore private-mode storage restrictions
     }
@@ -1874,16 +2082,46 @@ def _build_app_js() -> str:
       const fromHash = decodeDesignHash(window.location.hash);
       if (fromHash && fromHash.items.length) {
         state = fromHash;
-        showToast("Diseño cargado desde el enlace compartido");
+        saveLocal();
+        try {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch (_e) {
+          // ignore on file://
+        }
+        showToast("Diseño cargado y guardado en tu navegador");
         return;
       }
     }
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.items)) {
-          state = parsed;
+          state = {
+            headerPanelId: parsed.headerPanelId || CATALOG.header_default_panel_id || "panel_2",
+            items: parsed.items,
+            customDefs: Array.isArray(parsed.customDefs) ? parsed.customDefs : [],
+          };
+          if (parsed.uiPrefs && typeof parsed.uiPrefs === "object") {
+            if (typeof parsed.uiPrefs.gridMm === "number") {
+              ui.gridMm = parsed.uiPrefs.gridMm;
+              gridSelect.value = String(ui.gridMm);
+            }
+            if (typeof parsed.uiPrefs.showClearance === "boolean") {
+              ui.showClearance = parsed.uiPrefs.showClearance;
+              btnClearance.classList.toggle("active", ui.showClearance);
+            }
+            if (typeof parsed.uiPrefs.xrayMode === "boolean") {
+              ui.xrayMode = parsed.uiPrefs.xrayMode;
+              btnXray.classList.toggle("active", ui.xrayMode);
+            }
+            if (["tools", "hardware", "custom"].includes(parsed.uiPrefs.activeTab)) {
+              ui.activeTab = parsed.uiPrefs.activeTab;
+              document.querySelectorAll(".tab").forEach((t) => {
+                t.classList.toggle("active", t.getAttribute("data-tab") === ui.activeTab);
+              });
+            }
+          }
           return;
         }
       }
@@ -1891,6 +2129,7 @@ def _build_app_js() -> str:
       // ignore
     }
     state = cloneState(CATALOG.default_layout);
+    saveLocal();
   }
 
   // ---------- Header Board Relocation ----------
@@ -1923,13 +2162,13 @@ def _build_app_js() -> str:
     return state.items.filter((it) => it.def_id === defId).length;
   }
 
-  function addItemToCanvas(kind, defId) {
+  function placeItemAtSvgCoords(kind, defId, svgX, svgY) {
     let def = null;
     if (kind === "vinyl") def = vinylMap.get(defId);
     else if (kind === "sublabel") def = sublabelMap.get(defId);
     else if (kind === "hardware") def = hardwareMap.get(defId);
     else if (kind === "custom") def = getCustomDef(defId);
-    if (!def) return;
+    if (!def) return false;
 
     if (kind === "hardware") {
       const maxQty = def.max_qty || 1;
@@ -1940,20 +2179,20 @@ def _build_app_js() -> str:
           renderAll();
         }
         showToast("Ya están colocadas todas las unidades de este soporte");
-        return;
+        return false;
       }
     }
 
     pushUndo();
-    // Place in Panel 4 (free expansion zone) or Panel 2 center so it is immediately visible
-    const targetPanel = PANELS.definitions[3] || PANELS.definitions[0];
     const uid = `${kind[0]}_${defId}_${Date.now().toString(36).slice(-4)}`;
+    const clampedX = round1(Math.max(-20, Math.min(TOTAL_W + 20, svgX)));
+    const clampedY = round1(Math.max(-20, Math.min(PANEL_H + 20, svgY)));
     const newItem = {
       uid,
       def_id: defId,
       kind,
-      cx: round1(targetPanel.offset_x_mm + PANEL_W / 2),
-      cy: round1(PANEL_H / 2),
+      cx: clampedX,
+      cy: clampedY,
       angle: 0,
       flipX: false,
     };
@@ -1961,6 +2200,21 @@ def _build_app_js() -> str:
     ui.selectedUid = uid;
     saveLocal();
     renderAll();
+    return true;
+  }
+
+  function deleteCustomDef(cid) {
+    const def = getCustomDef(cid);
+    if (!def) return;
+    pushUndo();
+    state.customDefs = state.customDefs.filter((c) => c.id !== cid);
+    state.items = state.items.filter((it) => !(it.kind === "custom" && it.def_id === cid));
+    if (ui.selectedUid && !state.items.some((it) => it.uid === ui.selectedUid)) {
+      ui.selectedUid = null;
+    }
+    saveLocal();
+    renderAll();
+    showToast(`Herramienta «${def.name}» eliminada`);
   }
 
   function removeSelected() {
@@ -2321,14 +2575,14 @@ def _build_app_js() -> str:
 
     inspBadge.textContent =
       sel.kind === "hardware"
-        ? "Soporte Kit"
+        ? "Soporte"
         : sel.kind === "custom"
-        ? "Boceto Propio"
+        ? "Herramienta Propia"
         : isPre
-        ? "Preinstalado"
-        : def.include_in_initial_cut
-        ? "Sobre Inicial"
-        : "Vale Gratis";
+        ? "Cabecera Instalada"
+        : sel.kind === "sublabel"
+        ? "Etiqueta Suelta"
+        : "Herramienta";
     inspName.textContent = def.name;
     inspPanelInfo.textContent = `${panel.name} · ${fmtCm(def.width_mm)} × ${fmtCm(def.height_mm)} cm`;
 
@@ -2379,6 +2633,9 @@ def _build_app_js() -> str:
   function renderCatalog() {
     const isCustomTab = ui.activeTab === "custom";
     catalogList.classList.toggle("hidden", isCustomTab);
+    if (catalogDragHint) {
+      catalogDragHint.classList.toggle("hidden", isCustomTab && state.customDefs.length === 0);
+    }
     customForm.classList.toggle("hidden", !isCustomTab);
 
     if (isCustomTab) {
@@ -2389,39 +2646,43 @@ def _build_app_js() -> str:
     let entries = [];
     if (ui.activeTab === "hardware") {
       entries = CATALOG.hardware_items.map((hw) => ({ kind: "hardware", def: hw }));
-    } else if (ui.activeTab === "initial") {
+    } else {
+      // Unified "Herramientas" section: all vinyl silhouettes + any custom tools saved in browser
       entries = CATALOG.vinyl_items
-        .filter((v) => !v.preinstalled && v.include_in_initial_cut)
-        .map((v) => ({ kind: "vinyl", def: v }));
-    } else if (ui.activeTab === "vale") {
-      entries = CATALOG.vinyl_items
-        .filter((v) => !v.preinstalled && (!v.include_in_initial_cut || v.is_new))
-        .map((v) => ({ kind: "vinyl", def: v }));
+        .filter((v) => !v.preinstalled)
+        .map((v) => ({ kind: "vinyl", def: v }))
+        .concat(state.customDefs.map((cd) => ({ kind: "custom", def: cd })));
     }
 
     catalogList.innerHTML = entries
       .map(({ kind, def }) => {
         const cnt = countPlacedByDef(def.id);
         const maxQty = kind === "hardware" ? def.max_qty || 1 : null;
+        const isMaxed = maxQty !== null && cnt >= maxQty;
         const badges = [];
         if (kind === "hardware") {
           badges.push(`<span class="badge badge-hw">${cnt}/${maxQty} en panel</span>`);
         } else {
           if (def.is_new) badges.push('<span class="badge badge-new">¡NUEVA!</span>');
-          if (def.include_in_initial_cut) badges.push('<span class="badge badge-kit">Sobre Inicial</span>');
-          else badges.push('<span class="badge badge-vale">Vale Gratis</span>');
+          if (kind === "custom") badges.push('<span class="badge badge-vale">Propia</span>');
           if (cnt > 0) badges.push(`<span class="badge badge-placed">En panel (${cnt})</span>`);
         }
 
-        const thumbSvg = `<svg viewBox="0 0 ${def.width_mm} ${def.height_mm}" xmlns="http://www.w3.org/2000/svg">${def.svg_inner}</svg>`;
+        const innerMarkup = kind === "custom" ? buildCustomSvgInner(def) : def.svg_inner;
+        const thumbSvg = `<svg viewBox="0 0 ${def.width_mm} ${def.height_mm}" xmlns="http://www.w3.org/2000/svg">${innerMarkup}</svg>`;
+        const tipText = isMaxed
+          ? "Ya está colocado en el panel (muévelo directamente allí)"
+          : "Arrastra al panel para colocar";
         return (
-          `<div class="cat-card ${cnt > 0 ? "is-placed" : ""}" data-add-kind="${kind}" data-add-id="${escapeXml(def.id)}">` +
+          `<div class="cat-card ${cnt > 0 ? "is-placed" : ""} ${isMaxed ? "is-maxed" : ""}" data-drag-kind="${kind}" data-drag-id="${escapeXml(def.id)}" title="${tipText}">` +
           `<div class="cat-thumb">${thumbSvg}</div>` +
           `<div class="cat-info">` +
           `<div class="cat-name" title="${escapeXml(def.name)}">${escapeXml(def.name)}</div>` +
           `<div class="cat-dims">${fmtCm(def.width_mm)} × ${fmtCm(def.height_mm)} cm</div>` +
           `<div class="cat-badges">${badges.join("")}</div>` +
-          `</div></div>`
+          `</div>` +
+          `<div class="cat-grip" aria-hidden="true">⠿</div>` +
+          `</div>`
         );
       })
       .join("");
@@ -2433,16 +2694,22 @@ def _build_app_js() -> str:
       return;
     }
     customSavedList.innerHTML =
-      `<div class="insp-section-title" style="margin-top:6px;">Tus bocetos creados</div>` +
+      `<div class="insp-section-title" style="margin-top:6px;">Tus herramientas guardadas (arrastra al panel)</div>` +
       state.customDefs
-        .map(
-          (cd) =>
-            `<div class="cat-card" data-add-kind="custom" data-add-id="${escapeXml(cd.id)}">` +
+        .map((cd) => {
+          const cnt = countPlacedByDef(cd.id);
+          return (
+            `<div class="cat-card ${cnt > 0 ? "is-placed" : ""}" data-drag-kind="custom" data-drag-id="${escapeXml(cd.id)}" title="Arrastra al panel para colocar">` +
             `<div class="cat-thumb"><svg viewBox="0 0 ${cd.width_mm} ${cd.height_mm}">${buildCustomSvgInner(cd)}</svg></div>` +
             `<div class="cat-info"><div class="cat-name">${escapeXml(cd.name)}</div>` +
             `<div class="cat-dims">${fmtCm(cd.width_mm)} × ${fmtCm(cd.height_mm)} cm</div>` +
-            `<div class="cat-badges"><span class="badge badge-vale">+ Añadir copia</span></div></div></div>`
-        )
+            `<div class="cat-badges">` +
+            (cnt > 0 ? `<span class="badge badge-placed">En panel (${cnt})</span>` : "") +
+            `</div></div>` +
+            `<button type="button" class="cat-del-btn" data-del-custom="${escapeXml(cd.id)}" title="Eliminar esta herramienta guardada">✕</button>` +
+            `</div>`
+          );
+        })
         .join("");
   }
 
@@ -2519,12 +2786,11 @@ def _build_app_js() -> str:
     const pt = clientToSvgPoint(e.clientX, e.clientY);
 
     if (interaction.mode === "rotate") {
-      // Angle where 0° is straight up (-90° in standard atan2)
+      // Angle where 0° is straight up (-90° in standard atan2); free continuous rotation (Shift snaps 15°)
       let deg = (Math.atan2(pt.y - interaction.cy, pt.x - interaction.cx) * 180) / Math.PI + 90;
       deg = normalizeAngle(deg);
-      if (!e.shiftKey && ui.snapMm > 0) {
-        const nearest15 = Math.round(deg / 15) * 15;
-        if (Math.abs(deg - nearest15) <= 6) deg = normalizeAngle(nearest15);
+      if (e.shiftKey) {
+        deg = normalizeAngle(Math.round(deg / 15) * 15);
       }
       item.angle = deg;
       renderCanvasAndInspector();
@@ -2536,18 +2802,8 @@ def _build_app_js() -> str:
         pushUndo();
         interaction.moved = true;
       }
-      let ncx = pt.x + interaction.offsetX;
-      let ncy = pt.y + interaction.offsetY;
-
-      if (ui.snapMm > 0 && !e.shiftKey) {
-        const m = getRotatedMetrics(ncx, ncy, def.width_mm, def.height_mm, item.angle);
-        const p = getPanelForX(ncx);
-        const relLeft = m.left - p.offset_x_mm;
-        const snappedLeft = Math.round(relLeft / ui.snapMm) * ui.snapMm;
-        const snappedTop = Math.round(m.top / ui.snapMm) * ui.snapMm;
-        ncx = p.offset_x_mm + snappedLeft + m.rotW / 2;
-        ncy = snappedTop + m.rotH / 2;
-      }
+      const ncx = pt.x + interaction.offsetX;
+      const ncy = pt.y + interaction.offsetY;
 
       item.cx = round1(Math.max(-30, Math.min(TOTAL_W + 30, ncx)));
       item.cy = round1(Math.max(-30, Math.min(PANEL_H + 30, ncy)));
@@ -2593,14 +2849,12 @@ def _build_app_js() -> str:
         flip: it.flipX ? "Espejo" : "—",
         origin:
           it.kind === "hardware"
-            ? "Soporte Kit"
+            ? "Soporte"
             : it.kind === "custom"
-            ? "Boceto Propio"
+            ? "Herramienta propia"
             : def.preinstalled
-            ? "Preinstalado"
-            : def.include_in_initial_cut
-            ? "Sobre Inicial"
-            : "Vale Gratis",
+            ? "Cabecera instalada"
+            : "Herramienta",
       };
       if (it.kind === "hardware") grouped[p.id].hardware.push(row);
       else grouped[p.id].vinyls.push(row);
@@ -2650,33 +2904,28 @@ def _build_app_js() -> str:
       : window.location.origin + window.location.pathname;
     const shareUrl = baseUrl + hash;
 
-    try {
-      window.history.replaceState(null, "", hash);
-    } catch (_e) {
-      // ignore on file://
-    }
-
     const input = document.getElementById("shareUrlInput");
     input.value = shareUrl;
 
-    const valeUsed = [];
+    let hwCount = 0;
+    let toolCount = 0;
     const customUsed = [];
     state.items.forEach((it) => {
       const def = getDefinition(it);
       if (!def) return;
-      if (it.kind === "vinyl" && !def.preinstalled && !def.include_in_initial_cut) {
-        valeUsed.push(def.name);
+      if (it.kind === "hardware") {
+        hwCount++;
       } else if (it.kind === "custom") {
+        toolCount++;
         customUsed.push(`${def.name} (${fmtCm(def.width_mm)} × ${fmtCm(def.height_mm)} cm)`);
+      } else if (!def.preinstalled) {
+        toolCount++;
       }
     });
 
     const summaryLines = [
-      `<strong>Resumen de tu diseño:</strong> ${state.items.length} elementos colocados · Cabecera en <strong>Panel ${state.headerPanelId.slice(-1)}</strong>.`,
+      `<strong>Resumen de tu diseño:</strong> ${hwCount} soporte(s) y ${toolCount} herramienta(s) colocadas · Cabecera en <strong>Panel ${state.headerPanelId.slice(-1)}</strong>.`,
     ];
-    if (valeUsed.length) {
-      summaryLines.push(`<strong>Siluetas del Vale usadas (${valeUsed.length}):</strong> ${escapeXml(valeUsed.join(", "))}.`);
-    }
     if (customUsed.length) {
       summaryLines.push(`<strong>Herramientas propias añadidas (${customUsed.length}):</strong> ${escapeXml(customUsed.join(", "))}.`);
     }
@@ -2733,21 +2982,21 @@ def _build_app_js() -> str:
   headerPanelSelect.addEventListener("change", () => moveHeaderToPanel(headerPanelSelect.value));
   gridSelect.addEventListener("change", () => {
     ui.gridMm = Number(gridSelect.value);
+    saveLocal();
     renderCanvasAndInspector();
-  });
-  snapSelect.addEventListener("change", () => {
-    ui.snapMm = Number(snapSelect.value);
   });
 
   btnClearance.addEventListener("click", () => {
     ui.showClearance = !ui.showClearance;
     btnClearance.classList.toggle("active", ui.showClearance);
+    saveLocal();
     renderCanvasAndInspector();
   });
 
   btnXray.addEventListener("click", () => {
     ui.xrayMode = !ui.xrayMode;
     btnXray.classList.toggle("active", ui.xrayMode);
+    saveLocal();
     renderCanvasAndInspector();
   });
 
@@ -2813,25 +3062,159 @@ def _build_app_js() -> str:
     });
   });
 
-  // Tabs & catalog click delegation
+  // Tabs & Sidebar Drag-and-Drop to Canvas (no click-to-add)
   document.querySelectorAll(".tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
       tab.classList.add("active");
       ui.activeTab = tab.getAttribute("data-tab");
+      saveLocal();
       renderCatalog();
     });
   });
 
-  function handleCatalogAddClick(e) {
-    const card = e.target.closest("[data-add-id]");
-    if (!card) return;
-    addItemToCanvas(card.getAttribute("data-add-kind"), card.getAttribute("data-add-id"));
+  function pulseDragHint() {
+    if (!catalogDragHint) return;
+    catalogDragHint.classList.remove("pulse");
+    void catalogDragHint.offsetWidth;
+    catalogDragHint.classList.add("pulse");
   }
-  catalogList.addEventListener("click", handleCatalogAddClick);
-  customSavedList.addEventListener("click", handleCatalogAddClick);
 
-  // Custom tool form submit
+  function isClientOverStage(clientX, clientY) {
+    const vpRect = canvasViewport.getBoundingClientRect();
+    if (
+      clientX < vpRect.left ||
+      clientX > vpRect.right ||
+      clientY < vpRect.top ||
+      clientY > vpRect.bottom
+    ) {
+      return false;
+    }
+    const pt = clientToSvgPoint(clientX, clientY);
+    return pt.x >= -35 && pt.x <= TOTAL_W + 35 && pt.y >= -35 && pt.y <= PANEL_H + 35;
+  }
+
+  function updateCatalogDragGhost(clientX, clientY) {
+    if (!catalogDrag || !dragGhost) return;
+    const def = catalogDrag.def;
+    const svgRect = svgEl.getBoundingClientRect();
+    const pxPerMm = svgRect.width > 0 ? svgRect.width / 1718 : 0.5;
+    const gw = Math.max(24, Math.round(def.width_mm * pxPerMm));
+    const gh = Math.max(24, Math.round(def.height_mm * pxPerMm));
+    dragGhost.style.width = `${gw}px`;
+    dragGhost.style.height = `${gh}px`;
+    dragGhost.style.left = `${clientX}px`;
+    dragGhost.style.top = `${clientY}px`;
+    const over = isClientOverStage(clientX, clientY);
+    dragGhost.classList.toggle("outside-stage", !over);
+    canvasViewport.classList.toggle("drop-ready", over);
+  }
+
+  function startCatalogPointerDown(e) {
+    const delBtn = e.target.closest("[data-del-custom]");
+    if (delBtn) {
+      e.stopPropagation();
+      deleteCustomDef(delBtn.getAttribute("data-del-custom"));
+      return;
+    }
+    const card = e.target.closest("[data-drag-id]");
+    if (!card) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+
+    const kind = card.getAttribute("data-drag-kind");
+    const defId = card.getAttribute("data-drag-id");
+    let def = null;
+    if (kind === "vinyl") def = vinylMap.get(defId);
+    else if (kind === "hardware") def = hardwareMap.get(defId);
+    else if (kind === "custom") def = getCustomDef(defId);
+    if (!def) return;
+
+    if (kind === "hardware" && countPlacedByDef(defId) >= (def.max_qty || 1)) {
+      const existing = state.items.find((it) => it.def_id === defId);
+      if (existing) {
+        ui.selectedUid = existing.uid;
+        renderCanvasAndInspector();
+      }
+      showToast("Ya está colocado en el panel (arrástralo directamente allí)");
+      return;
+    }
+
+    if (e.pointerType === "mouse") {
+      e.preventDefault();
+    }
+
+    catalogDrag = {
+      pointerId: e.pointerId,
+      pointerType: e.pointerType,
+      kind,
+      defId,
+      def,
+      startX: e.clientX,
+      startY: e.clientY,
+      started: false,
+    };
+  }
+
+  catalogList.addEventListener("pointerdown", startCatalogPointerDown);
+  customSavedList.addEventListener("pointerdown", startCatalogPointerDown);
+
+  window.addEventListener("pointermove", (e) => {
+    if (!catalogDrag || e.pointerId !== catalogDrag.pointerId) return;
+    const dx = e.clientX - catalogDrag.startX;
+    const dy = e.clientY - catalogDrag.startY;
+
+    if (!catalogDrag.started) {
+      // On touch, allow normal vertical list scrolling if user swipes vertically first
+      if (catalogDrag.pointerType !== "mouse" && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+        catalogDrag = null;
+        return;
+      }
+      if (Math.hypot(dx, dy) < 6) return;
+
+      catalogDrag.started = true;
+      document.body.classList.add("is-dragging-catalog");
+      const innerMarkup =
+        catalogDrag.kind === "custom"
+          ? buildCustomSvgInner(catalogDrag.def)
+          : catalogDrag.def.svg_inner;
+      dragGhost.innerHTML = `<svg viewBox="0 0 ${catalogDrag.def.width_mm} ${catalogDrag.def.height_mm}" xmlns="http://www.w3.org/2000/svg">${innerMarkup}</svg>`;
+      dragGhost.classList.remove("hidden");
+    }
+
+    e.preventDefault();
+    updateCatalogDragGhost(e.clientX, e.clientY);
+  }, { passive: false });
+
+  function finishCatalogDrag(e, cancelled) {
+    if (!catalogDrag || e.pointerId !== catalogDrag.pointerId) return;
+    const session = catalogDrag;
+    catalogDrag = null;
+
+    document.body.classList.remove("is-dragging-catalog");
+    if (dragGhost) {
+      dragGhost.classList.add("hidden");
+      dragGhost.innerHTML = "";
+    }
+    canvasViewport.classList.remove("drop-ready");
+
+    if (cancelled) return;
+
+    if (!session.started) {
+      // Pure click on sidebar card: do NOT add, gently highlight drag hint
+      pulseDragHint();
+      return;
+    }
+
+    if (isClientOverStage(e.clientX, e.clientY)) {
+      const pt = clientToSvgPoint(e.clientX, e.clientY);
+      placeItemAtSvgCoords(session.kind, session.defId, pt.x, pt.y);
+    }
+  }
+
+  window.addEventListener("pointerup", (e) => finishCatalogDrag(e, false));
+  window.addEventListener("pointercancel", (e) => finishCatalogDrag(e, true));
+
+  // Custom tool form submit: save definition in browser storage so user can drag it onto any panel
   customForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("customName").value.trim();
@@ -2844,22 +3227,11 @@ def _build_app_js() -> str:
     const cid = "custom_" + Date.now().toString(36);
     pushUndo();
     state.customDefs.push({ id: cid, name, width_mm: wMm, height_mm: hMm, shape, color });
-    const p4 = PANELS.definitions[3] || PANELS.definitions[0];
-    const uid = `c_${cid}`;
-    state.items.push({
-      uid,
-      def_id: cid,
-      kind: "custom",
-      cx: round1(p4.offset_x_mm + PANEL_W / 2),
-      cy: round1(PANEL_H / 2),
-      angle: 0,
-      flipX: false,
-    });
-    ui.selectedUid = uid;
     document.getElementById("customName").value = "";
     saveLocal();
     renderAll();
-    showToast(`Boceto «${name}» añadido a escala 1:1`);
+    pulseDragHint();
+    showToast(`«${name}» guardada · Arrástrala al panel para colocarla`);
   });
 
   // Floating bar actions
@@ -2974,6 +3346,8 @@ def _build_app_js() -> str:
     applyZoom();
     updateFloatingBar();
   });
+
+  window.addEventListener("beforeunload", saveLocal);
 
   // Boot
   loadInitialState();
