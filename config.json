@@ -530,6 +530,25 @@
       "height_mm": 300.0,
       "rotate_90_for_cricut": false,
       "include_in_cricut_sheet": true
+    },
+    {
+      "id": "17_juego_espatulas",
+      "filename": "17_juego_espatulas.svg",
+      "name": "Juego de 4 Espátulas (8 a 15 × 18 cm)",
+      "color_key": "vinyl_maize_yellow_matte",
+      "preinstalled": false,
+      "panel_id": "panel_2",
+      "x_mm": 70.0,
+      "y_mm": 414.0,
+      "width_mm": 150.0,
+      "height_mm": 180.0,
+      "rotate_90_for_cricut": false,
+      "include_in_cricut_sheet": true,
+      "smallest_width_mm": 80.0,
+      "handle_width_mm": 36.0,
+      "flare_start_y_mm": 94.0,
+      "hole_top_margin_mm": 13.0,
+      "hole_diameter_mm": 13.0
     }
   ],
   "sticker_sheet_brother": {
@@ -606,7 +625,7 @@
       "title": "Pack Tricolor de Vinilos + Cinta Transportadora",
       "subtitle": "Vinilo permanente mate en 3 colores (Amarillo Maíz, Blanco y Rojo) + Transfer Tape",
       "items": [
-        "Siluetas en Amarillo Maíz (martillo, llave inglesa, alicates, tijeras, flexómetro 5M, 5 llaves fijas y coronación superior de la caja MoKo) + calibres en Blanco",
+        "Siluetas en Amarillo Maíz (martillo, juego de 4 espátulas, llave inglesa, alicates, tijeras, flexómetro 5M, 5 llaves fijas y coronación superior de la caja MoKo) + calibres en Blanco",
         "Código de 3 colores para distinguir al instante brocas (HORMIGÓN / MADERA / METAL) y puntas de destornillador (PLANO / PH / PZ / TORX)",
         "Cinta transportadora transparente (Transfer Tape) reutilizable: la coronación de la caja MoKo ya trae una puesta encima como muestra lista para pegar + tiras extra para el resto",
         "«EL TALLER DE CARLOS» y los vinilos frontales de la caja MoKo ya vienen instalados; usa el Vale para encargar tus herramientas indicando tipo y tamaño exactos (p. ej.: cúters, pistola de silicona, sierra, Allen...)"

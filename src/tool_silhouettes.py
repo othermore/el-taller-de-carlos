@@ -1907,6 +1907,122 @@ def build_16_claw_hammer(
 
 
 # ---------------------------------------------------------------------------
+# 17 — Nested Set of 4 Plastic Spatulas (8..15 cm wide x 18 cm tall)
+# ---------------------------------------------------------------------------
+
+
+@register_silhouette("17_juego_espatulas")
+def build_17_spatula_set(
+    item: dict[str, Any], cfg: dict[str, Any], fill: str
+) -> str:
+    """Build 1:1 silhouette for the 4-piece hanging spatula set (150 x 180 mm).
+
+    Geometry parameterized from real measurements:
+    - Outer largest spatula: 150 mm wide x 180 mm tall.
+    - Smallest front stacked spatula: 80 mm wide x 180 mm tall (indicated via
+      two symmetric 3.8 mm inner contour grooves so the vinyl stays one single
+      connected piece with effortless weeding).
+    - Handle: 36 mm wide (3.6 cm) from top down to y = 94 mm (9.4 cm), then
+      flaring smoothly out to the full 150 mm blade width.
+    - Hanging hole in handle: 13 mm (1.3 cm) diameter positioned 13 mm (1.3 cm)
+      below the top edge (center at cy = 19.5 mm).
+    """
+    w = float(item["width_mm"])
+    h = float(item["height_mm"])
+    cx = w / 2.0  # 75.0 mm
+
+    handle_w = float(item.get("handle_width_mm", 36.0))
+    half_hw = handle_w / 2.0  # 18.0 mm
+    flare_y0 = float(item.get("flare_start_y_mm", 94.0))
+    flare_y1 = min(h - 44.0, flare_y0 + 38.0)  # 132.0 mm
+
+    hole_top = float(item.get("hole_top_margin_mm", 13.0))
+    hole_d = float(item.get("hole_diameter_mm", 13.0))
+    hole_r = hole_d / 2.0
+    hole_cy = hole_top + hole_r  # 19.5 mm
+
+    # Outer 150 x 180 mm silhouette (clockwise)
+    outer_pts: list[tuple[float, float, float]] = [
+        # Rounded handle crown at top (y = 0.5, width = 36 mm)
+        (cx - half_hw, 0.5, 13.0),
+        (cx + half_hw, 0.5, 13.0),
+        # Subtle ergonomic grip waist & lower handle neck down to flare_y0 (94 mm)
+        (cx + half_hw, 34.0, 6.0),
+        (cx + half_hw - 1.4, 62.0, 10.0),
+        (cx + half_hw + 0.5, flare_y0, 6.0),
+        # Smooth angled shoulder flaring out to full 150 mm blade at y = 132 mm
+        (w - 0.5, flare_y1, 5.5),
+        # Wide scraping blade down to y = 179.5 mm
+        (w - 0.5, h - 0.5, 2.5),
+        (0.5, h - 0.5, 2.5),
+        (0.5, flare_y1, 5.5),
+        # Left angled shoulder returning to handle neck at y = 94 mm
+        (cx - half_hw - 0.5, flare_y0, 6.0),
+        (cx - half_hw + 1.4, 62.0, 10.0),
+        (cx - half_hw, 34.0, 6.0),
+    ]
+    outer_d = polygon_path(outer_pts, default_radius=2.5)
+
+    # Top handle hanging hole (evenodd counter-clockwise cutout)
+    hang_hole = circle_path(cx, hole_cy, hole_r, ccw=True)
+
+    # Symmetric 3.8 mm inner contour grooves hinting the nested 80 mm smallest spatula
+    # (stops 9.0 mm above bottom blade edge so vinyl remains 100% single-piece!)
+    small_w = float(item.get("smallest_width_mm", 80.0))
+    half_sw = small_w / 2.0  # 40.0 mm
+    gw = 3.8  # groove width >= 2.4 mm weeding rule
+    gy_top = flare_y0 + 14.0  # 108.0 mm
+    gy_sh = flare_y1 + 1.0    # 133.0 mm
+    gy_bot = h - 9.5          # 170.5 mm
+
+    # Left groove (CCW point order so evenodd subtracts cleanly!)
+    lx_in = cx - half_sw         # 35.0 mm
+    lx_out = lx_in - gw          # 31.2 mm
+    ln_in = cx - half_hw - 3.0   # 54.0 mm
+    ln_out = ln_in - gw          # 50.2 mm
+    left_groove = polygon_path(
+        [
+            (ln_out, gy_top, 1.4),
+            (lx_out, gy_sh, 2.5),
+            (lx_out, gy_bot, 1.6),
+            (lx_in, gy_bot, 1.6),
+            (lx_in, gy_sh + 1.0, 2.0),
+            (ln_in, gy_top, 1.4),
+        ],
+        default_radius=1.4,
+    )
+
+    # Right groove (CCW point order so evenodd subtracts cleanly!)
+    rx_in = cx + half_sw         # 115.0 mm
+    rx_out = rx_in + gw          # 118.8 mm
+    rn_in = cx + half_hw + 3.0   # 96.0 mm
+    rn_out = rn_in + gw          # 99.8 mm
+    right_groove = polygon_path(
+        [
+            (rn_in, gy_top, 1.4),
+            (rx_in, gy_sh + 1.0, 2.0),
+            (rx_in, gy_bot, 1.6),
+            (rx_out, gy_bot, 1.6),
+            (rx_out, gy_sh, 2.5),
+            (rn_out, gy_top, 1.4),
+        ],
+        default_radius=1.4,
+    )
+
+    body = [
+        '  <g id="layer_silhouette">',
+        "  "
+        + path_element(
+            f"{outer_d} {hang_hole} {left_groove} {right_groove}",
+            fill,
+            elem_id="spatula_set_body",
+        ),
+        "  </g>",
+    ]
+    return build_svg_document(w, h, body)
+
+
+# ---------------------------------------------------------------------------
 # Batch generation API
 # ---------------------------------------------------------------------------
 

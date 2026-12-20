@@ -345,21 +345,16 @@ def generate_general_plan_preview(
     p4_x = panel_offsets["panel_4"]
     body.extend(
         [
-            # Free expansion zone in Panel 2
-            f'    <path d="M {fmt(p2_x + 22)} {fmt(oy + 144)} '
-            f'L {fmt(p2_x + 375)} {fmt(oy + 144)} '
-            f'L {fmt(p2_x + 375)} {fmt(oy + 402)} '
-            f'L {fmt(p2_x + 276)} {fmt(oy + 402)} '
-            f'L {fmt(p2_x + 276)} {fmt(oy + 588)} '
-            f'L {fmt(p2_x + 22)} {fmt(oy + 588)} Z" '
-            f'fill="none" stroke="#F4B41A" stroke-opacity="0.48" stroke-width="1.5" stroke-dasharray="8 6" stroke-linejoin="round"/>',
-            f'    <text x="{fmt(p2_x + 198)}" y="{fmt(oy + 272)}" font-family="DIN Condensed" '
+            # Free expansion zone in Panel 2 (above the spatula set & hammer)
+            f'    <rect x="{fmt(p2_x + 22)}" y="{fmt(oy + 144)}" width="353" height="250" '
+            f'rx="8" fill="none" stroke="#F4B41A" stroke-opacity="0.48" stroke-width="1.5" stroke-dasharray="8 6"/>',
+            f'    <text x="{fmt(p2_x + 198)}" y="{fmt(oy + 252)}" font-family="DIN Condensed" '
             f'font-weight="bold" font-stretch="condensed" font-size="22" letter-spacing="1.4" '
             f'fill="#F4B41A" fill-opacity="0.84" text-anchor="middle">ZONA LIBRE</text>',
-            f'    <text x="{fmt(p2_x + 198)}" y="{fmt(oy + 298)}" font-family="Helvetica Neue" '
+            f'    <text x="{fmt(p2_x + 198)}" y="{fmt(oy + 278)}" font-family="Helvetica Neue" '
             f'font-size="10.2" fill="#D1D5DB" fill-opacity="0.86" text-anchor="middle">'
             f'Espacio para herramientas adicionales y nuevas siluetas</text>',
-            f'    <text x="{fmt(p2_x + 198)}" y="{fmt(oy + 317)}" font-family="Helvetica Neue" '
+            f'    <text x="{fmt(p2_x + 198)}" y="{fmt(oy + 297)}" font-family="Helvetica Neue" '
             f'font-size="9.6" fill="#9CA3AF" text-anchor="middle">'
             f'(Llave de fuerza, tenazas, escuadra, sargentos...)</text>',
             # Additional side free space in Panel 3 to the left of the 310 mm drill-bit bar
@@ -469,7 +464,7 @@ def generate_catalog_preview(
 ) -> tuple[Path, Path, str]:
     """Generate visual audit grid `catalogo_siluetas.svg` and `.png` (`w=2200`)."""
     items = cfg["vinyl_items"]
-    cols = 4 if len(items) == 16 else 3
+    cols = 4 if len(items) >= 16 else 3
     rows = (len(items) + cols - 1) // cols
 
     card_w = 360.0

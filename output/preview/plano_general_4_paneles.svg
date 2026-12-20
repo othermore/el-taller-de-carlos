@@ -86,10 +86,10 @@
     <circle cx="1693" cy="955" r="7" fill="#1B1D1F" stroke="#525860" stroke-width="1.3"/>
     <circle cx="1693" cy="955" r="2.2" fill="#3B4046"/>
     <text x="1524.5" y="1019" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="22" fill="#2B2E31" text-anchor="middle">PANEL 4 (DERECHA)</text>
-    <path d="M 534 329 L 887 329 L 887 587 L 788 587 L 788 773 L 534 773 Z" fill="none" stroke="#F4B41A" stroke-opacity="0.48" stroke-width="1.5" stroke-dasharray="8 6" stroke-linejoin="round"/>
-    <text x="710" y="457" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="22" letter-spacing="1.4" fill="#F4B41A" fill-opacity="0.84" text-anchor="middle">ZONA LIBRE</text>
-    <text x="710" y="483" font-family="Helvetica Neue" font-size="10.2" fill="#D1D5DB" fill-opacity="0.86" text-anchor="middle">Espacio para herramientas adicionales y nuevas siluetas</text>
-    <text x="710" y="502" font-family="Helvetica Neue" font-size="9.6" fill="#9CA3AF" text-anchor="middle">(Llave de fuerza, tenazas, escuadra, sargentos...)</text>
+    <rect x="534" y="329" width="353" height="250" rx="8" fill="none" stroke="#F4B41A" stroke-opacity="0.48" stroke-width="1.5" stroke-dasharray="8 6"/>
+    <text x="710" y="437" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="22" letter-spacing="1.4" fill="#F4B41A" fill-opacity="0.84" text-anchor="middle">ZONA LIBRE</text>
+    <text x="710" y="463" font-family="Helvetica Neue" font-size="10.2" fill="#D1D5DB" fill-opacity="0.86" text-anchor="middle">Espacio para herramientas adicionales y nuevas siluetas</text>
+    <text x="710" y="482" font-family="Helvetica Neue" font-size="9.6" fill="#9CA3AF" text-anchor="middle">(Llave de fuerza, tenazas, escuadra, sargentos...)</text>
     <rect x="931" y="787" width="62" height="138" rx="6" fill="none" stroke="#F4B41A" stroke-opacity="0.44" stroke-width="1.3" stroke-dasharray="6 5"/>
     <text x="962" y="853" font-family="DIN Condensed" font-weight="bold" font-stretch="condensed" font-size="15.0" letter-spacing="1.0" fill="#F4B41A" fill-opacity="0.82" text-anchor="middle">LIBRE</text>
     <text x="962" y="871" font-family="Helvetica Neue" font-size="8.6" fill="#9CA3AF" text-anchor="middle">Accesorios</text>
@@ -197,6 +197,9 @@
     <g id="preview_16_martillo">
       <path fill="#F4B41A" fill-rule="evenodd" stroke="none" d="M 806 613 C 806 611.89 806.89 611 808 611 L 825.7 611 C 825.86 611 826.13 611.04 826.29 611.09 L 833.71 613.41 C 833.87 613.46 834.14 613.5 834.3 613.5 L 867.75 613.5 C 867.89 613.5 868.11 613.52 868.25 613.55 L 900 620.09 C 901.11 620.32 902 621.41 902 622.54 L 902 627.5 C 902 628.61 901.13 629.7 900.05 629.94 L 869.27 636.94 C 869.12 636.97 868.87 637 868.72 637 L 835.27 637 C 835.12 637 834.88 637.03 834.73 637.06 L 826.21 638.95 C 826.1 638.98 825.9 639 825.78 639 L 808 639 C 806.89 639 806 638.11 806 637 Z"/>
       <path fill="#F4B41A" fill-rule="evenodd" stroke="none" d="M 844.98 644.78 C 844.99 643.8 845.8 643 846.78 643 L 861.22 643 C 862.2 643 863.01 643.8 863.02 644.78 L 865.49 889.99 C 865.5 890.55 865.36 891.43 865.18 891.95 L 862.87 898.9 C 862.11 901.16 859.56 903 857.17 903 L 850.83 903 C 848.44 903 845.89 901.16 845.13 898.9 L 842.82 891.95 C 842.64 891.43 842.5 890.55 842.51 889.99 Z"/>
+    </g>
+    <g id="preview_17_juego_espatulas">
+      <path fill="#F4B41A" fill-rule="evenodd" stroke="none" d="M 639 612.5 C 639 605.32 644.82 599.5 652 599.5 L 662 599.5 C 669.18 599.5 675 605.32 675 612.5 L 675 632.85 C 675 632.93 675 633.07 674.99 633.15 L 673.63 660.45 C 673.61 660.75 673.62 661.24 673.63 661.55 L 675.33 690.05 C 675.42 691.68 676.6 693.74 677.94 694.66 L 729.09 729.36 C 730.42 730.27 731.5 732.31 731.5 733.91 L 731.5 776 C 731.5 777.38 730.38 778.5 729 778.5 L 585 778.5 C 583.62 778.5 582.5 777.38 582.5 776 L 582.5 733.91 C 582.5 732.31 583.58 730.27 584.91 729.36 L 636.05 694.66 C 637.4 693.74 638.58 691.68 638.67 690.05 L 640.37 661.55 C 640.38 661.24 640.39 660.75 640.37 660.45 L 639.01 633.15 C 639 633.07 639 632.93 639 632.85 Z M 657 612 C 653.41 612 650.5 614.91 650.5 618.5 C 650.5 622.09 653.41 625 657 625 C 660.59 625 663.5 622.09 663.5 618.5 C 663.5 614.91 660.59 612 657 612 Z M 632.89 707 C 632.51 707 632.01 707.25 631.78 707.55 L 613.71 731.33 C 613.43 731.7 613.2 732.38 613.2 732.84 L 613.2 767.9 C 613.2 768.78 613.92 769.5 614.8 769.5 L 615.4 769.5 C 616.28 769.5 617 768.78 617 767.9 L 617 733.65 C 617 733.29 617.17 732.76 617.38 732.47 L 634.99 708.38 C 635.55 707.62 635.23 707 634.29 707 Z M 679.71 707 C 678.77 707 678.45 707.62 679.01 708.38 L 696.62 732.47 C 696.83 732.76 697 733.29 697 733.65 L 697 767.9 C 697 768.78 697.72 769.5 698.6 769.5 L 699.2 769.5 C 700.08 769.5 700.8 768.78 700.8 767.9 L 700.8 732.84 C 700.8 732.38 700.57 731.7 700.29 731.33 L 682.22 707.55 C 681.99 707.25 681.49 707 681.11 707 Z"/>
     </g>
   </g>
   <g id="layer_physical_hardware">

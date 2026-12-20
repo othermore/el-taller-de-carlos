@@ -25,7 +25,7 @@ taller.kidux.org {
 
 ## Cómo añadir futuras siluetas para Carlos (sincronización automática)
 
-Actualmente el catálogo incluye **16 piezas de vinilo** (iniciales y bajo demanda), todos los soportes del kit y los 12 imanes `zalati`.
+Actualmente el catálogo incluye **17 piezas de vinilo** (iniciales y bajo demanda), todos los soportes del kit y los 12 imanes `zalati`.
 Cuando diseñes una herramienta nueva para Carlos:
 1. Añade su entrada en `config.json` (puedes marcar `"is_new": true` para mostrar la insignia **`¡NUEVA!`**) y su generador en `src/tool_silhouettes.py`.
 2. Ejecuta:

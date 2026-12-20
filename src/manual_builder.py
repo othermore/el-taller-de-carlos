@@ -512,7 +512,8 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
   $\square$\hspace{{4pt}}\textbf{{{magbar_cnt} Barras Magnéticas {magbar_w_cm} $\times$ {magbar_h_cm} cm}} (imán útil {magbar_act_cm} cm, {magbar_kg} kg/barra) &
   $\square$\hspace{{4pt}}\textbf{{1 Portadestornilladores PARFCO}} (acero negro {parfco_w_cm} cm, {parfco_holes} orificios) \\
   $\square$\hspace{{4pt}}\textbf{{1 Caja Organizadora MoKo}} ({moko_w_cm} $\times$ {moko_h_cm} cm; vinilos frontales instalados) &
-  $\square$\hspace{{4pt}}\textbf{{1 Sobre Vinilos Tricolor + Transfer Tape}} (1 muestra preparada + resto para colocar) \\
+  $\square$\hspace{{4pt}}\textbf{{1 Juego 4 Espátulas Plásticas}} (8 a 15 $\times$ 18 cm; aplicar vinilos y colgar) \\
+  \multicolumn{{2}}{{@{{}}l@{{}}}}{{$\square$\hspace{{4pt}}\textbf{{1 Sobre Vinilos Tricolor + Transfer Tape}} (1 muestra preparada + siluetas y tiras reutilizables para el resto) + \textbf{{Tarjetón Vale}}}} \\
 \end{{tabularx}}}}
 
 \SubHead{{B) TORNILLERÍA Y ACCESORIOS CLASIFICADOS POR BOLSAS}}
@@ -715,21 +716,21 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
 {{\small El \textbf{{SOBRE VINILOS}} incluye las piezas cortadas en vinilo permanente mate listas para colocar (además de la cabecera del tablero y del frontal de la caja MoKo, que ya vienen instalados):
 \begin{{itemize}}
   \item \textbf{{Coronación de la caja MoKo (muestra ya preparada):}} Viene con su \textbf{{cinta transportadora transparente (Transfer Tape) ya pegada encima}} para que veas cómo queda preparada y solo tengas que retirar el papel blanco trasero y alinearla sobre la caja.
-  \item \textbf{{Siluetas y calibres (Amarillo Maíz y Blanco Mate):}} Martillo, llave inglesa, alicates, tijeras de electricista, flexómetro (\textbf{{5M}}) y juego de 5 llaves fijas con sus medidas (\textbf{{6-7 · 8-9 · 10-11 · 12-13 · 14-15}}).
+  \item \textbf{{Siluetas y calibres (Amarillo Maíz y Blanco Mate):}} Martillo, \textbf{{juego de 4 espátulas}} (15 $\times$ 18 cm), llave inglesa, alicates, tijeras de electricista, flexómetro (\textbf{{5M}}) y juego de 5 llaves fijas con sus medidas (\textbf{{6-7 · 8-9 · 10-11 · 12-13 · 14-15}}).
   \item \textbf{{Código tricolor de identificación rápida:}} Etiquetas de brocas \textbf{{\color{{RojoTaller}}HORMIGÓN (Rojo)}} · \textbf{{\color{{AmarilloOscuro}}MADERA (Amarillo)}} · \textbf{{METAL (Blanco)}}, y guía de destornilladores \textbf{{\color{{AmarilloOscuro}}PLANO / TORX}} · \textbf{{\color{{RojoTaller}}PH1 / PH2}} · \textbf{{PZ1 / PZ2}}.
   \item \textbf{{Tus herramientas a medida (Tarjetón Vale):}} El tarjetón del Vale incluido en tu kit es para \textbf{{encargar las siluetas de las herramientas que tú tengas}}, indicando el \textbf{{tipo y su tamaño exacto}} para diseñarlas a escala 1:1 (\textit{{ejemplos: cúters, pistola de silicona, sierra de arco, llaves Allen, sargentos o cualquier otra}}).
 \end{{itemize}}}}
 
-\SubHead{{4.2 CÓMO PEGAR EL RESTO DE VINILOS Y REUTILIZAR LA CINTA TRANSPORTADORA}}
+\SubHead{{4.2 CÓMO USAR LAS ESPÁTULAS DEL KIT Y REUTILIZAR LA CINTA TRANSPORTADORA}}
 {{\small
 \begin{{enumerate}}
   \item \textbf{{Limpia la superficie:}} Pasa un paño con un poco de alcohol por la melamina Gris Gu para eliminar polvo y grasa. Deja secar 1 minuto.
-  \item \textbf{{Siluetas de una pieza vs. rótulos con letras sueltas:}} Las siluetas enteras (martillo, llave inglesa, alicates, tijeras...) se despegan del papel blanco y se pegan directamente como una pegatina normal. Para piezas con \textbf{{letras o números sueltos}} (brocas, destornilladores o calibres), usa las \textbf{{tiras de Transfer Tape transparente}} del sobre —o reutiliza la misma que retiraste de la coronación MoKo—: pégala sobre el rótulo como viste en la pieza de muestra, frota con una tarjeta para que todas las letras se adhieran al plástico transparente, levántala dejando atrás el papel blanco y llévala al panel.
-  \item \textbf{{Frota fuerte y retira a 180° (¡reutilizable!):}} Con el vinilo presentado en el tablero, \textbf{{frota con mucha firmeza}} usando una tarjeta de plástico (para que el adhesivo se fije a la textura mate) y despega el Transfer Tape \textbf{{doblándolo casi 180° rasante a la madera}}. \textit{{No tires la lámina transparente: cada tira sirve para pegar varios rótulos seguidos.}}
+  \item \textbf{{Siluetas de una pieza vs. rótulos con letras sueltas:}} Las siluetas enteras (martillo, espátulas, llave inglesa, alicates, tijeras...) se despegan del papel blanco y se pegan directamente como una pegatina normal. Para piezas con \textbf{{letras o números sueltos}} (brocas, destornilladores o calibres), usa las \textbf{{tiras de Transfer Tape transparente}} del sobre —o reutiliza la misma que retiraste de la coronación MoKo—: pégala sobre el rótulo como viste en la pieza de muestra, pasa la \textbf{{espátula amarilla pequeña (8 cm)}} de tu kit para que las letras se adhieran al plástico transparente, levántala dejando atrás el papel blanco y llévala al panel.
+  \item \textbf{{Frota con la espátula y retira a 180° (¡reutilizable!):}} Presenta el vinilo en el tablero y \textbf{{pasa con firmeza la espátula amarilla del centro hacia los bordes}} para sacar el aire y fijar el adhesivo a la textura mate (\textit{{si frotas directo sobre un vinilo sin Transfer Tape, pon un paño fino o cinta de carrocero en el filo para no marcarlo}}). Retira el Transfer Tape \textbf{{doblándolo casi 180° rasante a la madera}} y guarda la tira transparente para el siguiente rótulo.
 \end{{enumerate}}}}
 
-\SubHead{{4.3 ALCAYATAS Y GANCHOS (BOLSA E)}}
-{{\small Marca el punto de colgado, haz un agujero guía fino de \textbf{{Ø 2 mm}} (máx. 10 mm fondo) y enrosca las \textbf{{alcayatas cortas (12--16 mm, Bolsa E)}} sin atravesar los {thick_mm} mm. Para herramientas pesadas, usa los \textbf{{ganchos metálicos en «U» o «L»}} con tornillos cortos de la \textbf{{Bolsa D}}.}}
+\SubHead{{4.3 COLGADO DE LAS 4 ESPÁTULAS, ALCAYATAS Y GANCHOS (BOLSA E)}}
+{{\small Marca cada punto de colgado, haz guía fina (\textbf{{Ø 2 mm}}, máx. 10 mm fondo) y enrosca las \textbf{{alcayatas cortas (12--16 mm, Bolsa E)}} sin atravesar los {thick_mm} mm (o ganchos en «U»/«L» con tornillos cortos de la \textbf{{Bolsa D}} para piezas pesadas). \textbf{{Para el juego de 4 espátulas (8 a 15 $\times$ 18 cm):}} una vez pegados tus vinilos, pega su silueta amarilla, enrosca \textbf{{una sola alcayata corta}} centrada en el agujero del mango y \textbf{{cuélgalas las 4 juntas apiladas de mayor a menor}} (15 cm detrás hasta 8 cm delante).}}
 
 \vspace{{2.5mm}}
 \begin{{trucoTaller}}[TRUCOS DE TALLER Y TOPES MAGNÉTICOS (BOLSA D)]
