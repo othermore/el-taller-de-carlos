@@ -273,19 +273,20 @@ def _build_vale_page_body(web_domain: str, web_url: str, banner_title: str) -> s
   \node[text=AmarilloMaiz] at (8.6cm, 14.72cm) {{\dinfont\fontsize{{12.5}}{{13}}\selectfont EDICIÓN ILIMITADA AMIGO INVISIBLE · ESCALA REAL 1:1}};
 
   % Texto cercano de bienvenida
-  \node[anchor=north, text=BlancoVinilo, align=center] at (8.6cm, 13.75cm) {{%
-    \begin{{minipage}}{{13.8cm}}
+  \node[anchor=north, text=BlancoVinilo, align=center] at (8.6cm, 13.88cm) {{%
+    \begin{{minipage}}{{13.9cm}}
       \centering\normalsize
-      ¿Tienes \textbf{{sierra de arco, pistola de silicona, cúters, llaves Allen, sargentos, llave de fuerza}} o cualquier herramienta nueva que quieras integrar en tu panel?\\[4pt]
-      Canjea este vale las veces que quieras y te entregaré su \textbf{{\color{{AmarilloMaiz}}silueta exacta en vinilo permanente mate}} cortada, pelada y lista para pegar sobre tu melamina Gris Gu.
+      Este vale sirve para \textbf{{\color{{AmarilloMaiz}}encargar las siluetas de tus propias herramientas}}, indicando el \textbf{{tipo de herramienta y su tamaño exacto}} para diseñarlas y cortarlas a escala 1:1.\\[3.5pt]
+      {{\small\color{{GrisClaro}}\textit{{Ejemplos: cúters, pistola de silicona, sierra de arco, llaves Allen, sargentos, nivel o cualquier otra herramienta de tu taller.}}}}\\[3.5pt]
+      Canjéalo las veces que quieras y recibirás cada vinilo permanente mate listo para pegar sobre tu melamina Gris Gu.
     \end{{minipage}}
   }};
 
   % 3 Tarjetas de pasos (1, 2, 3) equilibradas con pie técnico
   \foreach \num/\xcard/\titulo/\desc/\foot in {{
     1/1.25/COLOCA Y MIDE/{{Pon tu herramienta plana sobre una mesa o folio junto a un flexómetro o regla.}}/{{Referencia real 1:1}},
-    2/6.25/FOTO CENITAL/{{Haz una foto recta desde arriba (sin ángulo) y apunta su largo $\times$ ancho en cm.}}/{{Sin perspectiva}},
-    3/11.25/ENVÍA Y PEGA/{{Mándamela por WhatsApp (o tu enlace web) y te doy tu vinilo cortado a escala 1:1.}}/{{Gratis e ilimitado}}
+    2/6.25/TIPO Y MEDIDAS/{{Haz una foto cenital e indica el tipo de herramienta y su largo $\times$ ancho exactos en cm.}}/{{Tipo + tamaño exacto}},
+    3/11.25/ENVÍA Y PEGA/{{Mándamela por WhatsApp (o con tu enlace web) y te entrego el vinilo cortado a 1:1.}}/{{Gratis e ilimitado}}
   }} {{
     \fill[white] (\xcard cm, 5.75cm) rectangle (\xcard cm + 4.70cm, 10.65cm);
     \fill[AmarilloMaiz] (\xcard cm, 9.72cm) rectangle (\xcard cm + 4.70cm, 10.65cm);
@@ -472,7 +473,7 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
 
 \begin{{trucoTaller}}[¡BIENVENIDO A TU NUEVO TALLER, CARLOS!]
   {{\small Este panel organizador modular está pensado para estrenar tu garaje como se merece: con todas tus herramientas siempre a la vista y ordenadas al milímetro.
-  \textbf{{El rótulo «EL TALLER DE CARLOS» ya viene instalado}} en uno de los tableros; los 4 paneles llegan sin perforar y toda la tornillería está clasificada en bolsitas (\textbf{{Bolsas A a E}}). Antes de taladrar, puedes probar tu propia distribución a escala 1:1 desde el móvil o PC en \textbf{{\color{{RojoTaller}}{web_domain}}}, y junto al sobre de vinilos tienes tu tarjetón \textbf{{«Vale oficial por siluetas de vinilo a medida»}}.}}
+  \textbf{{El rótulo «EL TALLER DE CARLOS» ya viene instalado}} en uno de los tableros; los 4 paneles llegan sin perforar y toda la tornillería está clasificada en bolsitas (\textbf{{Bolsas A a E}}). Antes de taladrar, puedes probar tu propia distribución a escala 1:1 desde el móvil o PC en \textbf{{\color{{RojoTaller}}{web_domain}}}, y junto al sobre de vinilos tienes tu tarjetón \textbf{{«Vale por siluetas a medida»}} para encargar los vinilos de tus herramientas indicando su tipo y tamaño exactos.}}
 \end{{trucoTaller}}
 
 \SubHead{{GUÍA RÁPIDA DE CONTENIDO}}
@@ -716,7 +717,7 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
   \item \textbf{{Siluetas en Amarillo Maíz:}} Martillo, llave inglesa, alicates, tijeras de electricista, flexómetro, juego de 5 llaves fijas y \textbf{{kit de 3 vinilos para la caja MoKo}} (coronación superior en madera, continuación en el respaldo de {moko_up_cm} cm y marco frontal dividido).
   \item \textbf{{Calibres y rótulos en Blanco Mate:}} Medidas \textbf{{6-7 · 8-9 · 10-11 · 12-13 · 14-15}}, rótulo \textbf{{5M}} del flexómetro y etiquetas \textbf{{LÁPICES / PEQUEÑAS HERRAMIENTAS}} de la caja MoKo.
   \item \textbf{{Código tricolor de identificación rápida:}} Etiquetas de brocas \textbf{{\color{{RojoTaller}}HORMIGÓN (Rojo)}} · \textbf{{\color{{AmarilloOscuro}}MADERA (Amarillo)}} · \textbf{{METAL (Blanco)}}, y guía de destornilladores \textbf{{\color{{AmarilloOscuro}}PLANO / TORX}} · \textbf{{\color{{RojoTaller}}PH1 / PH2}} · \textbf{{PZ1 / PZ2}}.
-  \item \textbf{{Ampliación a medida (Tarjetón Vale):}} Para herramientas cuyo tamaño varía según tu modelo (sierra de arco, pistola de silicona, cúters, llaves Allen o cualquier herramienta adicional), usa el \textbf{{tarjetón del Vale}} incluido en tu kit para pedir sus siluetas exactas a escala 1:1.
+  \item \textbf{{Tus herramientas a medida (Tarjetón Vale):}} El tarjetón del Vale incluido en tu kit es para \textbf{{encargar las siluetas de las herramientas que tú tengas}}, indicando el \textbf{{tipo y su tamaño exacto}} para diseñarlas a escala 1:1 (\textit{{ejemplos: cúters, pistola de silicona, sierra de arco, llaves Allen, sargentos o cualquier otra}}).
 \end{{itemize}}}}
 
 \SubHead{{4.2 CÓMO APLICAR LOS VINILOS CON CINTA TRANSPORTADORA (TRANSFER TAPE)}}
@@ -1057,11 +1058,14 @@ def build_manual_pdf(
         manual_pdf, output_manual_dir, prefix="page_", dpi=180
     )
 
-    # 2. Standalone 1-page Vale Cardstock PDF
+    # 2. Standalone 1-page Vale Cardstock PDF + PNG
     vale_tex = manual_dir / "vale_siluetas_carlos_a4.tex"
     vale_tex.write_text(build_vale_standalone_latex(cfg), encoding="utf-8")
     vale_pdf, vale_log = _compile_xelatex_job(
         vale_tex, output_manual_dir, "VALE_SILUETAS_CARLOS_A4", passes=2
+    )
+    vale_pngs = _render_pdf_pages_to_png(
+        vale_pdf, output_manual_dir, prefix="vale_page_", dpi=180
     )
 
     # 3. Home Brother MFC-L2710DW 1-page B&W 4-quadrant Sticker Sheet PDF + PNG
