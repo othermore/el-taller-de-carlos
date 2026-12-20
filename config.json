@@ -610,12 +610,13 @@
     },
     {
       "code": "BOLSA E",
-      "title": "Cinta Adhesiva Extrafuerte",
-      "subtitle": "Fijación de la caja organizadora MoKo (y apoyo opcional en barras)",
+      "title": "Cintas de Montaje y Carrocero",
+      "subtitle": "Fijación de la caja MoKo, taladrado limpio y ayuda al colgado",
       "items": [
-        "Cinta de doble cara extrafuerte (para pegar firme la caja organizadora MoKo a la melamina y, opcionalmente, apoyar el dorso de las barras magnéticas)"
+        "Cinta de doble cara extrafuerte (para fijar la caja MoKo y apoyar barras magnéticas)",
+        "Cinta de carrocero (para taladrar melamina sin astillar y sujetar tuercas espaciadoras al colgar)"
       ],
-      "usage_step": "Paso 2 (Montaje en mesa)"
+      "usage_step": "Pasos 1, 2 y 3"
     },
     {
       "code": "BOLSA F",
@@ -649,6 +650,6 @@
     "Flexómetro (cinta métrica) y lápiz",
     "Destornillador / puntas PZ2 y PH2",
     "Llave fija o vaso para tuercas M5 (8 mm)",
-    "Cinta de carrocero y un retal de madera o cartón grueso (para taladrar la melamina sin astillar)"
+    "Retal de madera o cartón grueso para apoyar debajo al taladrar (la cinta de carrocero va en la Bolsa E)"
   ]
 }

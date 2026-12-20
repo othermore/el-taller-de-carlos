@@ -77,14 +77,14 @@ def _build_bags_table_rows(cfg: dict[str, Any]) -> str:
             )
         rows.append(
             rf"\leavevmode\footnotesize\strut\CheckBoxCell & "
-            rf"\leavevmode\tikz[baseline=(b.base)]\node[fill={badge_bg}, text={badge_fg}, inner xsep=3pt, inner ysep=2.0pt, minimum width=2.12cm, rounded corners=1.3pt, font=\dinfont\fontsize{{9.2}}{{10}}\selectfont] (b) {{\strut {code}}}; & "
+            rf"\leavevmode\tikz[baseline=(b.base)]\node[fill={badge_bg}, text={badge_fg}, inner xsep=3pt, inner ysep=1.7pt, minimum width=2.12cm, rounded corners=1.3pt, font=\dinfont\fontsize{{9.2}}{{10}}\selectfont] (b) {{\strut {code}}}; & "
             rf"\leavevmode{{\footnotesize\strut\textbf{{{title}}}: {items_tex}}} & "
-            rf"\leavevmode{{\scriptsize\strut\color{{GrisMedio}}{usage}}} \\ \addlinespace[1.5pt]\midrule\addlinespace[2.0pt]"
+            rf"\leavevmode{{\scriptsize\strut\color{{GrisMedio}}{usage}}} \\ \addlinespace[0.8pt]\midrule\addlinespace[1.3pt]"
         )
     if rows:
         rows[-1] = rows[-1].replace(
-            r"\addlinespace[1.5pt]\midrule\addlinespace[2.0pt]",
-            r"\addlinespace[1.5pt]\bottomrule",
+            r"\addlinespace[0.8pt]\midrule\addlinespace[1.3pt]",
+            r"\addlinespace[0.8pt]\bottomrule",
         )
     return "\n".join(rows)
 
@@ -517,11 +517,11 @@ def build_latex_source(cfg: dict[str, Any]) -> str:
 \end{{tabularx}}}}
 
 \SubHead{{B) TORNILLERÍA Y ACCESORIOS CLASIFICADOS POR BOLSAS}}
-\noindent{{\setlength{{\parskip}}{{0pt}}\renewcommand{{\arraystretch}}{{1.05}}\setlength{{\tabcolsep}}{{4pt}}
+\noindent{{\setlength{{\parskip}}{{0pt}}\renewcommand{{\arraystretch}}{{1.01}}\setlength{{\tabcolsep}}{{4pt}}
 \begin{{tabularx}}{{\textwidth}}{{@{{}} c c >{{\leavevmode\raggedright\arraybackslash}}X >{{\leavevmode\raggedright\arraybackslash}}p{{2.60cm}} @{{}}}}
   \toprule
   \footnotesize\textbf{{OK}} & \footnotesize\textbf{{BOLSA}} & \footnotesize\textbf{{CONTENIDO DETALLADO}} & \footnotesize\textbf{{CUÁNDO SE USA}} \\
-  \midrule\addlinespace[2.0pt]
+  \midrule\addlinespace[1.3pt]
   {bags_rows}
 \end{{tabularx}}}}
 
@@ -624,7 +624,7 @@ A continuación se muestra un alzado completo a escala de los 4 paneles montados
 
 \vspace{{1.5mm}}
 \begin{{trucoTaller}}[TRUCO DE CARPINTERO: TALADRAR MELAMINA SIN DESCONCHARLA]
-  {{\small Para evitar astillas en la melamina Gris Gu, usa siempre el \textbf{{método «sándwich»}}: (1) pega \textbf{{cinta de carrocero}} por delante y por detrás, (2) apoya firme un \textbf{{retal de madera mártir}} debajo de la salida de la broca, (3) usa \textbf{{broca de madera con punta centradora}} a velocidad media y \textbf{{NUNCA actives el percutor}}.}}
+  {{\small Para evitar astillas en la melamina Gris Gu, usa siempre el \textbf{{método «sándwich»}}: (1) pega \textbf{{cinta de carrocero (Bolsa E)}} por delante y por detrás, (2) apoya firme un \textbf{{retal de madera mártir}} debajo de la salida de la broca, (3) usa \textbf{{broca de madera con punta centradora}} a velocidad media y \textbf{{NUNCA actives el percutor}}.}}
 \end{{trucoTaller}}
 
 % ==============================================================================
@@ -696,7 +696,7 @@ Con los soportes ya fijados en mesa, llega el momento de colgar los 4 paneles. P
 
 \vspace{{1.5mm}}
 \begin{{trucoTaller}}[TRUCO PARA QUE LOS SEPARADORES TRASEROS NO SE CAIGAN AL COLGAR]
-  Sujetar una tuerca/arandela separadora detrás del tablero mientras aciertas en el taco puede desesperar a cualquiera. \textbf{{Solución rápida:}} pega cada separador trasero (\textbf{{Bolsa B}}) por la cara posterior del tablero centrado sobre su agujero usando una pequeña tira de \textbf{{cinta de carrocero}}. Así podrás presentar el panel con total comodidad y pasar el tirafondo a la primera sin que se mueva ni uno.
+  Sujetar una tuerca/arandela separadora detrás del tablero mientras aciertas en el taco puede desesperar a cualquiera. \textbf{{Solución rápida:}} pega cada separador trasero (\textbf{{Bolsa B}}) por la cara posterior del tablero centrado sobre su agujero usando una pequeña tira de \textbf{{cinta de carrocero (Bolsa E)}}. Así podrás presentar el panel con total comodidad y pasar el tirafondo a la primera sin que se mueva ni uno.
 \end{{trucoTaller}}
 
 \vspace{{1.5mm}}
